@@ -1,0 +1,105 @@
+{
+  "id": "journey-interpreter",
+  "version": 1,
+  "name": "Journey Interpreter Taxonomy",
+  "description": "A first minimal vocabulary of terms recognised within the Journey Interpreter domain.",
+  "terms": [
+    {
+      "id": "t-1",
+      "canonicalName": "road",
+      "description": "A transportation surface designed to be travelled by many modes of transport, for example cars, lorries, bicycles, etc. Some roads have restrictions of access and mode of transport and suitability constraints affecting usage.", 
+      "synonyms": ["street", "highway"],
+      "form": "noun"
+    },
+    {
+      "id": "t-2",
+      "canonicalName": "drive",
+      "description": "The act of operating a vehicle along a road or path.",
+      "synonyms": ["driving", "motoring"],
+      "form": "verb"
+    },
+    {
+      "id": "t-3",
+      "canonicalName": "journey",
+      "description": "The act of traveling from one location to another, typically involving multiple modes of transport.",
+      "synonyms": ["trip", "expedition"],
+      "form": "noun"
+    },
+    {
+      "id": "t-4",
+      "canonicalName": "walk",
+      "description": "The act of traveling on foot along a road or path.",
+      "synonyms": ["walking", "hiking"],
+      "form": "verb"
+    },
+    {
+      "id": "t-5",
+      "canonicalName": "cycle",
+      "description": "The act of traveling by bicycle along a road or path.",
+      "form": "verb"
+    },
+    {
+      "id": "t-6",
+      "canonicalName": "traffic",
+      "description": "The movement of vehicles along a road or path.",
+      "synonyms": ["congestion", "vehicle flow"],
+      "form": "noun"
+    },
+    {
+      "id": "t-7",
+      "canonicalName": "travel",
+      "description": "The act of moving from one place to another, typically over a distance.",
+      "synonyms": ["travelling", "commuting"],
+      "form": "verb"
+    },
+    {
+      "id": "t-8",
+      "canonicalName": "transport",
+      "description": "The act of moving people or goods from one place to another using various modes of conveyance.",
+      "synonyms": ["transportation", "transit"],
+      "form": ["verb", "noun"]
+    },
+    {
+      "id": "t-9",
+      "canonicalName": "journey segment",
+      "description": "A portion of a journey between two locations, typically involving a single mode of transport.",
+      "synonyms": ["leg", "stage"],
+      "form": "noun"
+    },
+    {
+      "id": "t-10",
+      "canonicalName": "bus",
+      "description": "A large motor vehicle carrying passengers by road, typically one serving the public on a fixed route.",
+      "synonyms": ["coach", "omnibus"],
+      "form": "noun"
+    },
+    {
+      "id": "t-11",
+      "canonicalName": "train",
+      "description": "A series of connected vehicles traveling on railways, used for transporting passengers or goods.",
+      "synonyms": ["railway", "locomotive"],
+      "form": "noun"
+    },
+    {
+      "id": "t-12",
+      "canonicalName": "car",
+      "description": "A road vehicle, typically with four wheels, powered by an internal combustion engine or electric motor, used for transporting passengers.",
+      "synonyms": ["automobile", "vehicle"],
+      "form": "noun"
+    },
+    {
+      "id": "t-13",
+      "canonicalName": "bicycle",
+      "description": "A human-powered vehicle with two wheels, used for traveling along a road or path.",
+      "synonyms": ["bike", "cycle"],
+      "form": "noun"
+    },
+    {
+      "id": "t-14",
+      "canonicalName": "on foot",
+      "description": "A mode of travel which involves walking on foot.",
+      "synonyms": ["walking", "hiking"],
+      "form": "noun"
+    }
+  ]
+}

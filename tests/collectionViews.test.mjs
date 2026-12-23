@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { startTestApp } from "./helpers/appFixture.mjs";
+import { sampleDomain } from "./helpers/domainFixture.mjs";
+import { assetTypes } from "../js/asset/assetTypeRegistry.js";
+
+const address = row => row.children[0].children[0];
+
+test("Domain folder shows the sorted registry snapshot and opens the identified Domain", async () => {
+    const first = { ...sampleDomain(2, "A.B", "active"), capability: "Plan a journey", updatedAt: "2026-12-23T14:47:57.774Z" };
+    const app = startTestApp([sampleDomain(1, "Z"), first]);
+    await app.enter();
+    const rows = app.get("domain-rows");
+    assert.equal(rows.children.length, 2);
+    const row = rows.children[0];
+    assert.deepEqual(row.children.map(c => c.textContent),
+        ["[{ domain.A%2EB }]", "Active", first.createdAt, first.updatedAt, first.domainId]);
+    assert.equal(address(row).title, "Capability: Plan a journey");
+    assert.equal(row.children[1].children[0].dataset.state, "success");
+    address(row).dispatch("click");
+    await app.settle();
+    assert.equal(app.get("domain-id").textContent, first.domainId);
+    assert.ok(app.get("domain-folder").hidden);
+});
+
+test("an empty registry populates on refresh without leaving the collection", async () => {
+    const app = startTestApp([]);
+    await app.enter();
+    assert.equal(app.get("domain-folder-empty").hidden, false);
+    app.domain.records.push(sampleDomain(1, "A", "inactive"));
+    app.get("domain-refresh-button").dispatch("click");
+    await app.settle();
+    assert.ok(app.get("domain-folder-empty").hidden);
+    assert.equal(app.get("domain-rows").children[0].children[1].textContent, "Inactive");
+});
+
+test("Asset folder uses registry order, icons and singular paths without loading invented records", async () => {
+    const app = startTestApp([sampleDomain(1, "A")]);
+    await app.enter();
+    app.get("working-context-path").dispatch("click");
+    const input = app.get("address-input");
+    input.value = "domain.A.asset";
+    await input.dispatch("keydown", { key: "Enter" });
+    const calls = app.domain.calls.length;
+    const rows = app.get("asset-rows").children;
+    assert.equal(rows.length, assetTypes.length);
+    assert.equal(app.get("asset-count").textContent, "(7)");
+    rows.forEach((row, i) => {
+        assert.equal(address(row).children[0].children[0].getAttribute("href"), assetTypes[i].icon);
+        assert.ok(row.children[1].textContent);
+    });
+    assert.equal(address(rows[6]).textContent, "[{ domain.A.asset.example }]");
+    address(rows[3]).dispatch("click");
+    assert.equal(app.get("working-context-path").textContent, "[{ domain.A.asset.standard }]");
+    assert.equal(app.get("asset-count").textContent, "(0)");
+    assert.equal(app.get("asset-folder").hidden, true);
+    assert.equal(app.domain.calls.length, calls);
+});

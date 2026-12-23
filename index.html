@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17191d">
+    <title>Structured Output Workbench · A3</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <span class="brand-logo" role="img" aria-label="Structured Output Workbench"></span>
+            <div class="brand-copy">
+                <h1>Structured Output Workbench <span class="version-label">A3</span></h1>
+                <p>openmatrixproject · A Technology Analysis Project</p>
+            </div>
+        <div class="header-actions" role="group" aria-label="Workbench actions">
+            <a class="header-link" href="#licences" id="licences-link">Licences &amp; acknowledgements</a>
+            <button class="button" id="return-button" type="button" hidden>Connections</button>
+        </div>
+        <nav id="workbench-breadcrumb" class="workbench-breadcrumb" aria-label="Working context" hidden>
+                <div id="breadcrumb-track" class="breadcrumb-track"></div>
+                <div id="breadcrumb-children" class="breadcrumb-children" role="group" hidden></div>
+        </nav>
+    </header>
+
+    <main id="opening-screen" class="page-layout">
+        <section class="intro-panel" aria-labelledby="purpose-heading">
+            <img class="project-purpose-logo" src="./assets/icons/icon-logo-openmatrixproject.webp" alt="OpenMatrixProject">
+            <div class="project-purpose-copy">
+                <h2 id="purpose-heading">Project purpose</h2>
+            <p class="intro-copy">Investigate through experimentation how to improve the quality of structured output from large language models. The workbench is domain-neutral and supports the controlled development of interpretation assets, the capture of experimental evidence and the investigation of outcomes.</p>
+            <p class="attribution">Copyright Paul Elford 2026. <a href="https://github.com/iapx432/" target="_blank" rel="noopener noreferrer">https://github.com/iapx432/</a>, <a href="https://www.instagram.com/openmatrixproject/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/openmatrixproject/</a>, <a href="https://openmatrixproject.wordpress.com/" target="_blank" rel="noopener noreferrer">https://openmatrixproject.wordpress.com/</a></p>
+            </div>
+        </section>
+
+        <section class="warning-panel" aria-labelledby="warning-heading">
+            <h2 id="warning-heading">Warning</h2>
+            <p>This is a concept evaluation to provoke a conversation and <strong>NOT a product</strong>.</p>
+            <p>Credential secrets are stored in the browser's localStorage and are therefore accessible to JavaScript running in this browser.</p>
+            <p>Do not use connection credentials for providers that contain secure information or personal details. Do not run experiments containing secure information or personal details.</p>
+        </section>
+
+        <details class="panel disclosure" id="licences">
+            <summary>Licences &amp; acknowledgements</summary>
+            <div class="disclosure-content">
+                <dl class="licence-list">
+                    <div>
+                        <dt>OpenMatrixProject · Copyright Paul Elford 2026</dt>
+                        <dd><a href="./LICENSE" target="_blank" rel="noopener">MIT licence</a> — workbench source and documentation.</dd>
+                    </div>
+                    <div>
+                        <dt>Neo4j JavaScript driver · 6.3.0</dt>
+                        <dd>Apache 2.0 — <a href="./docs/licenses/Apache-2.0.txt" target="_blank" rel="noopener">licence text</a> · <a href="https://github.com/neo4j/neo4j-javascript-driver/releases/tag/6.3.0" target="_blank" rel="noopener noreferrer">release</a> · <a href="https://github.com/neo4j/neo4j-javascript-driver" target="_blank" rel="noopener noreferrer">upstream project</a>. The pinned browser driver is loaded through jsDelivr when connecting.</dd>
+                    </div>
+                    <div>
+                        <dt>Neo4j</dt>
+                        <dd>The workbench uses a separately installed Neo4j database; its own edition and licence terms apply. <a href="https://neo4j.com/" target="_blank" rel="noopener noreferrer">Neo4j</a> · <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr</a>.</dd>
+                    </div>
+                </dl>
+                <p class="panel-copy">These notices describe A3's current dependencies. Further technologies will be acknowledged as they are introduced.</p>
+            </div>
+        </details>
+
+        <section class="panel" aria-labelledby="connection-heading">
+            <div class="panel-heading">
+                <h2 id="connection-heading">Neo4j database connection</h2>
+                <span class="state-pill" id="connection-status" data-state="neutral" role="status" aria-live="polite">Enter the Neo4j password, then connect.</span>
+            </div>
+
+            <form id="connection-form" class="connection-grid">
+                <label class="field field-wide">
+                    <span>Connection URI <span class="field-hint">· <em id="neo4j-url-hint">Where the Workbench connects to Neo4j</em></span></span>
+                    <input id="neo4j-url" name="url" type="text" spellcheck="false" autocomplete="url" required>
+                </label>
+                <label class="field">
+                    <span>Neo4j Desktop instance <span class="field-hint">· <em id="neo4j-instance-name-hint">The instance name shown in Neo4j Desktop</em></span></span>
+                    <input id="neo4j-instance-name" name="instanceName" type="text" autocomplete="off" required>
+                </label>
+                <label class="field">
+                    <span>Database name <small>Fixed A3 target</small> <span class="field-hint">· <em id="neo4j-database-name-hint">Where A3 stores its graph</em></span></span>
+                    <input id="neo4j-database-name" name="databaseName" type="text" value="structuredoutputworkbench" readonly>
+                </label>
+                <label class="field">
+                    <span>User name <span class="field-hint">· <em id="neo4j-user-name-hint">The account used to access Neo4j</em></span></span>
+                    <input id="neo4j-user-name" name="userName" type="text" autocomplete="username" required>
+                </label>
+                <label class="field">
+                    <span>Password <span class="field-hint">· <em id="neo4j-password-hint">The password for this Neo4j account</em></span></span>
+                    <input id="neo4j-password" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <div class="form-actions">
+                    <button class="button button-primary" id="connect-button" type="submit" disabled>Connect and test</button>
+                    <button class="button" id="disconnect-button" type="button" disabled>Disconnect</button>
+                    <span class="server-details" id="server-details">No active connection.</span>
+                </div>
+            </form>
+            <p class="security-note">Settings are saved under A3's browser-local settings key after a successful connection. Use a dedicated local Neo4j account. A2 settings and database are separate.</p>
+            <details class="graph-technical">
+                <summary>Not got a local neo4j instance installed?</summary>
+                <p class="panel-copy">Download and install Neo4j Desktop using the <a href="https://neo4j.com/docs/desktop/current/installation/" target="_blank" rel="noopener noreferrer">Neo4j Installer</a> instructions.</p>
+                <p class="panel-copy">Create and start a local Neo4j instance, then create a new <strong>empty</strong> database named <code>structuredoutputworkbench</code>. This database must be dedicated to and fully owned by this application. Do not reuse an existing application database or the A2 database.</p>
+                <p class="panel-copy">Enter your instance connection URI, instance name, user name and password above, then select <strong>Connect and test</strong>. Once connected, select <strong>Apply graph migrations</strong> to initialise the database. The Workbench manages its own graph schema; you do not need to create nodes, relationships or constraints manually.</p>
+            </details>
+        </section>
+
+        <section class="panel" aria-labelledby="graph-heading">
+            <div class="panel-heading">
+                <h2 id="graph-heading">A3 graph schema management</h2>
+                <span class="state-pill" id="graph-status" data-state="neutral" role="status" aria-live="polite">Not checked</span>
+            </div>
+            <p class="graph-details" id="graph-details">Connect to Neo4j to check the A3 graph schema.</p>
+            <dl class="schema-versions">
+                <div><dt>Applied version</dt><dd id="applied-version">—</dd></div>
+                <div><dt>Available version</dt><dd id="available-version">—</dd></div>
+                <div><dt>Outstanding migrations</dt><dd id="outstanding-migrations">—</dd></div>
+            </dl>
+            <div class="form-actions">
+                <button class="button" id="apply-migrations-button" type="button" disabled>Apply graph migrations</button>
+                <button class="button" id="verify-graph-button" type="button" disabled>Check graph schema</button>
+            </div>
+            <details class="graph-technical">
+                <summary>Graph schema details</summary>
+                <dl class="licence-list">
+                    <div><dt>Application identity</dt><dd>structuredOutputWorkbenchA3</dd></div>
+                    <div><dt>Versioning</dt><dd>Sequential integer migrations, starting at 0.</dd></div>
+                </dl>
+                <p class="panel-copy">Connect and Check graph schema are read-only. Apply graph migrations explicitly executes and verifies outstanding migrations in sequence. An empty graph is required for migration 0. Inconsistent databases require DBA investigation; no automatic repair or downgrade is attempted.</p>
+            </details>
+        </section>
+
+        <section class="panel continue-panel" aria-label="Enter the workbench">
+            <p id="continue-status" role="status" aria-live="polite">A verified database connection and a fully migrated graph schema are required.</p>
+            <button class="button button-primary" id="continue-button" type="button" disabled>Continue</button>
+        </section>
+
+        <details class="panel disclosure activity-panel">
+            <summary>Activity log</summary>
+            <div class="activity-log disclosure-content" id="activity-log" aria-live="polite"></div>
+        </details>
+    </main>
+
+    <main id="workspace-screen" class="page-layout" hidden>
+        <section id="domain-actions-panel" class="panel registry-heading">
+            <div class="domain-actions" role="group" aria-label="Domain actions">
+                <h2 id="workspace-heading" tabindex="-1">Domain Registry <span class="domain-count" id="domain-count" aria-live="polite">(—)</span></h2>
+                <button class="button" id="domain-refresh-button" type="button" disabled>Refresh</button>
+                <form class="domain-create-form" id="domain-create-form">
+                    <label class="field">
+                        <span>New Domain name <span class="field-hint">· <em id="domain-new-name-hint"></em></span></span>
+                        <input id="domain-new-name" type="text" autocomplete="off" required disabled>
+                    </label>
+                    <button class="button button-primary" id="domain-create-button" type="submit" disabled>Create draft</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="domain-detail-panel" class="panel domain-detail-panel" aria-labelledby="domain-detail-heading">
+            <div class="panel-heading">
+                <h2 id="domain-detail-heading" tabindex="-1">Domain details</h2>
+                <span id="domain-lifecycle" class="state-pill" hidden></span>
+            </div>
+            <p id="domain-feedback" class="domain-feedback" data-state="neutral" role="status" aria-live="polite"></p>
+            <div id="domain-no-selection" class="domain-no-selection">
+                <p class="panel-copy" id="domain-folder-empty" hidden>No Domains yet. Create a draft above to get started.</p>
+                <div class="folder" id="domain-folder" hidden>
+                    <table aria-label="Domains">
+                        <thead><tr><th scope="col">Address</th><th scope="col">Status</th><th scope="col">Created</th><th scope="col">Updated</th><th scope="col">ID</th></tr></thead>
+                        <tbody id="domain-rows"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="domain-detail" hidden>
+                <p class="panel-copy domain-editor-note" id="domain-editor-note">Use Auto-save below the address to choose whether the Workbench asks before saving.</p>
+                <div id="domain-field-editor" class="domain-editor">
+                    <label class="field">
+                        <span>Domain name <small>Immutable identity</small> <span class="field-hint">· <em id="domain-field-domainName-hint"></em></span></span>
+                        <input id="domain-field-domainName" type="text" autocomplete="off" readonly>
+                    </label>
+                    <label class="field">
+                        <span>Capability <small>Required</small> <span class="field-hint">· <em id="domain-field-capability-hint"></em></span></span>
+                        <textarea id="domain-field-capability" rows="3" placeholder="What specific application capability is this Domain intended to support?"></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Purpose <small>Required</small> <span class="field-hint">· <em id="domain-field-purpose-hint"></em></span></span>
+                        <textarea id="domain-field-purpose" rows="3" placeholder="What problem does this capability solve, and for whom?"></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Scope <small>Required</small> <span class="field-hint">· <em id="domain-field-scope-hint"></em></span></span>
+                        <textarea id="domain-field-scope" rows="3" placeholder="Which responsibilities and requirements belong within this Domain?"></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Boundaries <small>Required</small> <span class="field-hint">· <em id="domain-field-boundaries-hint"></em></span></span>
+                        <textarea id="domain-field-boundaries" rows="3" placeholder="What is deliberately outside this Domain's responsibility?"></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Context <small>Optional</small> <span class="field-hint">· <em id="domain-field-context-hint"></em></span></span>
+                        <textarea id="domain-field-context" rows="3" placeholder="Wider application, product or business setting."></textarea>
+                    </label>
+                </div>
+                <div class="domain-recovery" id="domain-recovery" hidden>
+                    <button class="button button-primary" id="domain-save-button" type="button" disabled>Save changes</button>
+                    <button class="button" id="domain-discard-button" type="button" disabled>Discard edits and reload</button>
+                </div>
+                <section class="domain-lifecycle-panel" aria-label="Domain lifecycle">
+                    <p id="domain-activation-status" class="panel-copy"></p>
+                    <div class="form-actions">
+                        <button class="button button-primary" id="domain-activate-button" type="button" hidden disabled>Activate Domain</button>
+                        <button class="button" id="domain-deactivate-button" type="button" hidden disabled>Deactivate Domain</button>
+                        <button class="button button-primary" id="domain-reactivate-button" type="button" hidden disabled>Reactivate Domain</button>
+                        <button class="button" id="domain-delete-button" type="button" hidden disabled>Delete Domain</button>
+                    </div>
+                    <div id="domain-delete-preview" hidden>
+                        <p id="domain-delete-description" class="panel-copy"></p>
+                        <label class="field"><span>Type the Domain name to confirm permanent deletion <span class="field-hint">· <em id="domain-delete-name-hint">Match the name exactly, including capitalisation</em></span></span>
+                            <input id="domain-delete-name" type="text" autocomplete="off">
+                        </label>
+                        <div class="form-actions">
+                            <button class="button" id="domain-delete-confirm" type="button" disabled>Permanently delete</button>
+                            <button class="button" id="domain-delete-cancel" type="button">Cancel</button>
+                        </div>
+                    </div>
+                </section>
+                <details class="graph-technical">
+                    <summary>Domain identity &amp; timestamps</summary>
+                    <dl class="licence-list">
+                        <div><dt>Domain ID</dt><dd id="domain-id"></dd></div>
+                        <div><dt>Created</dt><dd id="domain-created-at"></dd></div>
+                        <div><dt>Updated</dt><dd id="domain-updated-at"></dd></div>
+                    </dl>
+                </details>
+            </div>
+        </section>
+        <section id="asset-workspace" class="panel" aria-labelledby="asset-heading" hidden>
+            <div class="panel-heading">
+                <h2><span id="asset-heading" tabindex="-1">Asset Types</span> <span id="asset-count" class="domain-count"></span></h2>
+            </div>
+            <div class="folder" id="asset-folder" hidden>
+                <table aria-label="Asset Types">
+                    <thead><tr><th scope="col">Address</th><th scope="col">Purpose</th></tr></thead>
+                    <tbody id="asset-rows"></tbody>
+                </table>
+            </div>
+            <div id="asset-identity-editor" hidden>
+                <p id="asset-editor-note" class="domain-feedback" data-state="warning"></p>
+                <div class="domain-editor">
+                    <label class="field">
+                        <span>Asset name <small>Immutable identity upon creation</small> <span class="field-hint">· <em id="asset-field-name-hint"></em></span></span>
+                        <input id="asset-field-name" type="text" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>Description <span class="field-hint">· <em id="asset-field-description-hint"></em></span></span>
+                        <textarea id="asset-field-description" rows="3" placeholder="What is this Asset for within the Domain?"></textarea>
+                    </label>
+                </div>
+            </div>
+        </section>
+        <section id="empty-domain-collection" class="panel" aria-labelledby="empty-collection-heading" hidden>
+            <div class="panel-heading">
+                <h2><span id="empty-collection-heading" tabindex="-1"></span> <span class="domain-count">(0)</span></h2>
+            </div>
+            <p id="empty-collection-note" class="panel-copy"></p>
+        </section>
+    </main>
+
+    <dialog id="unsaved-changes" aria-labelledby="unsaved-heading" aria-describedby="unsaved-message">
+        <h2 id="unsaved-heading">Unsaved changes</h2>
+        <p id="unsaved-message"></p>
+        <div class="unsaved-actions">
+            <button type="button" id="unsaved-save" class="button button-primary">Save</button>
+            <button type="button" id="unsaved-cancel" class="button" autofocus>Cancel</button>
+            <button type="button" id="unsaved-discard" class="button">Discard</button>
+        </div>
+    </dialog>
+
+    <footer class="app-footer">
+        <div id="address-bar" hidden>
+            <button type="button" id="working-context-path" title="Type a dot to see choices. Tab completes, Enter opens, Escape cancels." hidden></button>
+            <input id="address-input" aria-label="Workbench address" aria-describedby="address-status"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-options"
+                   autocomplete="off" spellcheck="false" placeholder="[{ domain }]" hidden>
+            <button type="button" id="copy-address" aria-label="Copy Workbench address" title="Copy Workbench address">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons/icon-ui-copy-address.svg#glyph"></use></svg>
+            </button>
+            <div id="address-space" hidden>
+                <div id="address-options" role="listbox" aria-label="Address continuations" hidden></div>
+            </div>
+            <span id="address-status" role="status"></span>
+            <label id="auto-save-option">
+                <input type="checkbox" id="auto-save" autocomplete="off">
+                <span><strong>Auto-save:</strong> Automatically save changes when navigating away from a field or form without asking.</span>
+            </label>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

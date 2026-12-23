@@ -1,0 +1,97 @@
+{
+  "id": "guidance-isolation",
+  "version": 1,
+  "name": "Guidance isolation A \u2014 baseline guidance",
+  "description": "Controlled Stage 3 acceptance fixture. Uses the Qwen 3.5 4B profile v2, schema v2, semantics v2, examples v1, reference context v1 and question set v1. Only guidance asset version 1 differs between the two experiment versions.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 2
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "Stage 3 acceptance fixture derived from journey-baseline v4.",
+    "The paired guidance-isolation experiment version uses the same model profile, schema, semantics, examples, reference context and question set.",
+    "This version references journey-interpreter guidance asset v1.",
+    "Use the same question text and runtime settings for both versions."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

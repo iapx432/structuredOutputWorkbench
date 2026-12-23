@@ -1,0 +1,25 @@
+{
+  "id": "qwen3.5-4b",
+  "version": 2,
+  "name": "Qwen 3.5 4B (Ollama)",
+  "description": "Qwen 3.5 4B profile with an explicit higher generation ceiling for structured analysis output.",
+  "model": {
+    "provider": "ollama",
+    "tag": "qwen3.5:4b"
+  },
+  "parameters": {
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "providerRequest": {
+    "stream": false
+  },
+  "notes": [
+    "This version retains num_ctx=16384 and stream=false from model profile v1.",
+    "num_predict=8192 raises the per-request output token ceiling after the v1 run ended with finishReason=length at 2048 output tokens.",
+    "The Ollama request builder forwards this value in the request options object.",
+    "Temperature, top_p, top_k, seed and other Ollama generation options remain unspecified; Ollama/model defaults apply.",
+    "The Ollama endpoint URL is deployment configuration in js/config/config.js and is not copied into this portable model profile.",
+    "The previous qwen3.5-4b model profile v1 remains available for exact reproduction."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "journey-baseline",
+  "version": 3,
+  "name": "Journey interpreter baseline \u2014 Qwen 3.5 4B comparison",
+  "description": "Version 3 selects Qwen 3.5 4B while retaining the same interpretation assets and runtime selections as version 2.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 1
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "This experiment version changes the model profile from LFM3 1.7B to Qwen 3.5 4B.",
+    "Schema, guidance, semantics, examples, reference context, question set and runtime selections are retained from journey-baseline v2.",
+    "The Qwen model profile retains num_ctx=16384 and stream=false so the initial controlled comparison changes only the model identity.",
+    "The previous journey-baseline v1 and v2 manifests and the lfm3-1.7b model profile remain available for reproducibility."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

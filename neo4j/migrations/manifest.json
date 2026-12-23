@@ -1,0 +1,5 @@
+[
+    "0-MetadataInfrastructureInitialisation.cypher",
+    "1-Foundation.cypher",
+    "2-Domain.cypher"
+]

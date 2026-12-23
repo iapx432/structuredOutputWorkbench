@@ -1,0 +1,12 @@
+{
+  "id": "journey-baseline",
+  "version": 1,
+  "name": "Journey baseline questions",
+  "description": "Question collection for the journey baseline experiment.",
+  "questionSource": "interactive",
+  "questions": [],
+  "notes": [
+    "The current application accepts one question through the UI and repeats that same question for the requested batch count.",
+    "No predefined question collection is currently stored in the project. This collection is intentionally empty in the initial externalisation."
+  ]
+}

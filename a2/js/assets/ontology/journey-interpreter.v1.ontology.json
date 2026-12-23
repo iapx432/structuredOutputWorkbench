@@ -1,0 +1,8 @@
+{
+  "id": "journey-interpreter",
+  "version": 1,
+  "name": "Ontology",
+  "description": "Describes the domain world view within which the application and therefore the interpretation of journeys operates. The concepts which exist in the application domain, what they represent, how they are related, and what rules and constraints govern them.",
+  "notes": [
+  ]
+}

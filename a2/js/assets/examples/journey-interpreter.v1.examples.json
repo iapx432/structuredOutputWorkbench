@@ -1,0 +1,143 @@
+{
+  "id": "journey-interpreter",
+  "version": 1,
+  "name": "Location and Time interpretation examples",
+  "examples": [
+    {
+      "id": "location-time-example-001",
+      "input": "What is the weather like in London tomorrow?",
+      "output": {
+        "locationName": {
+          "value": "London",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "City",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "incomplete",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "tomorrow",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-002",
+      "input": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "output": {
+        "locationName": {
+          "value": "27 Rochdale Road, Ealing",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Address",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "incomplete",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "tomorrow afternoon",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-003",
+      "input": "Tell me about Stonehenge.",
+      "output": {
+        "locationName": {
+          "value": "Stonehenge",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Feature",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-004",
+      "input": "What is the capital of France?",
+      "output": {
+        "locationName": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    }
+  ]
+}

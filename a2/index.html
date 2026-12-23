@@ -1,0 +1,4225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LLM Interpretation Workbench</title>
+
+    <!-- Application favicon / personal logo -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="./assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    >
+
+    <style>
+        /* =====================================
+           Global
+        ===================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #212121;
+            color: #eeeeee;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+
+        /* =====================================
+           Main workspace
+        ===================================== */
+
+        #workspace-tabs {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 5px;
+            min-height: 32px;
+        }
+
+        .workspace-tab {
+            min-width: 92px;
+            padding: 7px 13px;
+            background: #2b2c35;
+            color: #bfc0c8;
+            border: 1px solid #454650;
+            border-radius: 6px 6px 0 0;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .workspace-tab:hover {
+            background: #383944;
+            color: #eeeeee;
+        }
+
+        .workspace-tab[aria-selected="true"] {
+            background: #343541;
+            color: #ffffff;
+            border-bottom-color: #343541;
+            font-weight: bold;
+        }
+
+        .workspace-tab:focus-visible {
+            outline: 2px solid #8e9ab3;
+            outline-offset: 2px;
+        }
+
+        #workspace {
+            flex: 1;
+            min-height: 0;
+        }
+
+        .workspace-view {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        #workspace [hidden] {
+            display: none !important;
+        }
+
+        #execution-view {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        #analysis-view {
+            display: block;
+        }
+
+        /* Outer Analysis workspace: canvas/inspection plus resizable console. */
+        #analysis-workspace-layout {
+            --analysis-console-width: 320px;
+            --analysis-console-min-width: 180px;
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr)
+                10px
+                minmax(var(--analysis-console-min-width), var(--analysis-console-width));
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            gap: 0;
+        }
+
+        #analysis-split-layout {
+            --analysis-inspection-height: 170px;
+            --analysis-inspection-min-height: 40px;
+            display: grid;
+            grid-template-rows:
+                minmax(140px, 1fr)
+                10px
+                minmax(var(--analysis-inspection-min-height), var(--analysis-inspection-height));
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            gap: 0;
+        }
+
+        #analysis-console-panel {
+            min-width: 0;
+            min-height: 0;
+        }
+
+        #analysis-console-panel-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        #analysis-console-panel #analysis-issue-console {
+            position: relative;
+            display: flex;
+            flex: 1 1 0;
+            flex-direction: column;
+            min-height: 0;
+            overflow: visible;
+            padding-bottom: 34px;
+            border: 0;
+            background: transparent;
+        }
+
+        #analysis-console-panel #analysis-issue-console summary {
+            position: absolute;
+            left: 13px;
+            bottom: 7px;
+            flex: 0 0 auto;
+            padding: 4px 0;
+        }
+
+        /* Chromium/Edge exposes details content through this flex wrapper. */
+        #analysis-console-panel #analysis-issue-console::details-content {
+            display: flex;
+            flex: 1 1 0;
+            flex-direction: column;
+            min-height: 0;
+            overflow: visible;
+        }
+
+        #analysis-console-panel #analysis-issue-console-content {
+            display: flex;
+            flex: 1 1 0;
+            flex-direction: column;
+            min-height: 0;
+            overflow: visible;
+            padding: 0 13px;
+        }
+
+        #analysis-console-panel #analysis-issue-console-output {
+            flex: 1 1 0;
+            width: 100%;
+            min-height: 0;
+            max-height: none;
+            height: auto;
+            margin-top: 0;
+        }
+
+        #analysis-console-panel #analysis-issue-console-actions {
+            position: absolute;
+            right: 13px;
+            bottom: 4px;
+            flex: 0 0 auto;
+        }
+
+        #analysis-canvas-panel,
+        #analysis-inspection-panel {
+            min-height: 0;
+        }
+
+        #analysis-canvas,
+        #analysis-inspection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999ba6;
+            text-align: center;
+        }
+
+        .analysis-placeholder-title {
+            margin-bottom: 7px;
+            color: #d0d1d8;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .analysis-placeholder-description {
+            max-width: 520px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+
+        /* =====================================
+           Analysis workspace: observed outcomes
+        ===================================== */
+
+        #analysis-canvas {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            min-height: 0;
+            padding: 0;
+            overflow: hidden;
+            color: #dddddf;
+            text-align: left;
+        }
+
+        #analysis-toolbar {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            padding: 10px 12px;
+            border-bottom: 1px solid #454650;
+            background: #2b2c35;
+        }
+
+        #analysis-toolbar label {
+            color: #bfc0c8;
+            font-size: 12px;
+        }
+
+        #analysis-schema-select,
+        #analysis-corpus-purpose,
+        #analysis-findings-run-scope,
+        #analysis-refresh,
+        #analysis-synthesize-issues,
+        #analysis-issue-pause,
+        #analysis-issue-stop {
+            min-height: 30px;
+            padding: 5px 9px;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            background: #343541;
+            color: #eeeeee;
+            font-size: 12px;
+        }
+
+        #analysis-schema-select {
+            min-width: 220px;
+            max-width: 360px;
+        }
+
+        #analysis-corpus-purpose {
+            min-width: 190px;
+        }
+
+        #analysis-findings-run-scope {
+            min-width: 112px;
+        }
+
+        #analysis-extended-selection {
+            position: relative;
+            min-width: 180px;
+            max-width: 340px;
+            color: #c9cad2;
+            font-size: 11px;
+        }
+
+        #analysis-extended-selection[hidden] {
+            display: none;
+        }
+
+        #analysis-extended-selection summary {
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            width: max-content;
+            max-width: 100%;
+            padding: 4px 8px;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            background: #343541;
+            cursor: pointer;
+            list-style-position: inside;
+        }
+
+        /* When expanded, the checklist occupies its own toolbar row. It must
+           push the findings canvas down rather than float over and obscure it. */
+        #analysis-extended-selection[open] {
+            flex: 1 1 100%;
+            max-width: none;
+        }
+
+        #analysis-extended-options {
+            position: static;
+            box-sizing: border-box;
+            width: 100%;
+            max-height: min(38vh, 360px);
+            overflow-x: hidden;
+            overflow-y: auto;
+            margin-top: 6px;
+            padding: 8px;
+            border: 1px solid #555762;
+            border-radius: 6px;
+            background: #292a33;
+        }
+
+        .analysis-extended-question-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            padding: 6px 4px;
+            color: #d7d7df;
+            font-size: 11px;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .analysis-extended-question-option + .analysis-extended-question-option {
+            border-top: 1px solid #3d3f49;
+        }
+
+        .analysis-extended-question-option input {
+            flex: 0 0 auto;
+            margin-top: 1px;
+        }
+
+        #analysis-refresh,
+        #analysis-synthesize-issues,
+        #analysis-issue-pause,
+        #analysis-issue-stop {
+            cursor: pointer;
+        }
+
+        #analysis-refresh:hover:not(:disabled),
+        #analysis-synthesize-issues:hover:not(:disabled),
+        #analysis-issue-pause:hover:not(:disabled),
+        #analysis-issue-stop:hover:not(:disabled) {
+            background: #454650;
+        }
+
+        #analysis-refresh:disabled,
+        #analysis-schema-select:disabled,
+        #analysis-corpus-purpose:disabled,
+        #analysis-findings-run-scope:disabled,
+        #analysis-synthesize-issues:disabled,
+        #analysis-issue-pause:disabled,
+        #analysis-issue-stop:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        #analysis-scope-summary {
+            margin-left: auto;
+            color: #a9abb5;
+            font-size: 11px;
+        }
+
+        .analysis-run-control-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px;
+            border: 1px solid #4b4d59;
+            border-radius: 8px;
+            background: #23242d;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+            white-space: nowrap;
+        }
+
+        #analysis-findings-run-controls,
+        #analysis-issue-run-controls,
+        #schema-evidence-map-controls {
+            flex-shrink: 0;
+        }
+
+        #schema-evidence-map-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #schema-evidence-repeat-count {
+            box-sizing: border-box;
+            width: 54px;
+            min-height: 30px;
+            padding: 4px 6px;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            background: #23242d;
+            color: #eeeeee;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        #schema-evidence-map-run,
+        #schema-evidence-map-stop {
+            min-height: 30px;
+            padding: 5px 9px;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            background: #343541;
+            color: #eeeeee;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        #schema-evidence-map-run:disabled,
+        #schema-evidence-map-stop:disabled,
+        #schema-evidence-repeat-count:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        /* Match the shared analysis Run controls: blue while idle, green while active. */
+        #schema-evidence-map-run {
+            min-width: 190px;
+            background: #354e68;
+            border-color: #52789e;
+            color: #e2effb;
+            font-weight: 600;
+        }
+
+        #schema-evidence-map-run[data-state="running"] {
+            background: #355c49;
+            border-color: #6b9e80;
+            color: #e0f4e7;
+        }
+
+        #schema-evidence-map-run:hover:not(:disabled) {
+            filter: brightness(1.12);
+        }
+
+        #schema-evidence-map-run:disabled {
+            opacity: 0.55;
+        }
+
+        #analysis-findings-run,
+        #analysis-findings-pause,
+        #analysis-findings-stop {
+            min-height: 30px;
+            padding: 5px 9px;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            background: #343541;
+            color: #eeeeee;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        #analysis-findings-run {
+            min-width: 190px;
+            background: #354e68;
+            border-color: #52789e;
+            color: #e2effb;
+            font-weight: 600;
+        }
+
+        #analysis-findings-run[data-state="running"] {
+            background: #355c49;
+            border-color: #6b9e80;
+            color: #e0f4e7;
+        }
+
+        #analysis-findings-run[data-state="paused"] {
+            background: #4c526d;
+            border-color: #8992ba;
+            color: #edf0ff;
+        }
+
+        #analysis-findings-pause.active {
+            background: #665332;
+            border-color: #b69459;
+            color: #fff0ce;
+        }
+
+        #analysis-findings-stop.active,
+        #analysis-findings-stop.active:disabled {
+            background: #633d40;
+            border-color: #bd7478;
+            color: #ffe5e6;
+            opacity: 1;
+        }
+
+        #analysis-findings-run:disabled,
+        #analysis-findings-pause:disabled,
+        #analysis-findings-stop:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        #analysis-findings-run:hover:not(:disabled),
+        #analysis-findings-pause:hover:not(:disabled),
+        #analysis-findings-stop:hover:not(:disabled) {
+            filter: brightness(1.12);
+        }
+
+        #analysis-issue-run-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        #analysis-synthesize-issues {
+            min-width: 210px;
+            background: #354e68;
+            border-color: #52789e;
+            color: #e2effb;
+            font-weight: 600;
+        }
+
+        #analysis-synthesize-issues[data-state="running"] {
+            background: #355c49;
+            border-color: #6b9e80;
+            color: #e0f4e7;
+        }
+
+        #analysis-synthesize-issues[data-state="paused"] {
+            background: #4c526d;
+            border-color: #8992ba;
+            color: #edf0ff;
+        }
+
+        #analysis-issue-pause.active {
+            background: #665332;
+            border-color: #b69459;
+            color: #fff0ce;
+        }
+
+        #analysis-issue-stop.active,
+        #analysis-issue-stop.active:disabled {
+            background: #633d40;
+            border-color: #bd7478;
+            color: #ffe5e6;
+            opacity: 1;
+        }
+
+        #analysis-issue-progress-row {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 10px;
+            min-height: 28px;
+            padding: 4px 13px;
+            border-bottom: 1px solid #454650;
+            background: #292a33;
+        }
+
+        #analysis-issue-progress-row[hidden] {
+            display: none;
+        }
+
+        #analysis-issue-progress {
+            width: min(280px, 32vw);
+            height: 16px;
+            min-height: 16px;
+            accent-color: #76a9d2;
+        }
+
+        #analysis-issue-progress-text {
+            min-width: 0;
+            color: #a9abb5;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        #analysis-issue-console {
+            flex-shrink: 0;
+            border-bottom: 1px solid #454650;
+            background: #24252d;
+            color: #c9cad2;
+            font-size: 11px;
+        }
+
+        #analysis-issue-console summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 13px;
+            color: #bfc0c8;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #analysis-issue-console summary span {
+            color: #818590;
+            font-size: 10px;
+        }
+
+        #analysis-issue-console-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0 13px 9px;
+        }
+
+        #analysis-issue-console-output {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            width: 100%;
+            min-height: 118px;
+            max-height: 220px;
+            padding: 8px;
+            border: 1px solid #41434e;
+            border-radius: 5px;
+            background: #17181e;
+            color: #cbd4df;
+            font: 10px/1.45 Consolas, "Courier New", monospace;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        #analysis-console-panel #analysis-issue-console-output {
+            min-height: 0;
+            max-height: none;
+        }
+
+        .analysis-console-line {
+            display: block;
+            flex: 0 0 auto;
+            min-width: max-content;
+        }
+
+        .analysis-console-timestamp { color: #7d8795; }
+        .analysis-console-level {
+            display: inline-block;
+            min-width: 52px;
+            margin: 0 5px;
+            font-weight: 700;
+        }
+        .analysis-console-level--info { color: #69b7ff; }
+        .analysis-console-level--warn { color: #f2c66d; }
+        .analysis-console-level--error { color: #ff7777; }
+        .analysis-console-level--debug { color: #b69cff; }
+        .analysis-console-level--success { color: #75d69b; }
+        .analysis-console-message { color: #cbd4df; }
+
+        #analysis-issue-console-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        #analysis-issue-console-actions button.utility-button {
+            padding: 7px 11px;
+            font-size: 11px;
+        }
+
+        #analysis-status {
+            flex-shrink: 0;
+            min-height: 30px;
+            padding: 8px 13px;
+            color: #a9abb5;
+            font-size: 11px;
+            border-bottom: 1px solid #454650;
+        }
+
+        #analysis-status[data-state="error"] {
+            color: #e3a0a0;
+        }
+
+        #analysis-status[data-state="ready"] {
+            color: #a5c8b0;
+        }
+
+        #schema-evidence-map-progress-row {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            border-bottom: 1px solid #454650;
+            background: #292a33;
+            color: #c9cad2;
+            font-size: 11px;
+        }
+
+        #schema-evidence-map-progress-row[hidden],
+        #schema-evidence-map-panel[hidden] {
+            display: none;
+        }
+
+        #schema-evidence-map-progress {
+            flex: 1 1 auto;
+            height: 7px;
+            accent-color: #28a9d4;
+        }
+
+        #schema-evidence-map-progress-text {
+            flex: 0 0 auto;
+            min-width: 120px;
+            text-align: right;
+        }
+
+        #schema-evidence-map-panel {
+            flex: 0 1 auto;
+            min-height: 0;
+            max-height: min(48vh, 520px);
+            overflow: auto;
+            padding: 12px;
+            border-bottom: 1px solid #454650;
+            background: #24252e;
+        }
+
+        .schema-evidence-map-header {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-bottom: 9px;
+        }
+
+        .schema-evidence-map-title {
+            margin: 0;
+            color: #e5e7eb;
+            font-size: 15px;
+        }
+
+        .schema-evidence-map-subtitle,
+        .schema-evidence-muted,
+        .schema-evidence-legend {
+            color: #a8abb6;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .schema-evidence-source-question {
+            margin-bottom: 10px;
+            padding: 9px 10px;
+            border: 1px solid #41434e;
+            border-radius: 6px;
+            background: #1c1d24;
+        }
+
+        .schema-evidence-section-title {
+            margin: 0 0 7px;
+            color: #c7cad4;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .schema-evidence-question-source,
+        .schema-evidence-question-text {
+            color: #e0e1e5;
+            font: 12px/1.6 Consolas, "Courier New", monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .schema-evidence-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 8px 0;
+        }
+
+        .schema-evidence-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 105px;
+            padding: 6px 9px;
+            border: 1px solid #41434e;
+            border-radius: 5px;
+            background: #2b2c35;
+        }
+
+        .schema-evidence-stat-label {
+            color: #9da1ad;
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .schema-evidence-stat-value {
+            color: #e4e6ec;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schema-evidence-section {
+            margin-top: 12px;
+        }
+
+        .schema-evidence-property-card {
+            margin-top: 7px;
+            padding: 8px 10px;
+            border: 1px solid #41434e;
+            border-radius: 6px;
+            background: #2a2b34;
+        }
+
+        .schema-evidence-property-heading {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-bottom: 6px;
+        }
+
+        .schema-evidence-property-name {
+            color: #e5e7eb;
+            font-size: 12px;
+        }
+
+        .schema-evidence-property-stats {
+            color: #9fa3af;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schema-evidence-property-meaning {
+            margin: 0 0 6px;
+            color: #a8abb6;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .schema-evidence-supported-span {
+            padding: 1px 0;
+            border-bottom: 2px solid transparent;
+            border-radius: 2px;
+            color: inherit;
+        }
+
+        .schema-evidence-hit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .schema-evidence-hit-row {
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            padding: 7px 9px;
+            border: 1px solid #41434e;
+            border-radius: 5px;
+            background: #2a2b34;
+        }
+
+        .schema-evidence-hit-label {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 130px;
+        }
+
+        .schema-evidence-hit-text {
+            color: #e2d5a5;
+            font-size: 11px;
+        }
+
+        .schema-evidence-find-list {
+            display: flex;
+            flex: 1 1 280px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .schema-evidence-find {
+            padding: 3px 6px;
+            border: 1px solid #686044;
+            border-radius: 4px;
+            background: #47412f;
+            color: #e5dfc7;
+            font-size: 10px;
+        }
+
+        .schema-evidence-table-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .schema-evidence-intersection-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #d9dbe2;
+            font-size: 10px;
+        }
+
+        .schema-evidence-intersection-table th,
+        .schema-evidence-intersection-table td {
+            padding: 6px 8px;
+            border: 1px solid #41434e;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .schema-evidence-intersection-table th {
+            background: #30313b;
+            color: #bfc2cc;
+        }
+
+        .schema-evidence-intersection-cell[data-has-overlap="true"] {
+            color: #b9dfce;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schema-evidence-run-diagnostics {
+            margin-top: 12px;
+            border-top: 1px solid #41434e;
+            padding-top: 8px;
+        }
+
+        .schema-evidence-run-diagnostics > summary,
+        .schema-evidence-run-detail > summary {
+            color: #bfc2cc;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .schema-evidence-run-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .schema-evidence-run-detail {
+            padding: 6px 8px;
+            border: 1px solid #41434e;
+            border-radius: 5px;
+            background: #1f2028;
+        }
+
+        .schema-evidence-raw-output {
+            max-height: 180px;
+            overflow: auto;
+            color: #c9cad2;
+            font: 10px/1.45 Consolas, "Courier New", monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .schema-evidence-errors {
+            color: #e3a0a0;
+            font-size: 10px;
+        }
+
+        #analysis-chart-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding: 12px 10px 18px;
+        }
+
+        #analysis-chart {
+            min-width: 2030px;
+            min-height: 100%;
+        }
+
+        .analysis-sankey-svg {
+            display: block;
+            width: 2030px;
+            max-width: none;
+            height: auto;
+            overflow: visible;
+        }
+
+        .analysis-column-heading {
+            fill: #bfc1ca;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .analysis-column-heading-muted {
+            fill: #737681;
+        }
+
+        .analysis-root-object-label {
+            fill: #8f929d;
+            font-size: 11px;
+            font-style: italic;
+        }
+
+        .analysis-node-group {
+            fill: #858995;
+            stroke: #969aa6;
+            stroke-width: 1;
+        }
+
+        .analysis-node-rect {
+            fill: #343541;
+            stroke: none;
+            transition: fill 0.14s ease;
+        }
+
+        .analysis-node[role="button"] {
+            cursor: pointer;
+            transition: opacity 0.14s ease;
+            outline: none;
+        }
+
+        .analysis-node[role="button"]:focus-visible .analysis-node-rect {
+            stroke: #d7d9e2;
+            stroke-width: 1.5;
+        }
+
+        .analysis-node.is-selected .analysis-node-rect {
+            fill: #526f91;
+        }
+
+        .analysis-node.is-connected .analysis-node-rect {
+            fill: #526f70;
+        }
+
+        .analysis-node.is-dimmed {
+            opacity: 0.28;
+        }
+
+        .analysis-sankey-link {
+            transition: stroke-opacity 0.14s ease, stroke-width 0.14s ease;
+        }
+
+        .analysis-node-group-label {
+            fill: #171821;
+            stroke: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .analysis-group-container[role="button"] { cursor: pointer; }
+        .analysis-group-container[role="button"]:focus-visible .analysis-node-group,
+        .analysis-group-container[role="button"].is-inspection-selected .analysis-node-group {
+            stroke: #e2c27b;
+            stroke-width: 2;
+        }
+        .analysis-group-container[role="button"].is-inspection-selected .analysis-node-group {
+            fill: #a6a0a0;
+        }
+        .analysis-sankey-link[role="button"] { cursor: pointer; }
+
+        /* Use the link itself as the selection/focus indicator. SVG's default
+           focus outline can appear as a rectangular bounding box around a path. */
+        .analysis-sankey-link[role="button"]:focus {
+            outline: none;
+        }
+        .analysis-sankey-link[role="button"].is-inspection-selected,
+        .analysis-sankey-link[role="button"]:focus-visible {
+            outline: none;
+            filter: none;
+            stroke: #ffffff;
+            stroke-opacity: 1;
+        }
+
+        .analysis-node-label {
+            fill: #e2e3e8;
+            font-size: 12px;
+        }
+
+        .analysis-node-count {
+            fill: #b8bac4;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .analysis-future-panel {
+            fill: #292a33;
+            stroke: #555762;
+            stroke-width: 1;
+            stroke-dasharray: 5 5;
+        }
+
+        .analysis-future-title {
+            fill: #aeb0ba;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .analysis-future-text {
+            fill: #777a86;
+            font-size: 12px;
+        }
+
+        #analysis-console-splitter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 10px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: col-resize;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #analysis-console-splitter::before {
+            content: "";
+            width: 4px;
+            height: 58px;
+            border-radius: 4px;
+            background: #60616c;
+            transition: background 0.12s ease, height 0.12s ease;
+        }
+
+        #analysis-console-splitter:hover::before,
+        #analysis-console-splitter:focus-visible::before,
+        #analysis-console-splitter.dragging::before {
+            height: 76px;
+            background: #a3a5b1;
+        }
+
+        #analysis-console-splitter:focus-visible {
+            outline: none;
+        }
+
+        #analysis-splitter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 10px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: row-resize;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #analysis-splitter::before {
+            content: "";
+            width: 58px;
+            height: 4px;
+            border-radius: 4px;
+            background: #60616c;
+            transition: background 0.12s ease, width 0.12s ease;
+        }
+
+        #analysis-splitter:hover::before,
+        #analysis-splitter:focus-visible::before,
+        #analysis-splitter.dragging::before {
+            width: 76px;
+            background: #a3a5b1;
+        }
+
+        #analysis-splitter:focus-visible {
+            outline: none;
+        }
+
+        .panel {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #343541;
+            border: 1px solid #454650;
+            border-radius: 8px;
+        }
+
+        .panel-heading {
+            flex-shrink: 0;
+            padding: 11px 14px;
+            border-bottom: 1px solid #454650;
+            color: #eeeeee;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.2px;
+        }
+
+        .panel-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 14px;
+        }
+
+        .analysis-inspection-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .analysis-validation-event-control {
+            border: 1px solid #8d7137;
+            border-radius: 4px;
+            padding: 4px 9px;
+            background: #3e3524;
+            color: #f1d18b;
+            font: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .analysis-validation-event-control:hover,
+        .analysis-validation-event-control:focus-visible {
+            background: #51432b;
+            outline: 1px solid #d2a94f;
+        }
+
+        .inspection-validation-event-nav {
+            display: grid;
+            gap: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 8px 12px;
+            border-bottom: 1px solid #484a56;
+            background: #282932;
+        }
+
+        .analysis-validation-failure-comparison {
+            border-bottom: 1px solid #484a56;
+            background: #292a34;
+            color: #e7e8ee;
+            font-size: 11px;
+        }
+
+        .analysis-validation-failure-comparison > summary {
+            padding: 9px 12px;
+            color: #d8dce7;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .analysis-validation-failure-comparison > summary:hover,
+        .analysis-validation-failure-comparison > summary:focus-visible {
+            color: #ffffff;
+            background: #343541;
+            outline: 1px solid #6d7182;
+        }
+
+        .validation-failure-comparison-content {
+            display: grid;
+            gap: 9px;
+            padding: 10px 12px 12px;
+        }
+
+        .validation-failure-comparison-side-strip {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 12px;
+            padding: 6px 8px;
+            border: 1px solid #464b59;
+            border-radius: 4px;
+            background: #252833;
+        }
+
+        .validation-failure-comparison-side,
+        .validation-failure-comparison-experiment-cell,
+        .inspection-validation-event-scope,
+        .inspection-comparison-side-context {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .validation-failure-comparison-side-label,
+        .inspection-comparison-side-context-label {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: #d8dce7;
+        }
+
+        .validation-failure-comparison-side-note {
+            margin: 0;
+            color: #8f95a5;
+            font-size: 10px;
+        }
+
+        .comparison-side-marker {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            line-height: 0;
+            vertical-align: middle;
+        }
+
+        .validation-failure-comparison-intro,
+        .validation-failure-comparison-metric-notes p {
+            margin: 0;
+            color: #aeb2c0;
+            line-height: 1.45;
+        }
+
+        .validation-failure-comparison-experiments,
+        .validation-failure-comparison-filters {
+            min-width: 0;
+            margin: 0;
+            padding: 7px 9px 9px;
+            border: 1px solid #4a4d5b;
+            border-radius: 4px;
+        }
+
+        .validation-failure-comparison-experiments legend,
+        .validation-failure-comparison-filters legend {
+            padding: 0 4px;
+            color: #c7cad5;
+            font-weight: 700;
+        }
+
+        .validation-failure-comparison-experiment-actions {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 7px;
+        }
+
+        .validation-failure-comparison-quiet-button,
+        .validation-failure-comparison-run,
+        .validation-failure-comparison-return,
+        .validation-failure-comparison-next,
+        .validation-failure-comparison-inspect {
+            border: 1px solid #555a6a;
+            border-radius: 4px;
+            padding: 5px 8px;
+            background: #373a47;
+            color: #e5e7ef;
+            font: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .validation-failure-comparison-run {
+            justify-self: start;
+            border-color: #6b7d9c;
+            background: #344257;
+            color: #e4edff;
+            font-weight: 700;
+        }
+
+        .validation-failure-comparison-return {
+            justify-self: start;
+            border-color: #8d7137;
+            background: #3e3524;
+            color: #f1d18b;
+        }
+
+        .validation-failure-comparison-quiet-button:hover,
+        .validation-failure-comparison-run:hover,
+        .validation-failure-comparison-return:hover,
+        .validation-failure-comparison-next:hover,
+        .validation-failure-comparison-inspect:hover {
+            filter: brightness(1.15);
+        }
+
+        .validation-failure-comparison-experiment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 5px 9px;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .validation-failure-comparison-experiment-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            color: #d7dae4;
+            line-height: 1.35;
+        }
+
+        .validation-failure-comparison-experiment-option input {
+            flex: 0 0 auto;
+            margin: 1px 0 0;
+        }
+
+        .validation-failure-comparison-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 7px;
+        }
+
+        .validation-failure-comparison-filter {
+            display: grid;
+            gap: 4px;
+            min-width: 0;
+            color: #aeb2c0;
+        }
+
+        .validation-failure-comparison-filter input {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            border: 1px solid #515564;
+            border-radius: 3px;
+            padding: 5px 6px;
+            background: #20212a;
+            color: #eceef5;
+            font: inherit;
+        }
+
+        .validation-failure-comparison-status {
+            color: #b9bdca;
+            line-height: 1.4;
+        }
+
+        .validation-failure-comparison-summary {
+            color: #d9dfec;
+            font-weight: 700;
+        }
+
+        .validation-failure-comparison-table-scroll {
+            max-width: 100%;
+            overflow: auto;
+            border: 1px solid #454958;
+            border-radius: 4px;
+        }
+
+        .validation-failure-comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 10px;
+        }
+
+        .validation-failure-comparison-table th,
+        .validation-failure-comparison-table td {
+            padding: 6px 7px;
+            border-bottom: 1px solid #424552;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .validation-failure-comparison-table th {
+            position: sticky;
+            top: 0;
+            background: #343743;
+            color: #cdd2df;
+        }
+
+        .validation-failure-comparison-table tbody tr:hover {
+            background: #353744;
+        }
+
+        .validation-failure-comparison-model-cell small {
+            display: block;
+            margin-top: 3px;
+            color: #aeb2c0;
+            font-size: 9px;
+        }
+
+        .validation-failure-comparison-action-cell {
+            text-align: right !important;
+        }
+
+        .validation-failure-comparison-metric-notes summary {
+            color: #aebbd1;
+            cursor: pointer;
+        }
+
+        .validation-failure-comparison-metric-notes p {
+            padding: 6px 0 0;
+        }
+
+        .validation-failure-comparison-run:disabled,
+        .validation-failure-comparison-next:disabled,
+        .validation-failure-comparison-inspect:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .inspection-validation-event-scope {
+            margin: 0 0 3px;
+            color: #aebbd1;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-validation-event-scope > span:last-child {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-comparison-side-context {
+            margin: 0 0 5px;
+            padding: 4px 7px;
+            border: 1px solid #464b59;
+            border-radius: 4px;
+            background: #252833;
+            font-size: 10px;
+        }
+
+        .inspection-comparison-side-context-label {
+            font-weight: 700;
+        }
+
+        .validation-failure-comparison-experiment-cell {
+            white-space: normal;
+        }
+
+        .inspection-validation-event-nav-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            border: 1px solid #66532f;
+            border-left: 3px solid #d2a94f;
+            border-radius: 4px;
+            padding: 7px 9px;
+            background: #33313a;
+            color: #e8e2d5;
+            text-align: left;
+            font: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .inspection-validation-event-nav-item:hover,
+        .inspection-validation-event-nav-item:focus-visible {
+            background: #403a30;
+            outline: 1px solid #d2a94f;
+        }
+
+        .inspection-validation-event-nav-summary {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-validation-event-nav-code {
+            flex: 0 0 auto;
+            color: #f1d18b;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 10px;
+        }
+
+        .inspection-badge-warning {
+            background: #493a22;
+            border-color: #8e6d32;
+            color: #f2d18a;
+        }
+
+        .inspection-validation-group-notice {
+            margin: 10px 0;
+            padding: 9px 11px;
+            border-left: 3px solid #d2a94f;
+            border-radius: 4px;
+            background: #393326;
+            color: #f0d89f;
+        }
+
+        .inspection-validation-group-notice p { margin: 4px 0 0; }
+
+        .inspection-candidate-evidence.is-validation-failure-related {
+            border-color: #92743a;
+            box-shadow: inset 3px 0 #d2a94f;
+        }
+
+        .inspection-evidence-association.is-validation-failure-related {
+            margin: 8px 0;
+            padding: 8px 10px;
+            border: 1px solid #5c5038;
+            border-left: 3px solid #d2a94f;
+            border-radius: 4px;
+            background: #2b2c35;
+            box-shadow: none;
+        }
+
+        .inspection-evidence-association-heading {
+            margin: 0 0 8px;
+            padding-left: 8px;
+        }
+
+        .inspection-validation-related-note {
+            margin: 7px 0 0;
+            color: #e7c77e;
+            font-size: 10px;
+        }
+
+        .inspection-validation-event-ids,
+        .inspection-reference-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .inspection-reference-chip {
+            display: inline-block;
+            border: 1px solid #655434;
+            border-radius: 4px;
+            padding: 3px 6px;
+            background: #322f29;
+            color: #f0d28f;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-reference-chip-pattern { border-color: #526f87; color: #c0d9ee; }
+        .inspection-reference-chip-evidence { border-color: #796542; color: #ebd59f; }
+
+        .inspection-validation-summary {
+            margin: 0 0 12px;
+            padding: 10px 12px;
+            border-left: 3px solid #d2a94f;
+            background: #393326;
+            color: #f1dfb6;
+            white-space: pre-wrap;
+        }
+
+        .inspection-validation-source-evidence {
+            margin-top: 8px;
+            padding: 8px 9px;
+            border-left: 2px solid #566e82;
+            background: #292d35;
+        }
+
+        .inspection-validation-source-title {
+            display: block;
+            margin-bottom: 5px;
+            color: #d5e2ef;
+        }
+
+        /* =====================================
+           Analysis inspection microscope
+        ===================================== */
+
+        #analysis-inspection {
+            display: block;
+            min-width: 0;
+            overflow: auto;
+            padding: 14px 16px 20px;
+            color: #e2e3e8;
+            text-align: left;
+        }
+
+        .inspection-view {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            color: #e2e3e8;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .inspection-entity-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            margin-bottom: 13px;
+        }
+
+        .inspection-eyebrow,
+        .inspection-section-kicker {
+            color: #8fa9c3;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.15px;
+        }
+
+        .inspection-entity-title {
+            margin: 0;
+            color: #f1f2f6;
+            font-size: 18px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .inspection-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 20px;
+            padding: 2px 8px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .inspection-badge-blue { background: #283e55; border-color: #456b8e; color: #c9e2f8; }
+        .inspection-badge-green { background: #294639; border-color: #47765e; color: #c8eed8; }
+        .inspection-badge-neutral { background: #41424c; border-color: #5c5e6a; color: #d0d1d8; }
+
+        .inspection-semantic-card {
+            margin: 8px 0 14px;
+            padding: 10px 12px;
+            border-left: 3px solid #719dc1;
+            border-radius: 4px;
+            background: #2c3947;
+        }
+
+        .inspection-semantic-text {
+            margin: 4px 0 0;
+            color: #d5e1eb;
+            white-space: pre-wrap;
+        }
+
+        .inspection-group-summary {
+            margin: 8px 0 14px;
+            padding: 10px 12px;
+            border-left: 3px solid #719dc1;
+            border-radius: 4px;
+            background: #2c3947;
+        }
+
+        .inspection-group-summary-text {
+            margin: 5px 0 0;
+            color: #d5e1eb;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-section {
+            margin: 13px 0;
+            padding-top: 10px;
+            border-top: 1px solid #484a56;
+        }
+
+        .inspection-section-heading {
+            margin: 0 0 8px;
+            color: #dfe1e8;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .inspection-section-title-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .inspection-muted {
+            color: #999daa;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-metadata-grid,
+        .inspection-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 7px;
+            margin: 0;
+        }
+
+        .inspection-metadata-item,
+        .inspection-metric-card {
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1px solid #484a56;
+            border-radius: 5px;
+            background: #2b2c35;
+        }
+
+        .inspection-metadata-label,
+        .inspection-detail-label,
+        .inspection-metric-label {
+            display: block;
+            margin-bottom: 3px;
+            color: #999daa;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .inspection-metadata-value,
+        .inspection-detail-value {
+            margin: 0;
+            color: #e1e3e9;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .inspection-detail-list {
+            display: grid;
+            gap: 7px;
+            margin: 0;
+        }
+
+        .inspection-detail-row {
+            display: grid;
+            grid-template-columns: minmax(110px, 180px) minmax(0, 1fr);
+            gap: 10px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            background: #2b2c35;
+        }
+
+        .inspection-reference-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+            margin: 10px 0;
+            color: #c4c7d1;
+            font-size: 10px;
+        }
+
+        .inspection-reference-note code,
+        .inspection-mono {
+            color: #a9c9e4;
+            font-family: Consolas, "Courier New", monospace;
+            overflow-wrap: anywhere;
+        }
+
+        .inspection-outcome-list { display: grid; gap: 5px; }
+        .inspection-outcome-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 9px;
+            border: 1px solid #464854;
+            border-radius: 4px;
+            background: #2b2c35;
+        }
+        .inspection-outcome-text { display: flex; flex-direction: column; gap: 1px; }
+        .inspection-outcome-label { color: #e5e6ec; font-weight: 600; }
+        .inspection-count { flex-shrink: 0; color: #b9c8d8; font-variant-numeric: tabular-nums; }
+
+        .inspection-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #454752; border-radius: 5px; }
+        .inspection-table { width: 100%; border-collapse: collapse; font-size: 10px; text-align: left; }
+        .inspection-table th { position: sticky; top: 0; padding: 7px 9px; background: #3b3d49; color: #c9ccd5; font-weight: 700; }
+        .inspection-table td { padding: 6px 9px; border-top: 1px solid #41434e; color: #d3d5dd; vertical-align: top; }
+        .inspection-table tr:nth-child(even) td { background: #2c2d37; }
+        .inspection-value-cell { max-width: 520px; overflow-wrap: anywhere; white-space: pre-wrap; font-family: Consolas, "Courier New", monospace; }
+
+        .inspection-schema-section { margin-top: 16px; }
+        .inspection-json-viewer {
+            margin: 9px 0 0;
+            padding: 10px 0;
+            overflow-x: auto;
+            overflow-y: visible;
+            border: 1px solid #454752;
+            border-radius: 6px;
+            background: #191a20;
+            color: #d7d9e1;
+            font: 11px/1.55 Consolas, "Courier New", monospace;
+            tab-size: 2;
+        }
+        .inspection-json-viewer code { display: block; min-width: max-content; }
+        .inspection-json-line { display: block; min-height: 17px; padding: 0 12px; white-space: pre; }
+        .inspection-json-line.is-selected {
+            padding-left: 9px;
+            border-left: 3px solid #e5b85c;
+            background: #3b3527;
+        }
+        .inspection-json-key { color: #9fc8ee; }
+        .inspection-json-string { color: #b7d99b; }
+        .inspection-json-number { color: #dfb47f; }
+        .inspection-json-boolean { color: #c69be3; }
+        .inspection-json-null { color: #c18f9a; font-style: italic; }
+        .inspection-json-punctuation { color: #aeb1bd; }
+
+        .inspection-metric-card { display: flex; flex-direction: column; gap: 2px; }
+        .inspection-metric-value { color: #e6e8ef; font-size: 16px; font-variant-numeric: tabular-nums; }
+        .inspection-compact-list { margin: 5px 0 0; padding-left: 18px; color: #d1d3dc; }
+        .inspection-compact-list li { margin: 3px 0; }
+        .inspection-relationship-block { margin: 8px 0; }
+        .inspection-raw-details { margin-top: 12px; padding: 8px 10px; border: 1px solid #454752; border-radius: 5px; background: #282932; }
+        .inspection-raw-details summary { color: #bfc5d2; cursor: pointer; font-weight: 600; }
+        .inspection-raw-json { max-height: 350px; overflow: auto; color: #c4c8d2; font: 10px/1.5 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .inspection-implementation-note { margin: 15px 0 0; color: #848894; font-size: 10px; font-style: italic; }
+        .inspection-empty-state,
+        .inspection-error-state { max-width: 620px; margin: 0 auto; padding: 14px; border-radius: 6px; color: #aeb1bc; background: #2b2c35; }
+        .inspection-error-state { border-left: 3px solid #c77979; color: #f0c6c6; }
+
+        @media (max-width: 650px) {
+            .inspection-detail-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+            .inspection-outcome-row { align-items: flex-start; }
+        }
+
+
+        /* =====================================
+           Answer panel
+        ===================================== */
+
+        .response {
+            padding: 10px 4px 14px;
+            border-bottom: 1px solid #555660;
+        }
+
+        .response:last-child {
+            border-bottom: none;
+        }
+
+        .response-question {
+            color: #aaaaaf;
+            font-size: 13px;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .response-mode {
+            color: #9999a3;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .response-content {
+            overflow-wrap: anywhere;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .response-content p {
+            margin: 8px 0;
+        }
+
+        .response-content h1,
+        .response-content h2,
+        .response-content h3 {
+            color: #ffffff;
+            margin-top: 18px;
+        }
+
+        .response-content pre {
+            background: #252630;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .response-content code {
+            background: #252630;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .response-content pre code {
+            padding: 0;
+        }
+
+        .response-content blockquote {
+            border-left: 3px solid #777985;
+            padding-left: 12px;
+            color: #bbbbbb;
+            margin-left: 0;
+        }
+
+        .response-content table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+        }
+
+        .response-content th,
+        .response-content td {
+            border: 1px solid #555660;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .response-content th {
+            background: #252630;
+        }
+
+        .response-content img {
+            max-width: 100%;
+        }
+
+        .response-content .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 8px 0;
+        }
+
+        .structured-output {
+            background: #252630;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #e4e4e4;
+        }
+
+        .response-validation {
+            margin-top: 12px;
+            padding: 10px;
+            background: #252630;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .response-validation.valid {
+            border-left: 3px solid #65a879;
+        }
+
+        .response-validation.invalid {
+            border-left: 3px solid #d17b73;
+        }
+
+        .response-validation ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .response-duration {
+            color: #9999a3;
+            font-size: 12px;
+            margin-top: 14px;
+        }
+
+
+        .batch-property-report {
+            margin: 18px 0 6px;
+            padding: 12px 10px 10px;
+            border: 1px solid #51535f;
+            border-left: 3px solid #7894ad;
+            border-radius: 6px;
+            background: #23242d;
+        }
+
+        .batch-property-report-heading {
+            margin: 0 0 10px;
+            color: #f0f1f5;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .batch-property-report-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .batch-property-report-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .batch-property-report-table th,
+        .batch-property-report-table td {
+            padding: 7px 9px;
+            border: 1px solid #4c4e59;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .batch-property-report-table thead th {
+            background: #2c2e39;
+            color: #cdd1dc;
+            font-weight: 600;
+        }
+
+        .batch-property-report-table .batch-property-name {
+            min-width: 130px;
+            background: #292b35;
+            color: #dce0e9;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .batch-property-report-table .batch-property-name.has-validation-failure {
+            color: #f0aaa5;
+            background: rgba(159, 62, 62, 0.22);
+            box-shadow: inset 3px 0 0 #bd7772;
+        }
+
+        .batch-property-cell {
+            min-width: 82px;
+            height: 30px;
+            color: #e0e4ec;
+            background: #20212a;
+        }
+
+        .batch-property-cell.is-varied {
+            color: #dce8f4;
+            background: rgba(83, 119, 151, 0.16);
+        }
+
+        .batch-property-cell.has-validation-failure {
+            background: rgba(151, 58, 58, 0.28);
+            box-shadow: inset 0 0 0 1px rgba(205, 112, 106, 0.38);
+        }
+
+        .batch-property-cell.is-varied.has-validation-failure {
+            color: #ffd4d0;
+            background: rgba(160, 63, 63, 0.38);
+        }
+
+        .batch-property-change-marker {
+            display: inline-block;
+            min-width: 14px;
+            font-weight: 750;
+        }
+
+        .batch-property-report-summary {
+            margin: 10px 0 0;
+            color: #c3c6d0;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .batch-property-report-legend {
+            margin: 5px 0 0;
+            color: #969aa7;
+            font-size: 10px;
+            line-height: 1.45;
+        }
+
+        .batch-property-run-outcomes {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #41434e;
+        }
+
+        .batch-property-run-outcomes-heading {
+            margin: 0 0 5px;
+            color: #cdd1dc;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .batch-property-run-outcomes-summary {
+            margin: 0 0 6px;
+            color: #aeb4c1;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .batch-property-run-outcomes-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .batch-property-run-outcomes-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .batch-property-run-outcomes-table th,
+        .batch-property-run-outcomes-table td {
+            padding: 5px 8px;
+            border: 1px solid #41434e;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .batch-property-run-outcomes-table thead th {
+            color: #aeb4c1;
+            background: #292b35;
+            font-weight: 600;
+        }
+
+        .batch-property-run-number {
+            width: 68px;
+            color: #cdd1dc;
+            white-space: nowrap;
+        }
+
+        .batch-property-run-status {
+            width: 190px;
+            white-space: nowrap;
+            font-weight: 650;
+        }
+
+        .batch-property-run-status.is-success {
+            color: #8fcca0;
+        }
+
+        .batch-property-run-status.is-warning {
+            color: #e0bd79;
+        }
+
+        .batch-property-run-status.is-failure {
+            color: #f0aaa5;
+            background: rgba(159, 62, 62, 0.12);
+        }
+
+        .batch-property-run-status.is-neutral {
+            color: #aeb4c1;
+        }
+
+        .batch-property-run-status.is-not-run {
+            color: #858995;
+            font-style: italic;
+        }
+
+        .batch-property-run-detail {
+            color: #aeb4c1;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .batch-property-report-footer {
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid #41434e;
+            color: #aeb4c1;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+
+        /* =====================================
+           Provider connection setup
+        ===================================== */
+
+        #connection-setup {
+            flex: 0 0 auto;
+            padding: 9px 11px 10px;
+            border-bottom: 1px solid #454650;
+            background: #2d3038;
+        }
+
+        .connection-setup-heading,
+        .connection-continue-row,
+        .connection-test-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .connection-setup-heading {
+            margin-bottom: 8px;
+            color: #e0e2e8;
+            font-size: 11px;
+        }
+
+        #connection-setup-status,
+        .connection-test-row span {
+            min-width: 0;
+            color: #aeb4c1;
+            font-size: 10px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        #connection-setup-status[data-state="success"],
+        .connection-test-row span[data-state="success"] {
+            color: #8fc99d;
+        }
+
+        #connection-setup-status[data-state="error"],
+        .connection-test-row span[data-state="error"] {
+            color: #e39a96;
+        }
+
+        #connection-setup-status[data-state="testing"],
+        .connection-test-row span[data-state="testing"] {
+            color: #d7bd76;
+        }
+
+        .connection-provider-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(180px, 1fr);
+            gap: 9px;
+        }
+
+        .connection-provider {
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid #484b56;
+            border-radius: 6px;
+            background: #343741;
+        }
+
+        .connection-provider h3 {
+            margin: 0 0 7px;
+            color: #cfd2dc;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .connection-fields {
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr);
+            align-items: center;
+            gap: 5px 7px;
+        }
+
+        .connection-fields label {
+            color: #aeb4c1;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .connection-fields input {
+            width: 100%;
+            min-width: 0;
+            height: 25px;
+            padding: 4px 7px;
+            border: 1px solid #555b68;
+            border-radius: 4px;
+            outline-offset: 1px;
+            background: #252832;
+            color: #eeeeee;
+            font: inherit;
+            font-size: 10px;
+        }
+
+        .connection-fields input:focus {
+            border-color: #8094ae;
+        }
+
+        .connection-test-row {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin-top: 7px;
+        }
+
+        .connection-test-row .utility-button {
+            flex-shrink: 0;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+
+        .connection-provider-install {
+            margin-top: 9px;
+            padding-top: 8px;
+            border-top: 1px solid #515560;
+            color: #aeb4c1;
+            font-size: 10px;
+            line-height: 1.45;
+        }
+
+        .connection-provider-install a {
+            display: inline-block;
+            margin-top: 3px;
+            color: #9fc4ee;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .connection-provider-install a:hover {
+            color: #c7def8;
+        }
+
+        .connection-storage-note {
+            margin: 8px 0 0;
+            color: #858d9a;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        .connection-licences-note {
+            margin: 8px 0 0;
+            color: #9298a7;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .provider-safety-warning {
+            margin: 9px 11px 0;
+            padding: 10px 12px;
+            border: 1px solid #8b6840;
+            border-left: 3px solid #d29a50;
+            border-radius: 5px;
+            background: #382f27;
+            color: #e4d8c8;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .provider-safety-warning h3 {
+            margin: 0 0 5px;
+            color: #efbd75;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+
+        .provider-safety-warning p {
+            margin: 5px 0;
+        }
+
+        .provider-safety-warning ul {
+            margin: 5px 0 7px;
+            padding-left: 18px;
+        }
+
+        .provider-safety-warning li {
+            margin: 2px 0;
+        }
+
+        .connection-continue-row {
+            margin-top: 8px;
+            color: #858d9a;
+            font-size: 9px;
+        }
+
+        #connection-continue {
+            flex-shrink: 0;
+            min-width: 88px;
+            padding: 6px 13px;
+            border: 1px solid #648a72;
+            border-radius: 5px;
+            background: #365b47;
+            color: #e5f5eb;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #connection-continue:hover:not(:disabled) {
+            background: #426b54;
+        }
+
+        #connection-continue:disabled {
+            border-color: #4b505b;
+            background: #393c45;
+            color: #777e8a;
+            cursor: not-allowed;
+        }
+
+        body[data-app-state="locked"] #workspace-tabs,
+        body[data-app-state="locked"] #answer-panel,
+        body[data-app-state="locked"] #analysis-view,
+        body[data-app-state="locked"] #controls-row,
+        body[data-app-state="locked"] #question,
+        body[data-app-state="locked"] #corpus-class-banner,
+        body[data-app-state="locked"] #execution-control-row {
+            opacity: 0.42;
+        }
+
+
+        /*
+           The provider setup, safety notice and request history share one
+           scrolling surface. As requests arrive, the protocol history grows
+           below the setup content and normal bottom-following scroll behaviour
+           naturally moves the setup out of view without removing it.
+        */
+        #protocol.protocol-scroll {
+            flex: 1 1 0;
+            min-height: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        #protocol.protocol-scroll > .protocol-placeholder {
+            padding: 12px 14px 16px;
+        }
+
+        #protocol.protocol-scroll > .protocol-entry {
+            padding: 10px 14px 16px;
+        }
+
+        #protocol.protocol-scroll > .batch-visualisation {
+            margin-right: 14px;
+            margin-left: 14px;
+        }
+
+        /* =====================================
+           Protocol inspector
+        ===================================== */
+
+        .protocol-entry {
+            padding: 8px 2px 16px;
+            border-bottom: 1px solid #555660;
+        }
+
+        .protocol-entry:last-child {
+            border-bottom: none;
+        }
+
+        .protocol-entry-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px 12px;
+            margin-bottom: 12px;
+            color: #dddddf;
+            font-size: 12px;
+        }
+
+        .protocol-entry-status {
+            color: #d7bd76;
+        }
+
+        .protocol-entry-status.success {
+            color: #79bd8b;
+        }
+
+        .protocol-entry-status.error {
+            color: #e08a82;
+        }
+
+        .protocol-request-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 7px;
+        }
+
+        .protocol-request-heading > .protocol-section-title {
+            margin-bottom: 0;
+        }
+
+        .protocol-progress-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .protocol-progress-execution {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .protocol-progress-label {
+            color: #aeb4c1;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.75px;
+            line-height: 1.3;
+        }
+
+        .protocol-progress-number {
+            color: #159bd7;
+            font-size: clamp(26px, 3vw, 39px);
+            font-weight: 750;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -1.1px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .protocol-progress-body {
+            margin: 2px 0 11px;
+            padding: 9px 11px 8px;
+            background: rgba(19, 25, 36, 0.48);
+            border: 1px solid #414650;
+            border-radius: 7px;
+        }
+
+        .protocol-progress-track {
+            position: relative;
+            height: 9px;
+            overflow: hidden;
+            background: #444751;
+            border-radius: 999px;
+        }
+
+        .protocol-progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #087eae, #18a9df);
+            border-radius: inherit;
+        }
+
+        .protocol-progress-track.is-paused::after {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(224, 189, 121, 0.12);
+            content: "";
+        }
+
+        .protocol-progress-track.is-stopped .protocol-progress-fill {
+            background: #bd8c62;
+        }
+
+        .protocol-progress-caption {
+            margin-top: 5px;
+            color: #aeb4c1;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .protocol-progress-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(110, 115, 128, 0.28);
+        }
+
+        .protocol-progress-metric {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .protocol-progress-metric-label {
+            color: #888f9e;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.55px;
+        }
+
+        .protocol-progress-metric-value {
+            color: #d4d8e0;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 620px) {
+            .protocol-request-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .protocol-progress-top {
+                justify-content: flex-end;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .protocol-progress-breakdown {
+                gap: 7px;
+            }
+
+            .protocol-progress-metric {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+
+
+        .protocol-section {
+            margin-top: 12px;
+        }
+
+        .protocol-section-title {
+            margin-bottom: 6px;
+            color: #c5c5cc;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .protocol-summary {
+            margin-bottom: 7px;
+            color: #a9a9b2;
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .protocol-pre {
+            max-height: 340px;
+            margin: 0;
+            padding: 10px;
+            overflow: auto;
+            background: #252630;
+            border: 1px solid #3f404a;
+            border-radius: 5px;
+            color: #dcdce2;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        .protocol-message-content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .protocol-output-details {
+            margin-top: 7px;
+            color: #a9a9b2;
+            font-size: 11px;
+        }
+
+        .protocol-output-details > summary {
+            cursor: pointer;
+            padding: 4px 0;
+            color: #b8b8c1;
+            user-select: none;
+        }
+
+        .protocol-output-details > summary:hover {
+            color: #e0e0e5;
+        }
+
+        .protocol-output-details > .protocol-pre {
+            margin-top: 5px;
+        }
+
+        .protocol-raw-details {
+            margin-top: 7px;
+            color: #a9a9b2;
+            font-size: 11px;
+        }
+
+        .protocol-raw-details summary {
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        .protocol-raw-details .protocol-pre {
+            margin-top: 5px;
+        }
+
+        .protocol-placeholder {
+            color: #9999a3;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .answer-instructions p {
+            margin: 0;
+        }
+
+        .answer-instructions ol {
+            margin: 7px 0 0;
+            padding-left: 22px;
+        }
+
+        .answer-instructions li {
+            margin: 3px 0;
+        }
+
+
+        /* =====================================
+           Mode selector and utility actions
+        ===================================== */
+
+        #controls-row {
+            flex-shrink: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px 12px;
+        }
+
+        #execution-options-group {
+            display: flex;
+            flex: 1 1 auto;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        #mode-selector,
+        #execution-options {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Keep the execution option cards the same height as the tallest
+           selector in their row; each card centres its own label/control. */
+        #execution-options {
+            align-items: stretch;
+        }
+
+        .execution-select-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 30px;
+            padding: 7px 10px;
+            background: #3b3c46;
+            color: #dddddf;
+            border: 1px solid #555660;
+            border-radius: 5px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* Make required selectors visible when they still need a choice.
+           The highlight clears automatically as soon as a valid value is selected. */
+        .execution-select-control:has(select:invalid) {
+            background: #736c50;
+            color: #302d22;
+            border-color: #5f583a;
+        }
+
+        .execution-select-control select {
+            min-height: 30px;
+            max-width: min(330px, 48vw);
+            padding: 5px 9px;
+            background: #343541;
+            color: #eeeeee;
+            border: 1px solid #555762;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .execution-select-control select:focus {
+            outline: none;
+            border-color: #8a8d9b;
+        }
+
+        .execution-select-control select:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .execution-select-control:has(select:disabled) {
+            opacity: 0.65;
+        }
+
+        .utility-button {
+            flex-shrink: 0;
+            padding: 7px 11px;
+            background: #3b3c46;
+            color: #dddddf;
+            border: 1px solid #555660;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .utility-button:hover:not(:disabled) {
+            background: #484954;
+        }
+
+        .utility-button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        #utility-actions {
+            display: flex;
+            flex: 0 0 auto;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        #repeat-count-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            background: #3b3c46;
+            color: #dddddf;
+            border: 1px solid #555660;
+            border-radius: 5px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        #repeat-count {
+            width: 48px;
+            padding: 4px 3px;
+            background: #252630;
+            color: #eeeeee;
+            border: 1px solid #555660;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        #repeat-count:focus {
+            outline: none;
+            border-color: #8a8d9b;
+        }
+
+        #repeat-count-control:has(#repeat-count:disabled) {
+            opacity: 0.55;
+        }
+
+        #save-execution-graph-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            background: #3b3c46;
+            color: #dddddf;
+            border: 1px solid #555660;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #save-execution-graph {
+            margin: 0;
+            accent-color: #79bd8b;
+            cursor: pointer;
+        }
+
+
+        /* =====================================
+           Question
+        ===================================== */
+
+        #question {
+            width: 100%;
+            height: 66px;
+            min-height: 66px;
+            max-height: 66px;
+            flex-shrink: 0;
+            resize: none;
+            padding: 12px;
+            background: #343541;
+            color: #eeeeee;
+            border: 1px solid #454650;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        #question:focus {
+            outline: none;
+            border-color: #777985;
+        }
+
+        #question::placeholder {
+            color: #a0a0aa;
+        }
+
+        .corpus-class-banner {
+            flex-shrink: 0;
+            padding: 8px 11px;
+            border: 1px solid #555762;
+            border-radius: 6px;
+            background: #2b2c35;
+            color: #c9cad2;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .corpus-class-banner[data-corpus-class="core"] {
+            border-color: #526a5b;
+            background: #26332c;
+            color: #c9e0d0;
+        }
+
+        .corpus-class-banner[data-corpus-class="extended"] {
+            border-color: #6b6649;
+            background: #343126;
+            color: #e2d8b2;
+        }
+
+        .corpus-class-banner[data-corpus-class="outlier"] {
+            border-color: #8a5b3f;
+            background: #382a24;
+            color: #f0c4a7;
+        }
+
+
+        /* =====================================
+           Batch execution controls and status
+        ===================================== */
+
+        #execution-control-row {
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-areas:
+                "experiment controls"
+                "status status";
+            align-items: center;
+            column-gap: 12px;
+            row-gap: 4px;
+            min-height: 54px;
+        }
+
+        #current-experiment-context {
+            grid-area: experiment;
+            justify-self: start;
+            display: flex;
+            flex: 0 1 auto;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            width: min(690px, 63vw);
+            max-width: min(690px, 63vw);
+            padding: 3px 8px;
+            border: 1px solid #454e58;
+            border-left: 3px solid #718f7b;
+            border-radius: 5px;
+            background: #292b31;
+        }
+
+        #current-experiment-label {
+            flex-shrink: 0;
+            color: #9ca8a2;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.055em;
+            white-space: nowrap;
+        }
+
+        #current-experiment-select {
+            min-width: 0;
+            flex: 1 1 0;
+            max-width: none;
+            width: 0;
+            padding: 2px 20px 2px 3px;
+            border: 0;
+            outline-offset: 2px;
+            background: transparent;
+            color: #dce5de;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        #current-experiment-select:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        #current-experiment-select option {
+            background: #292b31;
+            color: #eeeeee;
+        }
+
+        #current-experiment-context[data-state="loading"] {
+            border-left-color: #b69459;
+        }
+
+        #current-experiment-context[data-state="error"] {
+            border-left-color: #bd7478;
+        }
+
+        #status {
+            grid-area: status;
+            width: 100%;
+            min-width: 0;
+            min-height: 18px;
+            max-height: 3.2em;
+            padding-left: 4px;
+            color: #9999a3;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            overflow-y: auto;
+        }
+
+        #batch-controls {
+            grid-area: controls;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .batch-control-button {
+            min-width: 82px;
+            padding: 7px 11px;
+            border: 1px solid #555660;
+            border-radius: 5px;
+            background: #3b3c46;
+            color: #dddddf;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+        }
+
+        .batch-control-button:hover:not(:disabled) {
+            filter: brightness(1.12);
+        }
+
+        .batch-control-button:focus-visible {
+            outline: 2px solid #c5c7d0;
+            outline-offset: 2px;
+        }
+
+        .batch-control-button:disabled {
+            opacity: 0.38;
+            cursor: default;
+        }
+
+        #run-button {
+            min-width: 190px;
+            background: #354e68;
+            border-color: #52789e;
+            color: #e2effb;
+        }
+
+        #run-button[data-state="running"] {
+            background: #355c49;
+            border-color: #6b9e80;
+            color: #e0f4e7;
+        }
+
+        #run-button[data-state="paused"] {
+            background: #4c526d;
+            border-color: #8992ba;
+            color: #edf0ff;
+        }
+
+        #pause-button.active {
+            background: #665332;
+            border-color: #b69459;
+            color: #fff0ce;
+        }
+
+        #stop-button.active,
+        #stop-button.active:disabled {
+            background: #633d40;
+            border-color: #bd7478;
+            color: #ffe5e6;
+            opacity: 1;
+            cursor: default;
+        }
+
+        /* A slow brightness pulse makes active analysis easy to spot without flashing harshly. */
+        @keyframes analysis-run-attention {
+            0%, 100% {
+                /* Dim phase: half the normal brightness, retaining the strong peak. */
+                filter: brightness(0.5);
+                box-shadow: 0 0 0 0 rgba(139, 190, 160, 0);
+            }
+            50% {
+                filter: brightness(1.16);
+                box-shadow: 0 0 0 2px rgba(139, 190, 160, 0.12);
+            }
+        }
+
+        #run-button[data-state="running"],
+        #run-button[data-state="pause-requested"],
+        #run-button[data-state="stopping"],
+        #analysis-findings-run[data-state="running"],
+        #analysis-findings-run[data-state="pause-requested"],
+        #analysis-findings-run[data-state="stopping"],
+        #analysis-synthesize-issues[data-state="running"],
+        #analysis-synthesize-issues[data-state="pause-requested"],
+        #analysis-synthesize-issues[data-state="stopping"],
+        #schema-evidence-map-run[data-state="running"] {
+            animation: analysis-run-attention 1.8s ease-in-out infinite;
+        }
+
+        /* Active run controls are intentionally disabled while work is in flight. */
+        #run-button:disabled[data-state="running"],
+        #run-button:disabled[data-state="pause-requested"],
+        #run-button:disabled[data-state="stopping"],
+        #analysis-findings-run:disabled[data-state="running"],
+        #analysis-findings-run:disabled[data-state="pause-requested"],
+        #analysis-findings-run:disabled[data-state="stopping"],
+        #analysis-synthesize-issues:disabled[data-state="running"],
+        #analysis-synthesize-issues:disabled[data-state="pause-requested"],
+        #analysis-synthesize-issues:disabled[data-state="stopping"],
+        #schema-evidence-map-run:disabled[data-state="running"] {
+            opacity: 1;
+        }
+
+        #run-button[data-state="complete"],
+        #run-button:disabled[data-state="complete"] {
+            background: #365b4b;
+            border-color: #75a58a;
+            color: #e5f5eb;
+            opacity: 0.88;
+            cursor: default;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #run-button[data-state="running"],
+            #run-button[data-state="pause-requested"],
+            #run-button[data-state="stopping"],
+            #analysis-findings-run[data-state="running"],
+            #analysis-findings-run[data-state="pause-requested"],
+            #analysis-findings-run[data-state="stopping"],
+            #analysis-synthesize-issues[data-state="running"],
+            #analysis-synthesize-issues[data-state="pause-requested"],
+            #analysis-synthesize-issues[data-state="stopping"],
+            #schema-evidence-map-run[data-state="running"] {
+                animation: none;
+                filter: brightness(1.12);
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .connection-provider-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .connection-fields-llm {
+                grid-template-columns: 88px minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            #execution-control-row {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas:
+                    "experiment"
+                    "controls"
+                    "status";
+                align-items: stretch;
+                row-gap: 6px;
+            }
+
+            #current-experiment-context {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            #current-experiment-select {
+                flex: 1;
+                max-width: none;
+            }
+
+            #batch-controls {
+                justify-content: flex-end;
+            }
+
+            .connection-setup-heading,
+            .connection-continue-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .connection-fields {
+                grid-template-columns: 78px minmax(0, 1fr);
+            }
+
+            #connection-continue {
+                align-self: flex-end;
+            }
+        }
+
+
+        /* =====================================
+           Narrow screens
+        ===================================== */
+
+        @media (max-width: 850px) {
+            body {
+                padding: 8px;
+                gap: 8px;
+            }
+
+            #execution-view {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+            }
+
+            #analysis-workspace-layout {
+                --analysis-console-width: 260px;
+                --analysis-console-min-width: 180px;
+                grid-template-columns:
+                    minmax(0, 1fr)
+                    10px
+                    minmax(var(--analysis-console-min-width), var(--analysis-console-width));
+            }
+
+            #analysis-split-layout {
+                grid-template-rows:
+                    minmax(120px, 1fr)
+                    10px
+                    minmax(var(--analysis-inspection-min-height), var(--analysis-inspection-height));
+            }
+
+            #mode-selector {
+                gap: 8px;
+            }
+        }
+
+
+        /* =====================================
+           Batch execution visualisation
+        ===================================== */
+
+        .batch-visualisation {
+            margin: 12px 0 14px;
+            padding: 9px 2px 12px;
+            border-top: 1px solid #555660;
+            border-bottom: 1px solid #454650;
+            color: #dddddf;
+        }
+
+        .batch-viz-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px 12px;
+            cursor: pointer;
+            list-style: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .batch-viz-heading::-webkit-details-marker {
+            display: none;
+        }
+
+        .batch-viz-heading::before {
+            content: "▾";
+            color: #aeb0ba;
+            margin-right: 2px;
+        }
+
+        .batch-visualisation:not([open]) .batch-viz-heading::before {
+            content: "▸";
+        }
+
+        .batch-viz-heading-status {
+            color: #a9bba9;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .batch-viz-content {
+            padding-top: 8px;
+        }
+
+        .batch-viz-scale-note {
+            color: #92949f;
+            font-size: 10px;
+            margin: 0 0 6px 29px;
+        }
+
+        .batch-viz-rows {
+            display: grid;
+            gap: 4px;
+        }
+
+        .batch-viz-run {
+            display: grid;
+            grid-template-columns: 25px minmax(30px, 1fr) 56px 7px;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+            min-width: 0;
+            padding: 1px 0;
+            border: 0;
+            border-radius: 3px;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .batch-viz-run:hover,
+        .batch-viz-run:focus-visible {
+            outline: none;
+            background: #41424d;
+        }
+
+        .batch-viz-run-number {
+            color: #a8aab4;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        .batch-viz-run svg {
+            display: block;
+            width: 100%;
+            height: 11px;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .batch-viz-total {
+            color: #c7c8cf;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        .batch-viz-status {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            justify-self: end;
+        }
+
+        .batch-viz-status.success {
+            background: #91c5a2;
+        }
+
+        .batch-viz-status.failure {
+            background: #d58e86;
+        }
+
+        .batch-viz-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 13px;
+            margin: 8px 0 10px 32px;
+        }
+
+        .batch-viz-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #aeb0ba;
+            font-size: 10px;
+        }
+
+        .batch-viz-swatch {
+            width: 8px;
+            height: 8px;
+            flex: 0 0 8px;
+            border-radius: 2px;
+        }
+
+        .batch-viz-footer {
+            display: grid;
+            gap: 6px;
+            margin: 8px 0 0 32px;
+            padding-top: 8px;
+            border-top: 1px solid #454650;
+        }
+
+        .batch-viz-id-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 9px;
+        }
+
+        .batch-viz-summary-label {
+            color: #9698a3;
+            font-size: 10px;
+        }
+
+        .batch-viz-id {
+            color: #c7c5d1;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .batch-viz-count-row {
+            color: #b5b6bf;
+            font-size: 10px;
+        }
+
+        .batch-viz-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px 14px;
+            margin-top: 2px;
+        }
+
+        .batch-viz-summary-metric {
+            display: grid;
+            min-width: 0;
+            gap: 2px;
+        }
+
+        .batch-viz-summary-value {
+            color: #e0dfe5;
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .batch-viz-summary-detail,
+        .batch-viz-note {
+            color: #92949f;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .batch-viz-note {
+            margin-top: 2px;
+        }
+
+        .batch-viz-highlight {
+            background: #454653;
+            box-shadow: 0 0 0 2px #a99bc0;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        @media (max-width: 520px) {
+            .batch-viz-summary-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .batch-viz-run {
+                grid-template-columns: 22px minmax(24px, 1fr) 48px 6px;
+                gap: 5px;
+            }
+
+            .batch-viz-footer,
+            .batch-viz-legend {
+                margin-left: 27px;
+            }
+        }
+
+
+        /* =====================================
+           Documentation workspace
+        ===================================== */
+        #docs-view {
+            display: grid;
+            grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        #docs-navigation-panel,
+        #docs-reader-panel {
+            min-width: 0;
+            min-height: 0;
+        }
+
+        #docs-navigation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            padding: 12px;
+        }
+
+        #docs-search {
+            width: 100%;
+            padding: 9px 10px;
+            color: #eeeeee;
+            background: #242530;
+            border: 1px solid #50515e;
+            border-radius: 6px;
+        }
+
+        #docs-search-status {
+            min-height: 0;
+            color: #9298a7;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        #docs-navigation {
+            overflow: auto;
+            min-height: 0;
+        }
+
+        .docs-nav-group {
+            margin: 15px 7px 6px;
+            color: #9298a7;
+            font-size: 10px;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .docs-nav-group:first-child { margin-top: 4px; }
+
+        .docs-nav-item {
+            display: block;
+            width: 100%;
+            padding: 8px 9px;
+            text-align: left;
+            color: #c9cbd4;
+            background: transparent;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .docs-nav-item:hover { background: #383944; color: #ffffff; }
+        .docs-nav-item[aria-current="true"] {
+            color: #ffffff;
+            background: #3b4656;
+            box-shadow: inset 3px 0 #79a9cf;
+        }
+
+        .docs-search-result {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+            margin: 3px 0;
+            padding: 9px;
+            text-align: left;
+            color: #c9cbd4;
+            background: transparent;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .docs-search-result:hover { background: #383944; color: #ffffff; }
+        .docs-search-result[aria-current="true"] {
+            background: #3b4656;
+            box-shadow: inset 3px 0 #79a9cf;
+        }
+        .docs-search-result-title { color: #eef0f5; font-size: 13px; font-weight: 600; }
+        .docs-search-result-meta { color: #9298a7; font-size: 10px; }
+        .docs-search-result-snippet { color: #bfc4d0; font-size: 11px; line-height: 1.45; }
+        .docs-search-snippet-hit { color: #17191f; background: #e6c66e; border-radius: 2px; }
+        #docs-article mark.docs-search-hit {
+            color: #17191f;
+            background: #e6c66e;
+            border-radius: 3px;
+            padding: 0 2px;
+            box-shadow: 0 0 0 1px rgba(230,198,110,.22);
+        }
+
+        #docs-reader-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+            gap: 22px;
+            height: 100%;
+            min-height: 0;
+            padding: 20px 22px;
+        }
+
+        #docs-article {
+            min-width: 0;
+            overflow: auto;
+            padding: 0 8px 24px 0;
+            color: #d9dbe3;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
+        #docs-article h1,
+        #docs-article h2,
+        #docs-article h3,
+        #docs-article h4 { color: #f0f1f5; line-height: 1.3; scroll-margin-top: 12px; }
+        #docs-article h1 { font-size: 27px; margin: 4px 0 20px; }
+        #docs-article h2 { font-size: 21px; margin: 30px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #484a56; }
+        #docs-article h3 { font-size: 17px; margin: 24px 0 9px; }
+        #docs-article a { color: #91bce4; }
+        #docs-article blockquote { margin: 16px 0; padding: 5px 15px; border-left: 3px solid #718ba7; color: #bfc4d0; background: #292d38; }
+        #docs-article pre { overflow: auto; padding: 13px; background: #191a21; border: 1px solid #41434f; border-radius: 6px; }
+        #docs-article pre.docs-plain-text {
+            white-space: pre;
+            overflow-x: auto;
+            tab-size: 4;
+        }
+        #docs-article code { font-family: Consolas, monospace; font-size: .9em; }
+        #docs-article :not(pre) > code { padding: 2px 5px; background: #242630; border-radius: 4px; }
+        #docs-article table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+        #docs-article th, #docs-article td { padding: 8px 10px; border: 1px solid #4a4c58; text-align: left; }
+        #docs-article th { background: #30323d; }
+        #docs-article img { max-width: 100%; height: auto; }
+        #docs-article hr { border: 0; border-top: 1px solid #484a56; margin: 24px 0; }
+        #docs-article .docs-mermaid {
+            max-width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+            padding: 14px;
+            color: #e3e6ed;
+            background: #20232d;
+            border: 1px solid #454956;
+            border-radius: 7px;
+            text-align: center;
+        }
+        #docs-article .docs-mermaid svg {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        #docs-article .docs-mermaid-error {
+            overflow: auto;
+            white-space: pre;
+            text-align: left;
+            color: #e4d3a8;
+        }
+        #docs-article .docs-render-error {
+            margin: 10px 0;
+            color: #e4c27b;
+            font-size: 12px;
+        }
+        #docs-article .docs-unlisted-link,
+        #docs-article .docs-invalid-link { color: #c99c75; text-decoration: underline dotted; }
+
+        #docs-toc {
+            align-self: start;
+            position: sticky;
+            top: 0;
+            max-height: 100%;
+            overflow: auto;
+            padding-left: 14px;
+            border-left: 1px solid #484a56;
+        }
+
+        #docs-toc[hidden] { display: none; }
+        .docs-toc-title { margin-bottom: 10px; color: #9298a7; font-size: 10px; letter-spacing: 1.1px; }
+        .docs-toc-link { display: block; margin: 7px 0; color: #bfc5d1; text-decoration: none; font-size: 11px; line-height: 1.4; }
+        .docs-toc-link:hover { color: #ffffff; }
+        .docs-toc-level-3 { padding-left: 10px; color: #969dac; }
+        .docs-empty-state, .docs-loading { color: #9298a7; font-size: 13px; }
+
+        @media (max-width: 900px) {
+            #docs-reader-content { grid-template-columns: minmax(0, 1fr); }
+            #docs-toc { display: none; }
+        }
+
+        @media (max-width: 650px) {
+            #docs-view { grid-template-columns: 155px minmax(0, 1fr); }
+            #docs-reader-content { padding: 12px; }
+            #docs-article h1 { font-size: 22px; }
+        }
+
+    </style>
+</head>
+
+<body data-app-state="locked">
+
+    <!-- Top-level workspace views -->
+
+    <div id="workspace-tabs" role="tablist" aria-label="Workbench views" inert>
+        <button
+            id="execution-view-tab"
+            class="workspace-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="execution-view"
+        >Execution</button>
+
+        <button
+            id="analysis-view-tab"
+            class="workspace-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="analysis-view"
+            tabindex="-1"
+        >Analysis</button>
+
+        <button
+            id="docs-view-tab"
+            class="workspace-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="docs-view"
+            tabindex="-1"
+        >Docs</button>
+    </div>
+
+
+    <main id="workspace">
+
+        <!-- Existing execution UI remains intact in its own view. -->
+        <section
+            id="execution-view"
+            class="workspace-view"
+            role="tabpanel"
+            aria-labelledby="execution-view-tab"
+        >
+            <section id="answer-panel" class="panel" aria-label="Answer" inert>
+                <div class="panel-heading">Answer</div>
+
+                <div id="answer" class="panel-content" tabindex="0">
+                    <div class="protocol-placeholder answer-instructions">
+                        <p>Ready. To run an experiment:</p>
+                        <ol>
+                            <li>Select the <strong>EXPERIMENT</strong>.</li>
+                            <li>Select the <strong>Question Analysis Mode</strong>.</li>
+                            <li>Enter the <strong>Question</strong>.</li>
+                            <li>Select the <strong>Corpus</strong>.</li>
+                            <li>Set the <strong>Repeat</strong> count using the up-down arrows.</li>
+                            <li>Optionally, check <strong>Save Execution Graph</strong> to save the experiment data to the graph database.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" aria-label="LLM interaction protocol">
+                <div class="panel-heading">LLM interaction</div>
+
+                <div id="protocol" class="panel-content protocol-scroll" tabindex="0">
+                    <section id="connection-setup" aria-labelledby="connection-setup-heading">
+                        <div class="connection-setup-heading">
+                            <strong id="connection-setup-heading">Provider Connections</strong>
+                            <span id="connection-setup-status" role="status" aria-live="polite" data-state="neutral">
+                                Test both connections, then select Continue.
+                            </span>
+                        </div>
+
+                        <div class="connection-provider-grid">
+                            <section class="connection-provider" aria-labelledby="neo4j-connection-heading">
+                                <h3 id="neo4j-connection-heading">Local Neo4j Graph Database Connection</h3>
+                                <div class="connection-fields connection-fields-neo4j">
+                                    <label for="neo4j-url">URL</label>
+                                    <input id="neo4j-url" type="text" spellcheck="false" autocomplete="url" placeholder="neo4j://localhost:7687">
+
+                                    <label for="neo4j-instance-name">Instance Name</label>
+                                    <input id="neo4j-instance-name" type="text" autocomplete="off" placeholder="assist">
+
+                                    <label for="neo4j-database-name">Database Name</label>
+                                    <input id="neo4j-database-name" type="text" autocomplete="off" placeholder="neo4j">
+
+                                    <label for="neo4j-user-name">User Name</label>
+                                    <input id="neo4j-user-name" type="text" autocomplete="username" placeholder="neo4j">
+
+                                    <label for="neo4j-password">Password</label>
+                                    <input id="neo4j-password" type="password" autocomplete="current-password" placeholder="Neo4j password">
+                                </div>
+                                <div class="connection-test-row">
+                                    <button id="neo4j-test-button" class="utility-button" type="button">Test Graph Database Connection</button>
+                                    <span id="neo4j-test-status" role="status" aria-live="polite" data-state="neutral">Not tested</span>
+                                </div>
+                                <div class="connection-provider-install">
+                                    <div>Not got a local instance installed?</div>
+                                    <a href="https://neo4j.com/docs/desktop/current/installation/" target="_blank" rel="noopener noreferrer">Neo4j Installer</a>
+                                </div>
+                            </section>
+
+                            <section class="connection-provider" aria-labelledby="llm-connection-heading">
+                                <h3 id="llm-connection-heading">Local LLM</h3>
+                                <div class="connection-fields connection-fields-llm">
+                                    <label for="llm-url">URL</label>
+                                    <input id="llm-url" type="url" spellcheck="false" autocomplete="url" placeholder="http://localhost:11434/api/chat">
+                                </div>
+                                <div class="connection-test-row">
+                                    <button id="llm-test-button" class="utility-button" type="button">Test LLM Connection</button>
+                                    <span id="llm-test-status" role="status" aria-live="polite" data-state="neutral">Not tested</span>
+                                </div>
+                                <div class="connection-provider-install">
+                                    <div>Not got a local instance installed?</div>
+                                    <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Ollama Installer</a>
+                                </div>
+                                <p class="connection-storage-note">
+                                    Connection settings are stored in this browser's localStorage. Use a dedicated local Neo4j account.
+                                </p>
+                            </section>
+                        </div>
+
+                        <div class="connection-continue-row">
+                            <span>Both connections must pass before the workbench can be used.</span>
+                            <button id="connection-continue" type="button" disabled>Continue</button>
+                        </div>
+                        <p class="connection-licences-note">A Technology Analysis Project by openmatrixproject - Copyright Paul Elford 2026. See Docs page for licenses</p>
+                    </section>
+
+                    <section class="provider-safety-warning" aria-labelledby="provider-safety-warning-heading">
+                        <h3 id="provider-safety-warning-heading">WARNING</h3>
+                        <p>This is a concept evaluation to provoke a conversation and <strong>NOT a product</strong>. Credential secrets are stored in the browser's localStorage and are therefore accessible to JavaScript running in this browser.</p>
+                        <p>Do not use connection credentials for providers that contain secure information or personal details. Do not run experiments containing secure information or personal details.</p>
+                        <p>The purpose of this project is to discover, through experimentation, the optimisation techniques that apply to an LLM when used for StructuredOutput.</p>
+                        <p>These optimisation techniques fall under the following categories (amongst others):</p>
+                        <ul>
+                            <li>Capability boundary separation between application and LLM</li>
+                            <li>Asset design (aka prompt structure/content/role)</li>
+                            <li>Stability</li>
+                            <li>Probabilistic Profiling</li>
+                            <li>Capability Boundary Testing</li>
+                        </ul>
+                        <p>This is a domain-neutral workbench. Build your own domain support packages (perhaps in a future release).</p>
+                    </section>
+
+                    <div class="protocol-placeholder">
+                        The provider request and raw response will appear here for each execution.
+                        The request body is the exact JSON string sent by the application.
+                        The response body is shown as received, before application parsing.
+                    </div>
+                </div>
+            </section>
+        </section>
+
+
+        <!-- Analysis workspace: property, observed-outcome and LLM findings layers. -->
+        <section
+            id="analysis-view"
+            class="workspace-view"
+            role="tabpanel"
+            aria-labelledby="analysis-view-tab"
+            hidden
+            inert
+        >
+            <div id="analysis-workspace-layout">
+                <div id="analysis-split-layout">
+                <section id="analysis-canvas-panel" class="panel" aria-label="Interpretation">
+                    <div class="panel-heading">Interpretation</div>
+                    <div id="analysis-canvas" class="panel-content">
+                        <div id="analysis-toolbar">
+                            <label for="analysis-schema-select">Schema</label>
+                            <select id="analysis-schema-select" disabled aria-label="Schema configuration supplied by Experiment">
+                                <option>Open Analysis to load Current Experiment</option>
+                            </select>
+                            <label for="analysis-corpus-purpose">Population</label>
+                            <select id="analysis-corpus-purpose" aria-label="Population" title="Select the population for Findings and Intervention Analysis. Asset development excludes Outliers; resilience testing includes Outliers only.">
+                                <option value="" selected>Choose purpose…</option>
+                                <option value="asset_development">Asset development · Core + selected Extended</option>
+                                <option value="resilience_test">Resilience testing · Outliers only</option>
+                            </select>
+                            <details id="analysis-extended-selection" hidden>
+                                <summary id="analysis-extended-summary">Extended questions · 0 selected</summary>
+                                <div id="analysis-extended-options" role="group" aria-label="Select Extended questions to include in asset development"></div>
+                            </details>
+                            <label for="analysis-findings-run-scope">Batches</label>
+                            <select id="analysis-findings-run-scope" aria-label="Findings analysis run scope">
+                                <option value="one" selected>One pending</option>
+                                <option value="all">All pending</option>
+                            </select>
+                            <button id="analysis-refresh" type="button">↻ Refresh</button>
+                            <div id="schema-evidence-map-controls" class="analysis-run-control-group" role="group" aria-label="Schema Evidence Map controls">
+                                <label for="schema-evidence-repeat-count">Map repeats</label>
+                                <input id="schema-evidence-repeat-count" type="number" min="1" max="50" step="1" value="5" inputmode="numeric" title="Number of independent LLM evidence-mapping requests (1–50).">
+                                <button id="schema-evidence-map-run" type="button" disabled title="Map source-text evidence to each Schema Property for the most recently completed Schema-mode Question Analysis batch.">▶ Run Schema Evidence Map</button>
+                                <button id="schema-evidence-map-stop" type="button" disabled title="Stop after the current evidence-mapping request completes.">■ Stop</button>
+                            </div>
+                            <div id="analysis-findings-run-controls" class="analysis-run-control-group" role="group" aria-label="Findings analysis controls">
+                                <button id="analysis-findings-run" type="button" disabled data-state="idle" title="Run Findings Analysis for one pending execution or all pending executions in the explicitly selected corpus population." aria-label="Run Findings Analysis">▶ Run Findings Analysis</button>
+                                <button id="analysis-findings-pause" type="button" disabled title="Pause after the current execution assessment has been persisted." aria-label="Pause Findings Analysis">Ⅱ Pause</button>
+                                <button id="analysis-findings-stop" type="button" disabled title="Stop after the current execution assessment has been persisted. Completed assessments are retained." aria-label="Stop Findings Analysis">■ Stop</button>
+                            </div>
+                            <div id="analysis-issue-run-controls" class="analysis-run-control-group" role="group" aria-label="Intervention analysis controls">
+                                <button id="analysis-synthesize-issues" type="button" disabled data-state="idle" title="Run intervention analysis after every saved execution has a completed findings assessment. Zero-finding assessments are valid." aria-label="Run Intervention Analysis">▶ Run Intervention Analysis</button>
+                                <button id="analysis-issue-pause" type="button" disabled title="Pause after the current LLM transaction completes." aria-label="Pause Intervention Analysis">Ⅱ Pause</button>
+                                <button id="analysis-issue-stop" type="button" disabled title="Stop at the next safe persistence checkpoint. Completed records are retained; incomplete comparisons remain a non-authoritative preview." aria-label="Stop Intervention Analysis">■ Stop</button>
+                            </div>
+                            <span id="analysis-scope-summary">No analysis data loaded</span>
+                        </div>
+                        <div
+                            id="analysis-corpus-banner"
+                            class="corpus-class-banner"
+                            data-corpus-class="unclassified"
+                            role="status"
+                            aria-live="polite"
+                        >Select an analysis purpose to define the population. Outliers are never included in asset-development analysis.</div>
+                        <div id="analysis-issue-progress-row" hidden>
+                            <progress id="analysis-issue-progress" max="1" value="0" aria-label="Intervention analysis phase progress"></progress>
+                            <span id="analysis-issue-progress-text" aria-live="polite">Waiting to run Intervention Analysis.</span>
+                        </div>
+                        <div id="analysis-status" role="status" aria-live="polite">
+                            Open Analysis to retrieve schema and execution evidence from Neo4j.
+                        </div>
+                        <div id="schema-evidence-map-progress-row" hidden>
+                            <progress id="schema-evidence-map-progress" max="1" value="0" aria-label="Schema Evidence Map repeat progress"></progress>
+                            <span id="schema-evidence-map-progress-text" aria-live="polite">Waiting to run Schema Evidence Map.</span>
+                        </div>
+                        <section id="schema-evidence-map-panel" hidden aria-label="Schema Evidence Map results">
+                            <div id="schema-evidence-map-content"></div>
+                        </section>
+                        <div id="analysis-chart-scroll">
+                            <div id="analysis-chart">
+                                <div class="analysis-placeholder-title">Analysis canvas</div>
+                                <div class="analysis-placeholder-description">
+                                    The interpretation properties, observed outcomes, execution findings and shared issues/interventions will appear here.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div
+                    id="analysis-splitter"
+                    role="separator"
+                    aria-label="Resize analysis canvas and inspection area"
+                    aria-orientation="horizontal"
+                    aria-controls="analysis-canvas-panel analysis-inspection-panel"
+                    aria-valuemin="40"
+                    aria-valuenow="170"
+                    aria-valuemax="500"
+                    tabindex="0"
+                    title="Drag to resize. Use the arrow keys, Home or End. Double-click to reset."
+                ></div>
+
+                <section id="analysis-inspection-panel" class="panel" aria-label="Analysis inspection">
+                    <div class="panel-heading analysis-inspection-heading">
+                        <span>Inspection</span>
+                        <button id="analysis-validation-failure-events" class="analysis-validation-event-control" type="button" hidden aria-expanded="false" aria-controls="analysis-validation-failure-event-nav">Validation failure events (0)</button>
+                    </div>
+                    <div id="analysis-validation-failure-event-nav" class="inspection-validation-event-nav" hidden aria-label="Validation failure event navigation"></div>
+                    <details id="analysis-validation-failure-comparison" class="analysis-validation-failure-comparison">
+                        <summary>Compare validation failures across Experiments</summary>
+                        <div id="analysis-validation-failure-comparison-content" class="validation-failure-comparison-content"></div>
+                    </details>
+                    <div id="analysis-inspection" class="panel-content">
+                        <div class="analysis-placeholder-description">
+                            Details for a selected analysis element will appear here.
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <div
+                    id="analysis-console-splitter"
+                    role="separator"
+                    aria-label="Resize analysis workspace and console"
+                    aria-orientation="vertical"
+                    aria-controls="analysis-split-layout analysis-console-panel"
+                    aria-valuemin="180"
+                    aria-valuenow="320"
+                    aria-valuemax="640"
+                    tabindex="0"
+                    title="Drag to resize. Use the arrow keys, Home or End. Double-click to reset."
+                ></div>
+
+                <aside id="analysis-console-panel" class="panel" aria-label="Event Log">
+                    <div class="panel-heading">Event Log</div>
+                    <div id="analysis-console-panel-content" class="panel-content">
+                        <details id="analysis-issue-console">
+                            <summary>Event Log <span id="analysis-issue-console-count">0 events</span></summary>
+                            <div id="analysis-issue-console-content">
+                                <div id="analysis-issue-console-output" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Event Log"></div>
+                                <div id="analysis-issue-console-actions">
+                                    <button id="analysis-issue-console-clear" class="utility-button" type="button">Clear</button>
+                                    <button id="analysis-issue-console-copy" class="utility-button" type="button">Copy Log</button>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Curated, read-only project documentation. -->
+        <section
+            id="docs-view"
+            class="workspace-view"
+            role="tabpanel"
+            aria-labelledby="docs-view-tab"
+            hidden
+            inert
+        >
+            <section id="docs-navigation-panel" class="panel" aria-label="Documentation navigation">
+                <div class="panel-heading">Documents</div>
+                <div id="docs-navigation-content" class="panel-content">
+                    <input id="docs-search" type="search" placeholder="Search documents and contents…" aria-label="Search documents and contents">
+                    <div id="docs-search-status" role="status" aria-live="polite"></div>
+                    <nav id="docs-navigation" aria-label="Available documents and search results"></nav>
+                </div>
+            </section>
+            <section id="docs-reader-panel" class="panel" aria-label="Document reader">
+                <div class="panel-heading">
+                    <span id="docs-document-title">Documentation</span>
+                    <span id="docs-document-path" style="float:right;color:#9298a7;font-size:11px;font-weight:normal"></span>
+                </div>
+                <div id="docs-reader-content" class="panel-content">
+                    <article id="docs-article" tabindex="0"><p class="docs-loading">Loading documentation…</p></article>
+                    <nav id="docs-toc" aria-label="On this page" hidden></nav>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+
+    <!-- Mode selector and context export -->
+
+    <div id="controls-row" inert>
+
+        <div id="execution-options-group" aria-label="Next question execution options">
+            <div id="mode-selector">
+                <label
+                    id="question-analysis-mode-control"
+                    class="execution-select-control"
+                    for="question-analysis-mode"
+                    title="Select the interpretation assets to apply to this question."
+                >
+                    Question Analysis Mode
+                    <select id="question-analysis-mode" aria-label="Question Analysis Mode" required>
+                        <option value="" selected>Choose Question Analysis Mode...</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="execution-options" aria-label="Settings for the next question execution">
+                <label id="corpus-class-control" class="execution-select-control" for="corpus-class" title="Classification of this question relative to the current application support envelope">
+                    Corpus
+                    <select id="corpus-class" required>
+                        <option value="" selected>Select Class...</option>
+                        <option value="core">Core</option>
+                        <option value="extended">Extended</option>
+                        <option value="outlier">Outlier</option>
+                    </select>
+                </label>
+
+                <label id="repeat-count-control" for="repeat-count" title="Number of sequential executions to perform for this question">
+                    Repeat
+                    <input
+                        id="repeat-count"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="1"
+                        inputmode="numeric"
+                    >
+                </label>
+
+                <label id="save-execution-graph-control" title="Save completed execution records and their related graph data to Neo4j">
+                    <input
+                        id="save-execution-graph"
+                        type="checkbox"
+                    >
+                    Save Execution Graph
+                </label>
+            </div>
+        </div>
+
+        <div id="utility-actions">
+            <button
+                id="copy-context"
+                class="utility-button"
+                type="button"
+                disabled
+                title="Copy a provider-independent representation of the latest LLM request"
+            >
+                Copy Context
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- Question input -->
+
+    <textarea
+        id="question"
+        inert
+        rows="3"
+        placeholder="Enter your question... (Enter to run/resume, Shift+Enter for newline)"
+    ></textarea>
+
+
+    <div
+        id="corpus-class-banner"
+        class="corpus-class-banner"
+        inert
+        data-corpus-class="unclassified"
+        role="status"
+        aria-live="polite"
+    >Select a corpus class before running. The classification is saved with every execution.</div>
+
+
+    <!-- Status -->
+
+    <div id="execution-control-row" inert>
+
+        <div
+            id="current-experiment-context"
+            data-state="loading"
+            role="group"
+            aria-label="Current experiment workspace context"
+            title="The selected workspace experiment. Execution and Analysis integration will be connected in the next implementation increments."
+        >
+            <label id="current-experiment-label" for="current-experiment-select">EXPERIMENT</label>
+            <select id="current-experiment-select" aria-label="Experiment" disabled>
+                <option value="" selected>Loading experiments...</option>
+            </select>
+        </div>
+
+        <div id="status" aria-live="polite"></div>
+
+        <div id="batch-controls" class="analysis-run-control-group" role="group" aria-label="Question analysis controls">
+            <button
+                id="run-button"
+                class="batch-control-button"
+                type="button"
+                disabled
+                data-state="idle"
+                title="Run Question Analysis (Enter). When paused, resume the current batch."
+            >▶ Run Question Analysis</button>
+
+            <button
+                id="pause-button"
+                class="batch-control-button"
+                type="button"
+                disabled
+                title="Pause after the current execution finishes."
+            >Ⅱ Pause</button>
+
+            <button
+                id="stop-button"
+                class="batch-control-button"
+                type="button"
+                disabled
+                title="Stop after the current execution finishes."
+            >■ Stop</button>
+        </div>
+
+    </div>
+
+
+    <script src="./lib/marked/marked.umd.js"></script>
+    <script src="./lib/dompurify/purify.min.js"></script>
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>

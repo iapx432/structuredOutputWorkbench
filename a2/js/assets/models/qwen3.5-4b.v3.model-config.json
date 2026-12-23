@@ -1,0 +1,26 @@
+{
+  "id": "qwen3.5-4b",
+  "version": 3,
+  "name": "Qwen 3.5 4B (Ollama, thinking disabled)",
+  "description": "Qwen 3.5 4B profile with thinking explicitly disabled for structured extraction. Retains the v2 context and output-token settings.",
+  "model": {
+    "provider": "ollama",
+    "tag": "qwen3.5:4b"
+  },
+  "parameters": {
+    "num_ctx": 16384,
+    "num_predict": 8192
+  },
+  "providerRequest": {
+    "stream": false,
+    "think": false
+  },
+  "notes": [
+    "This version retains the model tag, num_ctx=16384 and num_predict=8192 from profile v2.",
+    "The only request-behaviour change from profile v2 is the explicit top-level Ollama think=false setting.",
+    "Ollama /api/show for qwen3.5:4b reports thinking values [false, true] with default true; think=false is therefore an explicitly supported profile setting.",
+    "think is a top-level /api/chat request property, not an entry in options.",
+    "The application request builder forwards providerRequest fields at the top level and continues to apply the generated JSON Schema format constraint in schema mode.",
+    "The earlier qwen3.5-4b profile v2 remains unchanged for reproducibility."
+  ]
+}

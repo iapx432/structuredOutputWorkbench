@@ -1,0 +1,149 @@
+{
+  "id": "journey-interpreter",
+  "version": 3,
+  "name": "Location and Time",
+  "description": "Structural representation of the properties which exist for location and time. The locationType value is an open text descriptor or null: the interpretation assets require it to be present in the user's wording.",
+  "format": "project-defined-structured-output-schema",
+  "rootObject": "LocationAndTime",
+  "definitions": {
+    "InterpretationProperty": {
+      "description": "Common structure returned for each interpreted property.",
+      "type": "object",
+      "members": {
+        "value": {
+          "description": "The value extracted or interpreted from the user's input. Use null when no value can be established."
+        },
+        "confidence": {
+          "dataType": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The model's estimated confidence in the extracted value. Null if not assessed."
+        },
+        "status": {
+          "dataType": "string",
+          "allowedValues": [
+            "resolved",
+            "inferred",
+            "ambiguous",
+            "incomplete",
+            "missing",
+            "invalid"
+          ],
+          "description": "The interpretation status of this property."
+        },
+        "clarificationRequired": {
+          "dataType": "boolean",
+          "description": "Whether additional information is required to resolve this property."
+        },
+        "clarification": {
+          "dataType": [
+            "string",
+            "null"
+          ],
+          "description": "Explanation of the ambiguity or information needed for clarification. Null when clarification is not required."
+        }
+      },
+      "requiredMembers": [
+        "value",
+        "confidence",
+        "status",
+        "clarificationRequired",
+        "clarification"
+      ],
+      "allowAdditionalMembers": false
+    }
+  },
+  "objects": {
+    "LocationAndTime": {
+      "type": "object",
+      "members": {
+        "locationName": {
+          "valueType": [
+            "string",
+            "null"
+          ],
+          "$ref": "#/definitions/InterpretationProperty"
+        },
+        "locationType": {
+          "valueType": [
+            "string",
+            "null"
+          ],
+          "$ref": "#/definitions/InterpretationProperty"
+        },
+        "time": {
+          "valueType": [
+            "string",
+            "null"
+          ],
+          "$ref": "#/definitions/InterpretationProperty"
+        },
+        "timeDescription": {
+          "valueType": [
+            "string",
+            "null"
+          ],
+          "$ref": "#/definitions/InterpretationProperty"
+        }
+      },
+      "requiredMembers": [
+        "locationName",
+        "locationType",
+        "time",
+        "timeDescription"
+      ],
+      "allowAdditionalMembers": false
+    }
+  },
+  "constraints": [
+    {
+      "id": "clarification-required-has-text",
+      "scope": "property",
+      "description": "When clarification is required, clarification must be a non-empty string.",
+      "when": {
+        "member": "clarificationRequired",
+        "equals": true
+      },
+      "require": {
+        "member": "clarification",
+        "rule": "nonEmptyString"
+      }
+    },
+    {
+      "id": "clarification-null-when-not-required",
+      "scope": "property",
+      "description": "When clarification is not required, clarification must be null.",
+      "when": {
+        "member": "clarificationRequired",
+        "equals": false
+      },
+      "require": {
+        "member": "clarification",
+        "equals": null
+      }
+    },
+    {
+      "id": "location-type-requires-location-name",
+      "scope": "object",
+      "description": "A location type cannot be established when no location name has been established.",
+      "condition": {
+        "property": "locationName.value",
+        "equals": null
+      },
+      "require": {
+        "property": "locationType.value",
+        "equals": null
+      }
+    }
+  ],
+  "notes": [
+    "This is the project's declarative schema representation, not JSON Schema.",
+    "All $ref references resolve within this schema asset.",
+    "The current application generates an Ollama-compatible JSON Schema from its JavaScript SchemaDefinition and SchemaProperty classes when schema mode is selected. That generated provider constraint is not embedded here as a second schema language.",
+    "Property meanings are captured in the corresponding semantics asset; this file describes the output structure and value constraints.",
+    "Schema v3 removes the closed locationType enum. A non-null locationType must still be explicitly stated in the user's wording under the corresponding semantics and guidance; open string representation does not authorize real-world classification or enrichment."
+  ]
+}

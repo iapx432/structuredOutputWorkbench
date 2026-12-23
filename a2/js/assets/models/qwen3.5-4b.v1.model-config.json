@@ -1,0 +1,22 @@
+{
+  "id": "qwen3.5-4b",
+  "version": 1,
+  "name": "Qwen 3.5 4B (Ollama)",
+  "description": "Runnable model profile for the locally available Qwen 3.5 4B model.",
+  "model": {
+    "provider": "ollama",
+    "tag": "qwen3.5:4b"
+  },
+  "parameters": {
+    "num_ctx": 16384
+  },
+  "providerRequest": {
+    "stream": false
+  },
+  "notes": [
+    "The profile deliberately retains the existing num_ctx=16384 and stream=false settings so the initial comparison changes only the model.",
+    "Temperature, top_p, top_k, seed and other Ollama generation options are not explicitly supplied; Ollama/model defaults apply.",
+    "The Ollama endpoint URL is deployment configuration in js/config/config.js and is not copied into this portable model profile.",
+    "The application sends role-labelled messages using POST /api/chat."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "structured-output-workbench-a3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "migrations:manifest": "node scripts/updateMigrationManifest.mjs"
+  }
+}

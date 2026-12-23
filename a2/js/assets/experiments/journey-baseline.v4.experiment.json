@@ -1,0 +1,99 @@
+{
+  "id": "journey-baseline",
+  "version": 4,
+  "name": "Journey interpreter baseline — Qwen 3.5 4B extended output",
+  "description": "Version 4 retains the v3 interpretation assets and runtime selections but uses Qwen model profile v2 with num_predict=8192 to avoid the observed 2048-token recovery truncation.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 2
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "This experiment version changes the model profile from LFM3 1.7B to Qwen 3.5 4B.",
+    "Schema, guidance, semantics, examples, reference context, question set and runtime selections are retained from journey-baseline v2.",
+    "The Qwen model profile retains num_ctx=16384 and stream=false so the initial controlled comparison changes only the model identity.",
+    "The previous journey-baseline v1 and v2 manifests and the lfm3-1.7b model profile remain available for reproducibility.",
+    "This version changes only the Qwen model profile version from v1 to v2; model tag, num_ctx, stream setting, schema, guidance, semantics, examples, reference context, question set and runtime selections remain unchanged.",
+    "The model profile v2 explicitly sets num_predict=8192 because the previous recovery attempt ended with finishReason=length at 2048 output tokens."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

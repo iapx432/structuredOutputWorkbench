@@ -1,0 +1,50 @@
+{
+  "id": "journey-interpreter",
+  "version": 1,
+  "name": "Journey interpreter reference context",
+  "description": "Defines the runtime context values supplied by the application when interpreting a question.",
+  "properties": [
+    {
+      "id": "currentUtcTime",
+      "promptLabel": "Current UTC time",
+      "dataType": "dateTime",
+      "required": true,
+      "source": "systemClock.utcNow",
+      "format": "ISO-8601 UTC"
+    },
+    {
+      "id": "timeZone",
+      "promptLabel": "Reference timezone",
+      "dataType": "ianaTimeZone",
+      "required": true,
+      "source": "systemClock.localTimeZone",
+      "fallback": "UTC"
+    },
+    {
+      "id": "currentLocalTime",
+      "promptLabel": "Current local time",
+      "dataType": "string",
+      "required": true,
+      "source": "systemClock.formatLocalTime",
+      "dependsOn": [
+        "currentUtcTime",
+        "timeZone"
+      ],
+      "formatOptions": {
+        "locale": "en-GB",
+        "dateStyle": "full",
+        "timeStyle": "long"
+      }
+    }
+  ],
+  "promptInstructions": [
+    "Resolve relative date and time expressions using the runtime value of the explicitly defined reference-context date/time property. Use the associated IANA time-zone property when resolving local times.",
+    "Resolve relative range boundaries against the reference-context date/time. Preserve intentionally unbounded range boundaries as null rather than inventing an end or start date.",
+    "When a clock time is given without a timezone, use the reference timezone."
+  ],
+  "notes": [
+    "The values are resolved dynamically for each submitted batch and remain fixed across all repetitions in that batch.",
+    "timeZone is the IANA time-zone identifier returned by Intl.DateTimeFormat().resolvedOptions().timeZone, with UTC as the current fallback.",
+    "The current structured output does not include a timeZone property. The reference timezone is supplied as context only, matching current behaviour; adding it to the output is a separate future change."
+  ]
+}

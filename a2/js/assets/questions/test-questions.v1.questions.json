@@ -1,0 +1,52 @@
+{
+  "id": "test-questions",
+  "version": 1,
+  "name": "TestQuestions",
+  "description": "Four controlled questions for E@9 to test reference-clock-assisted relative temporal interpretation while retaining D@8 text-bounded location extraction.",
+  "questionSource": "interactive",
+  "questions": [
+    {
+      "id": "test-question-001",
+      "question": "I want to travel to Welwyn Garden City with my friend James in 20 minutes time.",
+      "corpusClass": "core",
+      "focus": [
+        "relative-duration-minutes",
+        "bare-place-name",
+        "person-mention"
+      ]
+    },
+    {
+      "id": "test-question-002",
+      "question": "Arrange a visit to the Oxford Hospital next Friday.",
+      "corpusClass": "core",
+      "focus": [
+        "relative-weekday-date-only",
+        "compound-place-name"
+      ]
+    },
+    {
+      "id": "test-question-003",
+      "question": "Arrange a visit to the Fire Station in London on Saturday this week.",
+      "corpusClass": "core",
+      "focus": [
+        "relative-week-date-only",
+        "explicit-location-type"
+      ]
+    },
+    {
+      "id": "test-question-004",
+      "question": "Plan a trip to the A&E Department in Manchester Railway Station in two hours time.",
+      "corpusClass": "core",
+      "focus": [
+        "relative-duration-hours",
+        "nested-location-phrase"
+      ]
+    }
+  ],
+  "notes": [
+    "These exact question strings are to be entered as four separate interactive batches; the application currently executes one manually entered question per batch.",
+    "Keep all four questions in the same TestQuestions v1 collection for provenance and later analysis grouping.",
+    "Reference-clock values are generated dynamically at the start of each batch and fixed across repetitions within that batch.",
+    "Expected local dates/times must be derived from the captured currentLocalTime stored with each execution; do not hard-code expected timestamps into this question-set asset."
+  ]
+}

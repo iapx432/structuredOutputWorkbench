@@ -1,0 +1,104 @@
+{
+  "id": "guidance-isolation",
+  "version": 7,
+  "name": "Guidance isolation C — local wall-time handoff (application-owned UTC normalization)",
+  "description": "Controlled successor to guidance-isolation v6. Tests the responsibility boundary in which the LLM returns an explicitly stated local wall-clock datetime and the application owns all later timezone/UTC normalization. Uses the same Qwen 3.5 4B model profile v4, schema v2, examples v1 and question set v1 as v6. Guidance v3, semantics v3 and reference-context v2 are coordinated prompt-contract changes required to remove the previous UTC and model-side clock/calendar calculation instructions. This Experiment does not implement or execute application-side UTC conversion.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 4
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "C@7 is a controlled local-wall-time handoff experiment following A@5 and B@6.",
+    "Model configuration remains qwen3.5-4b v4: think=true, num_ctx=16384 and num_predict=12288.",
+    "Schema v2, examples v1 and question set v1 are unchanged from B@6.",
+    "The three coordinated prompt-contract assets are guidance v3, semantics v3 and reference context v2. They jointly define one responsibility-boundary change; they are not separate treatment arms.",
+    "The LLM must return an explicitly stated absolute local date/time as timezone-naive ISO 8601 YYYY-MM-DDTHH:mm:ss in the application-supplied IANA reference timezone.",
+    "The LLM must not append Z or a UTC offset, convert local time to UTC, perform timezone-offset arithmetic, apply DST rules, calculate relative dates, validate weekday/date combinations, calculate durations or transform range boundaries.",
+    "Reference context v2 supplies the IANA timezone only and deliberately omits currentUtcTime/currentLocalTime from the model prompt.",
+    "Application-side local-to-UTC conversion is not implemented or exercised in this Experiment. The purpose is to verify the LLM handoff value and its uncertainty behaviour only.",
+    "For the paired test, use exactly the same question as B@6: Please arrange a visit to Oxford on Friday 12 March 2027 at 14:30. Use Schema mode, Core corpus and Repeat=1.",
+    "Expected time.value for this question is the local wall-clock string 2027-03-12T14:30:00, without Z or any UTC offset. timeDescription must preserve the exact phrase.",
+    "Do not modify or replace A@5 or B@6. Run Findings Analysis independently for C@7 only after recording its Question execution output and thinking trace."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

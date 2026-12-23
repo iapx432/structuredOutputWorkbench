@@ -1,0 +1,106 @@
+{
+  "id": "journey-interpreter",
+  "version": 4,
+  "name": "Location and Time",
+  "description": "The conceptual meaning of each property, the information it represents, and its interpretation boundaries. Values must be grounded in the user's wording, except for explicitly permitted formatting transformations. This version makes locationType text-explicit and prohibits entity enrichment from model world knowledge.",
+  "propertyMeanings": [
+    {
+      "property": "locationName",
+      "description": "The name, address or geographical description of the location that is directly stated in the user's question. Select the relevant wording; do not geocode, canonicalise, resolve aliases, identify the real-world entity, or add facts about it from general knowledge."
+    },
+    {
+      "property": "locationType",
+      "description": "The category/type descriptor of a location only when that descriptor is explicitly stated in the user's question as a description of that location (for example, “the city of Oxford” explicitly states City and “the shop at Oxford” explicitly states Shop). A bare named place such as “Oxford” does not state a type and must produce null with missing status. Return the stated descriptor as a simple text value; do not infer a type from world knowledge, the entity name, context, examples or an external taxonomy."
+    },
+    {
+      "property": "time",
+      "description": "The explicitly stated local calendar date and clock time, expressed in the application-supplied reference timezone. When both an absolute date and a clock time are explicitly present, return a timezone-naive ISO 8601 local datetime in the format YYYY-MM-DDTHH:mm:ss (use seconds 00 when omitted). Do not append Z, a UTC offset or a timezone abbreviation. This is a permitted formatting transformation only; it is not a UTC instant. Use null when the absolute date or clock time would have to be calculated or inferred from relative wording."
+    },
+    {
+      "property": "timeDescription",
+      "description": "The exact original natural-language description of the time expression, preserved without paraphrasing or normalisation."
+    }
+  ],
+  "interpretationFields": [
+    {
+      "field": "value",
+      "meaning": "The value extracted directly from the user's wording, or produced by a simple formatting transformation explicitly permitted for that property. Do not enrich, classify, look up, calculate or derive additional facts from general world knowledge. Use null when no value can be established within this text-bounded responsibility boundary. For time, return only an explicitly supplied absolute local date/time in the agreed timezone-naive format."
+    },
+    {
+      "field": "confidence",
+      "meaning": "Your estimated confidence in extracting or formatting the information actually supplied by the user. Use a number between 0 and 1. Use null if confidence cannot reasonably be assessed. This is an estimate, not a calibrated probability. Do not express confidence in an unstated real-world fact or external enrichment."
+    },
+    {
+      "field": "status",
+      "meaning": "Describe the state of the interpretation using exactly\n  one of the following values:"
+    },
+    {
+      "field": "clarificationRequired",
+      "meaning": "Set to true when additional information is needed\n  to resolve an ambiguity, complete the value, or\n  establish which interpretation is intended."
+    },
+    {
+      "field": "clarification",
+      "meaning": "Explain what is uncertain or what additional\n  information is required.\n  Use null when clarification is not required."
+    }
+  ],
+  "statuses": [
+    {
+      "value": "resolved",
+      "meaning": "The value is explicitly stated or unambiguously established."
+    },
+    {
+      "value": "inferred",
+      "meaning": "The value has been derived from the available context,\n  rather than explicitly stated."
+    },
+    {
+      "value": "ambiguous",
+      "meaning": "More than one plausible interpretation exists."
+    },
+    {
+      "value": "incomplete",
+      "meaning": "Some relevant information is available, but it is\n  insufficient to establish a complete value."
+    },
+    {
+      "value": "missing",
+      "meaning": "No relevant information was provided or established."
+    },
+    {
+      "value": "invalid",
+      "meaning": "The supplied information cannot be interpreted as\n  a valid value for this property."
+    }
+  ],
+  "interpretationGuidance": [
+    "Use the user's wording as the source of truth for extracted values. Return information that is present in the question, not additional facts that happen to be known about the named entities.",
+    "The permitted transformations in this Experiment are limited to selecting the relevant text span, removing surrounding grammatical words when the property value is clear, and applying the explicitly specified output formatting. Do not perform substantive enrichment or derivation.",
+    "Do not infer, research, classify, geocode, canonicalise or enrich a named entity from model memory or an unstated external source. Do not assume a named place's real-world category from familiarity with its name.",
+    "For locationName, extract the place name, address or geographical description expressed in the question. Preserve the name as supplied; do not replace it with a canonical name or add geographic facts.",
+    "For locationType, return the type descriptor as a simple text value only when the question explicitly states that type as a descriptor of the named location. For example, “the city of Oxford” states City and “the shop at Oxford” states Shop. A bare “Oxford” does not state a type.",
+    "A bare named entity such as Oxford, London or Stonehenge must not be assigned a type from general knowledge or from examples. Set locationType.value to null, confidence to null, status to missing, clarificationRequired to false and clarification to null when no type descriptor is stated.",
+    "Do not treat the role of a place in the sentence (for example, destination or origin) as its real-world location type. “Destination” is a journey role, not a substitute category for City, Town, Address or Feature.",
+    "Do not use a closed taxonomy or a predefined list to reinterpret a stated descriptor. Return the descriptor expressed in the question, using only simple capitalization/whitespace formatting if needed. This open text field does not authorize inference or external classification.",
+    "Examples demonstrate the relationship between wording and extracted values. Do not generalise an entity-to-type mapping from an example to a different named entity. A type in an example is valid only because its descriptor is present in that example's input text.",
+    "Preserve information that can be extracted, even when its interpretation is uncertain.",
+    "Do not silently discard ambiguity. If multiple interpretations are plausible, identify the ambiguity and set clarificationRequired to true.",
+    "Do not treat an inferred value as explicitly stated. Prefer null to unsupported enrichment.",
+    "Use missing when no relevant information is available. Do not invent a value to fill a missing property.",
+    "Use incomplete when some information is available, but the value cannot yet be fully established or the current schema cannot represent an explicitly stated value.",
+    "Use invalid when the supplied information cannot represent a valid value for this property.",
+    "Confidence should reflect extraction or the permitted formatting transformation, not external-world certainty.",
+    "When clarification is required, explain precisely what needs to be clarified.",
+    "For time, the supplied IANA reference timezone identifies the local wall-clock context; it does not authorize timezone conversion.",
+    "For a complete, explicitly stated absolute date and clock time, format the local wall-clock value as YYYY-MM-DDTHH:mm:ss without Z, UTC offset or timezone abbreviation. This is the only calendar-related transformation permitted by this Experiment: it formats explicit components and does not calculate them.",
+    "Do not convert time to UTC, calculate or apply timezone offsets, apply or infer daylight-saving rules, shift clock times, calculate relative dates from the current date, validate weekday/date combinations, or calculate durations or range boundaries.",
+    "If a complete absolute date and clock time are not explicitly present and would require calendar calculation, set time.value to null with incomplete status and preserve the original phrase in timeDescription.",
+    "If an explicitly named timezone differs from the supplied reference timezone, do not convert it; return time.value as null with ambiguous status and explain the conflict in clarification.",
+    "The time confidence and status describe interpretation of local date/time components only. They do not assert that an instant in UTC has been resolved."
+  ],
+  "notes": [
+    "Version 4 establishes a text-bounded extraction contract across the Location and Time properties.",
+    "The LLM may select information from the question and apply the simple, property-defined formatting transformations. It must not add world knowledge, entity taxonomy, geocoding, external classification or deterministic calculations.",
+    "locationType is populated only when a category descriptor is explicitly stated in the question; the descriptor is returned as an open text value in schema v3.",
+    "A bare place name does not establish its real-world type. For example, Oxford alone produces a missing locationType; “the city of Oxford” produces City.",
+    "Schema v3 represents locationType as an open string or null so explicitly stated descriptors such as Shop can be returned without a closed taxonomy.",
+    "The C@7 local-wall-time handoff contract is retained unchanged: explicit absolute local date/time may be formatted as YYYY-MM-DDTHH:mm:ss; the LLM does not calculate UTC, offsets, DST or relative dates.",
+    "Examples v2 contain only examples whose location types are stated in the input text; they no longer teach real-world entity-to-type enrichment."
+  ]
+}

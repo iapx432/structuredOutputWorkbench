@@ -1,0 +1,2067 @@
+{
+  "id": "external-request-baseline",
+  "version": 1,
+  "capturedFrom": "Internal implementation before Stage 7 retirement",
+  "algorithm": "sha256(JSON.stringify(value))",
+  "scenarioDimensions": {
+    "questionCount": 8,
+    "runtimeContextCount": 8,
+    "modes": [
+      "reasoning",
+      "instructions",
+      "semantics",
+      "schema"
+    ]
+  },
+  "expectedScenarioCount": 256,
+  "cases": {
+    "reasoning::london-winter::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "40559a03227f714fe3b8a0891d9c8a377fa5133217c8de5e9fe96cd57018e3ff",
+      "ollamaRequestSha256": "b0c2ff42fc1b1b31a13c9645abd1cf76e898b4727a8f460b7dff5dd545e30f08",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "bd0b9797a427c139b53b0e6639ea5eddbb4be926d89c4f2d89d1a2b93b141722",
+      "ollamaRequestSha256": "33b836231bb047b560df6e6da7577df77198ba1e185b6629757b96706a7b78ef",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "6c196c0eddc676721932a968b4ee015633174acc8ec3b351532fc15c0a327034",
+      "ollamaRequestSha256": "6752ebefed48dcd773453fec228cf99249a8b33f75d669865ff8b905c223ce72",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "2a3fb5716351ec4aad099e6a161f619fbbe336b7de158f1dd966777488af1cf4",
+      "ollamaRequestSha256": "736978421e71149aec6ba599ddb60eaaa666180fe4267d70d580169941841647",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "ab05a82b39465460673f92020239b81d22ce71752294fefb9ce9e67aba997127",
+      "ollamaRequestSha256": "713bb22b783042e8de221e17e48333e240eeafa9f8bd276714291b72bc969f5a",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "38d9f81636154953438ab85e78ad9fb89727c40e7bc49361be8c551e6aa6945a",
+      "ollamaRequestSha256": "165d664fcabeffac3be1b2512a021bfef3e0bbc912edf746af25b55df2bdd958",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "5b345f2c6a48a38fa9ce5d7895af5cee732e9fc5cb152ace16f4ebb29be7f3d0",
+      "ollamaRequestSha256": "109c6ccd3a358eda30b4b41b53e47982534bced8352f4eae044cf10c55dc249e",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "16cc38ab385ab75621db249944be838908d3e0e3dcda67a474bdbd3ed8e228d3",
+      "ollamaRequestSha256": "c4f5e6b0b4d95d4aeeff9dcf561b1b309eb8f7c7f140918eef158271bc84b1d0",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "b2fb9d92d6c98d2ff20ff06d3cb313ee9e737cb8e9d5921f99ab155d24fb1905",
+      "ollamaRequestSha256": "ea251406f6f7ce11794263212df4c4ea9cd05964d94f2f37e0e18869f926ae51",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "bde76dd3721b1dab51bf859d1e7ce3679a9b168ac2e63129d985b16d60e4fc21",
+      "ollamaRequestSha256": "1a63362ff92bb952528f9761ae6d86bf777bebeaa6fbc2b80acbe605d7eb883b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "9218b20a0a8746c0994154afc46124520dbe25858f6b5985d542cd41d4753b8f",
+      "ollamaRequestSha256": "6969a1576a9e0d68ebe5a0da3abde3c7c2d344693218680558e95f8995219648",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "3077b6a2fbb900b26ed546d69a90f6ae92a0ab97c1c494e203b3172203a68c21",
+      "ollamaRequestSha256": "3cf2c875e27af99403b40d2c92f2a7c1bd2636c93bcad5dd02516f94c9af497d",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "14f9e828edd80486f2bb3097f3213753d115c4901f0ed4cc99c8d7f3d5440db3",
+      "ollamaRequestSha256": "86e1fb5457c5e96caf3aad4fc80647fa96db7e36b4c49e64d28712b671267c45",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "702acc9fac56b5884bae5eede678aa50c67248431f99430457c5ba4c2e9718ab",
+      "ollamaRequestSha256": "46bb91234d4b65c7bcad9fbd1524e679c0e490fbe5ad04b89cec67df11bd7ac6",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d4c3b7c798ce8cf41f6fa727406ec4ee5078da8c7e77dab8bf634335c703ee97",
+      "ollamaRequestSha256": "21ec397e717c192b43419bdfb221c48bc6ccb445beac261b17d3ccd74463621f",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "cafb09a014b9014bfff9e155b8bff8ae20239c7b5639b3b983d262fd95882442",
+      "ollamaRequestSha256": "611ba3539fb20f287bcb9518ce259097200f2e9590fa401ddcf61830fc3cca1c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "f3b9299f4c37f49abead11de02a974a6d726afdedd3d5762475c58b10e2dc938",
+      "ollamaRequestSha256": "2d2ad7ba845b954eab40838d6455e8abbb5364def9f27e1cabb038e6c0260805",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "763fd734dd6a197b07fc54151a6bc3446f664d97f3654f11bc032a6dce00369a",
+      "ollamaRequestSha256": "495abb2bbab3d4f0630d86c11a7ee254651e05a41d27d33562c3e23d15f67b62",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "452b7f35c71549fe870c67a6c77c1550352f983ebd3908aef28a97641c38c488",
+      "ollamaRequestSha256": "f1324da2e162e57096ab45f9a16579df271871731ad09de4f2835d2bc69fbfe5",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "e850a23659fb451a8a7562f9e4ee012ecfff71a146abb12da1da34d4c541a389",
+      "ollamaRequestSha256": "50b3ebf57292bd4199937b9c41eec851def9ede15ee174b443ab7180238eda3c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "cecc7b155832d0c31abf22564782bce32d216799cd94a0bd59e9e06c2a8eb19d",
+      "ollamaRequestSha256": "5c5cee3318429c0c9b177b04906cecb495af05b460bdd87fb05a2dfdabd3a547",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::6fca71b0bfb7232c": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d43a9b46a7006ef7233263085f095307ce746d5e292f4ddf273fe299f88f41c6",
+      "ollamaRequestSha256": "6335304d8e617cfaafab4ac50ed90efab885529ca30e841686f3b2beaa73c7fe",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::6fca71b0bfb7232c": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "e0ae58f374ae6230f3750588f1a76556dfff6f0109823e4bb5da8668646ccb7b",
+      "ollamaRequestSha256": "90952531bc314d231357aae7e6cd294dd51280196b224b4e0216c7368650ed43",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::6fca71b0bfb7232c": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "469c13a55d76e6a0f8f121fb457b9dbbcf493b0eeab908484c5429cee7ea3eaf",
+      "ollamaRequestSha256": "334010d0928627970029bc68426a21e0b7bd52772379828060f809bc5de77c6f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::6fca71b0bfb7232c": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like in London tomorrow?",
+      "messagesSha256": "d1c2818ee2269860a57a372af61340e0a55c5f48bd043b49e184fa10bcfdc6eb",
+      "ollamaRequestSha256": "debdd0f77edfd864bcc9a22d3d5449b76de1924d67353c109d9e5bc9147215ff",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "427b507ef618777a5f84dd7cb5bd70d4ed16b18090ec1eb4ae8e970c9609bf9e",
+      "ollamaRequestSha256": "067b24f68e4536aace11d59eb6faa0cc40679718b3efae19ebca2d53baf98c80",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "724955e022a4e559add537b5f21d5b3834bd7ed2d882497593f7e1a32a88bbb4",
+      "ollamaRequestSha256": "11643773d59f4465e0c3546aab12bc00b9c8ff9ee5a9576dc30761881e3d53d9",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "1cb1f2a739b062ed1b84ef3e27af9c85841e1758b17e2058792625fb0b077d39",
+      "ollamaRequestSha256": "55bb3029d2679e9219d97c8bc8b87e8bb3681b04e445a18f03ef2479d301bfd3",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "3799d42b630c60e442a0715c3a1da6a1c3e7b930c9421ce7c6e0727132425215",
+      "ollamaRequestSha256": "23083ca72208f35470c47f8dba22f66f4fefcd9611eb6395ffaecd18d910e2a1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "7463cce7b433005e5796596857ff8719fee007d3495b034c1c96a02aec3e461c",
+      "ollamaRequestSha256": "b6fa11bf936f40009707676a067ff05de91679475fc5d06522e31a135f679504",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "59c4eed8a972fb51f74fbe143f7ed1eb0708311fde6fb11a2614a41504cb6c69",
+      "ollamaRequestSha256": "6c85f0a384a5b70899c098d62b893a99c8487b820f60f2bf7d573d5b8f7b0ba8",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "94c9996d93fcccf15e522b720c63c73e0aaf087c51c2ab7fbe8ab502c45b880b",
+      "ollamaRequestSha256": "8604267f01abd780f9cb10f5dadf57bb50a5f3e420dba1d1550c3dcea046d6f4",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "2547d7cd63ac28509335345e85ca79d8272a425959737f670464d439494e18ea",
+      "ollamaRequestSha256": "d46e60d2e93b934c0632293cde297cc49380e78e401b34bf9455c56588fc58bb",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "3e03fe41658b545af1a7e6a050ae54dab2c2a343285e77e3e5d06224866c11ff",
+      "ollamaRequestSha256": "395bdb98b3536fdab8dfebc8608032abb69f8664395e13f5d55cc102b195596e",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "16a53435896aad9dcf2dd37dded9a14413cd91143549184d49ed6cc7b0bd9be8",
+      "ollamaRequestSha256": "705de1e38ccda38da6f53592af0ce5ef55809440307c20e599bbbe35773d7dc0",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "238f995a92de8529d4b5a93e077267dfd529f58978e029d91f01f032a737c7ec",
+      "ollamaRequestSha256": "50570d563545d98d17a68395735a4bb2aed0f663d317d63edee68dce053d7f42",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "9bac9a7602ad9af8732799371bfa53de0284d1a2452e4011737a65b4ad0e6aa4",
+      "ollamaRequestSha256": "f65cc2ff81c4f8112cda19c2b895a0d88a06683e7be59add9b6d78c5f6c159d2",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "92dc372ce264b1adab32bfcccbfe22256ec0facb97c34ff28d47af3af79c9543",
+      "ollamaRequestSha256": "11f72205d60cc52cd4592c08bfa4e5626776e206211144e36c56272d4d4f2a17",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "466fa564c4a9f357f8fab9f1afbbecff97895df9e279f08c3c8719053ab16611",
+      "ollamaRequestSha256": "27540a73190d9ed3ffc2947afdeaa6d22a70beed7480962f3e486c4e2bc7db75",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "3b69b68420c01c1ed70a76e06fe9fd1a8dc8ef032734ad934f06530151653589",
+      "ollamaRequestSha256": "e85e30a8b6e934d146c01dacb13a3f652c9d7dd0f55b6779e3dac53616a491bd",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "3852d55c1f4717b1d99f1f576ca0261c6f8539f36b1529c295033ecc56526825",
+      "ollamaRequestSha256": "ff947055f05f2a583fab1e835d3badd760d72989cbc4225d2470c9bbbe3eb494",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "eb8917392777b2c4529ebc4b8b79d4dd6d732503298c0fbeca54e0b76a67604d",
+      "ollamaRequestSha256": "8a94fd407dfdd639be930a24798e0bfbfb170fb7bd52b639ce12052116fb200e",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "eaaae0771d19cc13c71d2d995def7ebda2456cc84072b606073b0d67b2b38678",
+      "ollamaRequestSha256": "a84ab933eb2e876a2c87a2670ada1ab27aac91d0a521a47ef4ed0acba0a446c8",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "5245e2136cd433751b93c94a60d95037e7cfb4f7820ebd3cded4bc954e5858ea",
+      "ollamaRequestSha256": "a2809f0b6ea237a8a010a6d6f97f7ca80541caa90526ed7989e883bf6c4a7035",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "daca783e0d810a309a986679d75a71c40df082aa3b791a2d92800f10f8760b4c",
+      "ollamaRequestSha256": "9e4591db54389de0b06dfb9b57065b07d2f737ab919a641492d9872aeec6ca9f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "8d4e3739dc06fee02ab58589584a53f864f3ea4a96feb3f1d14c37dff8f416c6",
+      "ollamaRequestSha256": "25998ef97c3b5c51bd7608538481223fc2b1ffde0e21d6cca8b985bfcb516d9e",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::7f16efffba05b0be": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "61033359638ea135e4b41acb994e552c5d0fb56acf27ff5da9dbb425815fd7d2",
+      "ollamaRequestSha256": "453f558f1954ec56b72ba0a5f5a615cbbaa584e5340fc014f955a1f82cfef782",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::7f16efffba05b0be": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "2671d1179a9e48eca1169669426b548551f35862096839a23fc3a95378a3e7e5",
+      "ollamaRequestSha256": "e0b9b533baed8a3665958f7d9d7825e20db988e92f687387b849ff993fe297a5",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::7f16efffba05b0be": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "ca1cc2f8765fa13a67a84dfe097b94de76602f2b91a922c92536f89bda2b78c6",
+      "ollamaRequestSha256": "44f8e215b7b93dd82ba9b2aa685b3faed3b404e1499e7c3c633dc775547a7477",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::7f16efffba05b0be": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "What is the weather like at 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "messagesSha256": "fb9f4f802fb4df18147d65a5dc20c8625076287ddef582edafdd0f06d3ae0a66",
+      "ollamaRequestSha256": "0651e394cdff4450f91b36324259bcd414de1a518c3fddfb843c765e2fb7e936",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "1fc3221b95b11be1d90ec259b26cd26a94a86964e89e188f1fab2bcae2fa3186",
+      "ollamaRequestSha256": "f6acc6ab9d41fded9f2d81a326744bb0c13e28764c3fb69ede80e13d285d27d1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "8a33e972fb0e168c60e3504b46d8b77995beb065500698c7abee2fa1f2a2d0b6",
+      "ollamaRequestSha256": "e49c51d4cb1400d3ff72f05a254eaf108d9b8b9c76f422f7e139dd0bc160808c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "72c749a9c59e4af6519d48ad43f64d00bbfb9a09c2bef304a4a235ef76e533c7",
+      "ollamaRequestSha256": "813f832f69ed2252886f786a9e419c191639a990a39f6c0521935e2d9597f288",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "db70136bc476ba86eb5e19a4ed85809fc1e0433cd2f3b3e998bd6a08cbdf82d4",
+      "ollamaRequestSha256": "3f6115071f00734e5f11d4e6b0c6c25fb5e09688cfda12c153bd8fd705cf2a8d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "2b444788130128a84d534c4a548ef0baefa2acbae547468c2ff8edf02cb53d4d",
+      "ollamaRequestSha256": "82d3656d32c129ca3eac3774c3302a2e0471cc21b7ae2602bd5a693b66ece6d8",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "50f7998fee6ca7f4e38a93b26bbc8f66d35177aad95b0dc56a06a347127a6405",
+      "ollamaRequestSha256": "e66d1d2900dcd0d1d79d543b88455add371db43e78bd20f5b00f590fe152250a",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "6e5e015b4903743a986cbcc1b4e0cce9afd025fbdf73b6f10c7f232e99bcf719",
+      "ollamaRequestSha256": "74cd82b016d8d676b198c1a24ab74c7250006d6b244f153d8aae7ec3d57cd378",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "4266ab85dc7942cd46d84c562b57d51399c8389c2c2977c17a4a9e57c337d8a0",
+      "ollamaRequestSha256": "e714c16aa6efe3052281e07f4c5f0fa863cca6e2cfaf7bda6cbfce05d27d58c2",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "eb8923abafb15d056f89550df6712a91506fc2ee947a9612196d5f4a44f95a39",
+      "ollamaRequestSha256": "bcbb9bc3492d7bc0463deada81ca5c9e226b99ce8778999e0c5d69478c82cdf2",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "fc4205aae74bc1cc7b995503ad2554cb487245c9be3b2c8b1164658391194d87",
+      "ollamaRequestSha256": "f33f57cbe055b85739f5719417f62b0177136933b7d7aefaf1eef77a9b7232a1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "ed3a92ed3d8265dfacaaf633678b10a35f27f47f02bacfd7bdd5443b22c56a5c",
+      "ollamaRequestSha256": "e9837635b08f2ad624517edde89251cf472cea581c9b96ecfba1db301c914752",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "8eeb3335cf3484d1b0b8afe1e939550f1189fb36caee77d957bb844817110114",
+      "ollamaRequestSha256": "a1bbde22b895cef63f7dfcf43a1b7807a7f6aa8d2e4abe0dd2f54c4a703decfb",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "a27b20022f82651b09e2ff99a5de4577ddae0a96cf3dfaa7d1c200b471d32b6e",
+      "ollamaRequestSha256": "96cd1275c5d5a544ef16ed7997f2239565ccda2adcf944f93ec1eb0120cc34c8",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "7d1e391072f77bffc43793e7af3fce54e7658d73464e415b34357499d902286f",
+      "ollamaRequestSha256": "739cfa158db43ea254bb84bc81b1315435e2bfc74d46191c0d31c5edf3ab8a9f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "0694d149f3730301e9925bc5393792417d7ce4f46ee46b9886c4d53c4d1ce1c7",
+      "ollamaRequestSha256": "a0fa241043468e866ba4fb07032902b6425d2575ff7a29ab5c0a0db3b020c805",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "7de14678a29918a405aa14a0f3fe8653dfae80f4bc270d24d6cc71d5e41028d5",
+      "ollamaRequestSha256": "c0013d14329931e78c0f929e446fe3650e405036de5914c67fc9793fc80c482f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "0ff383d67fa103f50397fd888fba98d884b110ac1fa4e1021f01c94f7a6c2b86",
+      "ollamaRequestSha256": "fbe7c3886c65a6cee264c0e3417fe7f607b23b23a26582ed6c338aa0819c395e",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "25c5cd5539c1926d7865fd1708a9971c62ae524db164a8b3a8b203db7e304691",
+      "ollamaRequestSha256": "9c3925bf738f04c3a2d39d63dcac74c5268b11d21ee868d2ceb88973573eeac2",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "faf489f721dcfedf867f0d132c5a3e31df7250c257321043184b8223c733dfb4",
+      "ollamaRequestSha256": "27ec150df0764aa6a0b3ea3f0aaef621b3b3d2569e22f3ad25c62107cd1c02c3",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "96ffd619d5e599fa36af7f0e22d8db330491d221747e3fb2b93fc9a2ac554f41",
+      "ollamaRequestSha256": "a91a89e9dae16bb98f156d23f265e10606a6d87df41a4e930dd175f30657bafc",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "030dece7ba12739f8c464ed9bcfb9219c5baa6d9a34c0dcfa8b6ecb88367e443",
+      "ollamaRequestSha256": "69a8be5d59959b9a06c4a125475bd4ca2392cd5331105b96993ce34eed22111a",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::45769d3aca89de73": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "704c02c4353371ebb21129eb2a6a0d239e39fa6723951a8977c6c9f9cf2a9595",
+      "ollamaRequestSha256": "cf88e9837393df334d1758ef2c7babaa11c711c1d67f9aba7ea821141813be5b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::45769d3aca89de73": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "1694f79f8282f63d58709a72aa5557bbc530919a752caffca33cc557ee9ad0f5",
+      "ollamaRequestSha256": "a7ab0100409567f189e2a12f032c8d3b9bc504be96d312db7fd94c7ac8765558",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::45769d3aca89de73": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "08b64ef5a618d35a762bd55c0de0366a2bfa3af58fcd1cfca6a617db11679138",
+      "ollamaRequestSha256": "4fea6d2ed00b261f3bf5a998c345cb6e96f43e1622d03b75f426b574fd6a4f23",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::45769d3aca89de73": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "Tell me about Stonehenge.",
+      "messagesSha256": "c44f1616a6de2427c28cc887f21e4c8fbadbe5779dad24037e74dd781d5d18e4",
+      "ollamaRequestSha256": "66d18a2fc62d03b66ba661c80427c994b2cf49d371c30257880591d8b3dadd91",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "What is the capital of France?",
+      "messagesSha256": "bf0103789db798330f5a0d27cfd96739ef9da68c32f2526661b8c6c0a2261a52",
+      "ollamaRequestSha256": "3d838b995dac43dba3576ef041e337ce85d2094ce0195fad126739fc132fd33a",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "What is the capital of France?",
+      "messagesSha256": "5b4b0fe196b44e189d41a6f77d7218b4b31e9a909724e1117cba4e210c8d4893",
+      "ollamaRequestSha256": "bcff12e40580cb1ee4545ab096384453af459b08079f9aa9356a302b012602e0",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "What is the capital of France?",
+      "messagesSha256": "a118d9ff842e94e8401439bca9078857b44a2bd251af4707ae2df455c4b81fac",
+      "ollamaRequestSha256": "6e205427715f026cd6e8d996fe9b554f04aa1f5b365a31731849e2a4015fccce",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "What is the capital of France?",
+      "messagesSha256": "79acf42206d0671834c0f99586294e481b9ba4c29b9e3fa0229f22a8e63f6951",
+      "ollamaRequestSha256": "66bc964b5a1b5d7e00d6eed060f62cd52ee3a5834750669f7ca9dffb7b6a3ba2",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "What is the capital of France?",
+      "messagesSha256": "7b62fee845eb60b78bfc4aa98c7146a0e3ce928ad2caf57d51fe75045229e644",
+      "ollamaRequestSha256": "e096d56ec132640d7c38bdde7c1bb42a075661a861180a7e13e1a600517430c9",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "What is the capital of France?",
+      "messagesSha256": "544fcb8eccc0f886368d308753e3bb9099d216054fc0ecd9b323b532a056709d",
+      "ollamaRequestSha256": "e7978790e3cb070363c9b0a3a8e06a19ecdba171fc6fc96d08a02b948adcddc0",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "fe936a2626ece8c74c7f10a8d46ad2b50a5f499f61f832abbf5a24ec5c2d00f2",
+      "ollamaRequestSha256": "fd3bd3b864caec0ec570dc75327160c998cfbb7ed50f295c8b36cb0c70f6c4a5",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "7afb8fe46f1a1bf356902343bb60c9fc2d83142d5420786f72530b67c0f66925",
+      "ollamaRequestSha256": "440abff86eaccc6af676cb61ed2d3121e3bff171001971c0b8aaea5041788a79",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "c7ff23544483bddf56c66d0537bd2be5d53b75c1f6bcbf099f24ea014f342a6f",
+      "ollamaRequestSha256": "181caf01db9a52bed22538f4b4e175ad75d3932196f22630caafb9e165285257",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "5fd253b3a8ce06ff45b1703d1f3e7f7d2e2956ddaa3051a1fb77b664959f7f33",
+      "ollamaRequestSha256": "6bb80c616c84958c998ce41d8f8879db4b39741e1c7f78569b8889b36c750a6d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "761a4c09089e5f4af46fccab45e3ae3f8aa3b1469bfd73bab1af0ffbe913fbf0",
+      "ollamaRequestSha256": "33e1eb9a0fe28e62b956f2db11853dcd50a266336fee9502b60c1017c1ebc123",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "What is the capital of France?",
+      "messagesSha256": "9826ade6342b6277434e7998d895bcdd3376681ec99394c3cc3b9eccf191d963",
+      "ollamaRequestSha256": "4c3728ee9343f126205f6c6088806aef64f78a5dbc29486b6e76f504a606e10c",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "What is the capital of France?",
+      "messagesSha256": "31bf9ba2bd725c531e84dc3b4471254f866305c1a4d5a98a3b4001f24f46c871",
+      "ollamaRequestSha256": "8192f74bf0a105cba9461607a2e13bfec188f69beb2162917e0190c466edc245",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "What is the capital of France?",
+      "messagesSha256": "7c77722ea8537a1ce5a61f72f56ecc92ca31f154142788a16427ce84ba904da3",
+      "ollamaRequestSha256": "40a0cd317a6b9c6d493bda052a3f41665a94d3eb3ef8654c585a24fea0276a2b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "What is the capital of France?",
+      "messagesSha256": "81f6ce7b2daf93ac6f5c90013837fcf32420f842d3c36ebf4788f3512827925e",
+      "ollamaRequestSha256": "229688657901341192b3719289a5bbc4074050f770708d5d36f113b538ce363b",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "What is the capital of France?",
+      "messagesSha256": "22e1197179a2d46021d22285b76383ab1cb8382029eb0b21ea0ec0d28bc2c5c3",
+      "ollamaRequestSha256": "12e86389756b06d4e9c64da72bd23320407102696c294577f205e753c82748cc",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "What is the capital of France?",
+      "messagesSha256": "aecef8b98cc58cf89fbc2d616e099f7488d55b90642053cbe70478fbf688b7b1",
+      "ollamaRequestSha256": "b68f176774c16dfd9f897fc4befe375abc8200d9f1fb233d9efe6c1f6292b84a",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "What is the capital of France?",
+      "messagesSha256": "75e8c1504de279b60d2994d560f51606f8423631f916e68dcdadf7945d0a2893",
+      "ollamaRequestSha256": "ada3fbd273083cc9cb23ab0c8c5b97cf97b93b6bddb16830f133a4e6a75ab4c6",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "What is the capital of France?",
+      "messagesSha256": "12b78cefd523331ab4b1be26bfa530cc52d36eae7a521ef998700e0ac7a44fbc",
+      "ollamaRequestSha256": "71961d679c488bc908ba0222caac0cecd25519d237a8b217db470a89a6cb3d0d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6a7f0325debf06f8f6a21f79bdcef52f6b21a2eae813cebfcec2c16b9221a1d3",
+      "ollamaRequestSha256": "1f0e4887a8660da15f70308c86d8e8b0db388f59fe0d97e991b7b5252e62673b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "What is the capital of France?",
+      "messagesSha256": "44025f97f5aa78078094dbcf0fea6a80806b00d2cc162da900cf187d5e945648",
+      "ollamaRequestSha256": "25b7add178362bb0810a0b6b375594ed767c0318469192daf8caa3f58a665a18",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::1b997d5ad21df831": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "What is the capital of France?",
+      "messagesSha256": "6665023000e30ce97a5f4d994772a18fc667e5c6838d699d8d4508fef1ef23e2",
+      "ollamaRequestSha256": "011eab688d89ee316e92eac5f8f5310af68b12ac11e1e39a019040aa28c462f1",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::1b997d5ad21df831": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "What is the capital of France?",
+      "messagesSha256": "369e679cc5ded99ac4ead32d1700ba1a2952a4c603dfefe2d2a9f394599be5df",
+      "ollamaRequestSha256": "48cef489fa9cb6af54c40347b10baa1c63efddd08330342e16236356abc62eed",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::1b997d5ad21df831": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "What is the capital of France?",
+      "messagesSha256": "f756c75d68ec500f12814b61c991470f7cfe7725c82e0f6709950f786c24ecb7",
+      "ollamaRequestSha256": "5d20d16a4aa41a374d69a318dd8cd96e0eda47075a212c8dd235e4aa16b531bd",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::1b997d5ad21df831": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "What is the capital of France?",
+      "messagesSha256": "d67726c2648b580b6ff82c0aa02f1a8bcdcec70c6b7f03f4c65ac65c347ad61e",
+      "ollamaRequestSha256": "62eed761014405d42eaf78e428e0486a5b9dbc012a4e4a0d4abb20f6d5b62df2",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "f063f5055a340ea9183c93536228f9510e8e5280c8cedf6f2bfc2937c2f25124",
+      "ollamaRequestSha256": "f7a49a1bab260067e2d7ce072ca136f23b0509e41da677daad622357aa9d9eeb",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "91b406969303d12929800e50bb4aa12c841b5f2ead8233664f6a55c82a4a5d8d",
+      "ollamaRequestSha256": "84171e66f58f0ca2a12c3099ec4c9e2ad97c783b29b961b883e97c8f3741981c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "38f9c1182bae3d10176811f1e512fc227f1731f02d75995ac7b24586b1783438",
+      "ollamaRequestSha256": "3223d381adc885355934a01da9b69a09e7a4e162016457405c1871e294e7e058",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "6c2197eda41de8da738ac8c1785520d0958f7cf134d2a669c6a9b42b13cc8740",
+      "ollamaRequestSha256": "9cadf0ab2a945dbba9c9c5ca0a0483e232943309879cac62d7421d85536e5a2b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "26d5f70e50e290abf93f9eaed92d442fffed468d6acff4f3e8446d3313bdcd88",
+      "ollamaRequestSha256": "b7b05c28c7db16cfee2ba2af440ec2478199a956492aad2eb9d539241f97986c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "7dc42d3bddbf14e20dc520e68d597c0943890aa606026b4a77d8c27dcfbb3b26",
+      "ollamaRequestSha256": "61c96bac7d14227ca36522837fce4755f93e2855ec71c176febe0bbbaf65f32b",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "eec9cb4edfa487fe045c3c63a29e465681ae07d90b78b9c8777a304d0d961c12",
+      "ollamaRequestSha256": "4de552e4c27793f19c46f724a65268f37743d4dc9e6b811b72a34bddee732f56",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "7d32c08681dda3f1687f57c268764103ff96c78ed0ad1b858baf7f5578421a3a",
+      "ollamaRequestSha256": "e27a80cc1e3cfbadb49ee28fe18dd86f76dbf9e73381337c70fd9b8866157046",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "8521395916a420f1650a97835c64b8c2c415aa15c6ab790cda824486b6a13b4c",
+      "ollamaRequestSha256": "0a68617760c4baa6abc78d745c35640b337903defc9cbc6fef9e02eec87ebb1d",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "7306a5336988180feaf782c78d4b8198a73278110bc016a6c7026f5a39abc5e9",
+      "ollamaRequestSha256": "21fddde98903049d1fa850e5fd7535d219c5962727bb77ded9c48d257a99baaa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "e2593fb01ebf4c46011c276dec60388bc9e34b48ae9caa1f1763d5d824937b3b",
+      "ollamaRequestSha256": "40499a63412cec51a9ff33a7a91768b72f65873b793acd4e93fce23828bc84ec",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "2e2953bd52bbc4aa6a8001e12ff0f273f0b2ba5935af621360d5044a2d7e055c",
+      "ollamaRequestSha256": "729176b5f847cd3d0f93611eca0b0169df32b4866fe5992cfd26d62309d49b73",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "f70d654d00cff7fce184d498a1e8e48862a99f00138fc7250f38b0aa181aa206",
+      "ollamaRequestSha256": "7efe547d16f1f1e7da124c3529c46b77461b60eacb36139da6aacb6911a10d8b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "679c59b17aee030b5afcfb7c6dd26adeae107910a5d4085ef0cd2c50d2e479ea",
+      "ollamaRequestSha256": "3caf32bdc2d5a5b3d95e13d8d9d17d631ca10e524b172a5a544bbe0ed3ac9d34",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "d8c2e2c1afaa37fabe63e8f2d99fd7532fed84d3f12bab1aa0db2d5710a80179",
+      "ollamaRequestSha256": "efd28cb93a18653492cce8909c401606139ffe998f92f0f633528b40d4ad1a73",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "4a6bede9f0de89d6f4a1ae69964140844db228dfd47c6f6d75683e78740b9188",
+      "ollamaRequestSha256": "297a53104336b903b65575e23e0e5afe2b2244363c893536783cfb6d369e0a1f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "14512702472e11c34d929e79447ebd6af1aa11533b2cc0ff1ffdf1a35eff76bb",
+      "ollamaRequestSha256": "46d5e756e09df82d89f2120a379f5d786d435059c6161d78acf6b4c860d4a61f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "59405cb6ce0f4521037f465761ff173c6fed53af4ed07884fed8f5e395bf7847",
+      "ollamaRequestSha256": "e5dc81d0dd52748d543cc86c6bac3aa84c18f1e5115b83b36dba05dcb5d8881e",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "760c8450a21f1857af4b3903674bd52f4d6290723d18c69fa548cea4fb37b895",
+      "ollamaRequestSha256": "e595ff61ccbf3f96368f03b330486c8d31efaafa04a3047e0f18903548938739",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "5fd540d2a72eea643204138177cf2c5f36d0ceb1af615dafb1c27ede9accb660",
+      "ollamaRequestSha256": "be9483a58786664e6557c0756d7b6d5ea2e3a696149021ec5bab3fc7e42db2cf",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "4e2b8487ee01435ce481832978f9a5999c1fffb94989c3aa9414df8dba84cbd2",
+      "ollamaRequestSha256": "945d6c5f74fd50ea12446ca02f6b0d7d6388014c42d6177bd882e09f7c2ac565",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::f26fae5d1fd712bc": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "53e0d4e4ea10d63b2b092644e35380aaf4ad0a2eb1eaad00eb270ab984eee3c5",
+      "ollamaRequestSha256": "ecf0387c74cf35cbf4af9d01ed1edcdf045ecca4ad44101714f97f016bf9e697",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::f26fae5d1fd712bc": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "be551c616db006945a655c408fac2677c8a942ede40f00f07f98f76e55853083",
+      "ollamaRequestSha256": "3f63a2f3201614e0f558632635e807b27dd81edd4a439030572fd8f35b367f2f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::f26fae5d1fd712bc": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "f6f1738d867e115980f72a4375ed9e510e657790eac2520fbccc34af2f8d1df9",
+      "ollamaRequestSha256": "da14eff8198adcd57d12e02866951ed582309a95117771eedfa906e13a80d231",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::f26fae5d1fd712bc": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "Drive to 5 Deel Street, Penley at 8am tomorrow.",
+      "messagesSha256": "ce9c6e0b8bc69c49251b7f1e7bccd7c94397c3046c8199dfe682fd67c422eb92",
+      "ollamaRequestSha256": "96e6d5847a8f242a6620f6909e6d1a6ebd1582e4de6d0b9f7088d3008d3d8893",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "7353b184d96c99a04fc0bd237232e165ddaa1e63fb23d87ee1cbef2391a0f98e",
+      "ollamaRequestSha256": "41db345e75ebff2a20bc5cff83806146eae7747ea271efa7863ff26b34bf08c3",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1179b9b8a10fcaad369ed398db4e8c68498656c8ed18f1ae71a877288b1728bb",
+      "ollamaRequestSha256": "27ae41661bb8a682af51471d3ada65c621adfce96e5d3466ae77082371198774",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "14c7871b6d1bbef637d5731cb48f61699626d3fb9c3922ab5d6b14a4d96e4ed5",
+      "ollamaRequestSha256": "58b27112bc84a9b94547525abd4a1c1398fe2b1e8b9119cba59289e00c24af12",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "a0a13ca757df9bdb76cf6d17a06bbae4c8246cfb71a72ba527f7560814181eee",
+      "ollamaRequestSha256": "53a4241e2b88e23da83b3e172b3bf6595a456b66bd26087e851d6177a831d66a",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "97cba612d1682fdf24345bb53651c645f91ab6a8733e19dd4121c5e097e7efc3",
+      "ollamaRequestSha256": "3ecd33781c83267e63d260d20b6737bdc1d348e9be840d56ea22fd60351ee36b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "e6fbfd69361676922870ccdcc2d3d5738ac50ba4d41299f195aab7e13b819f66",
+      "ollamaRequestSha256": "960552c6b7a2b00af528f28e54bae66092c9eb64ff1f7936fa5b489167338e4c",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "718e9f1366d2895c67271632629092c1c662a80fe830acc8d2fd597118a3da6d",
+      "ollamaRequestSha256": "35e9889d32292083f6dcf4e50b3e0ab3631df31a07c461ee53fbaf7a63561bc3",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "2cc9cdd9a2c9ab889f1a1e4aab3215b64d1f31662d8286073a9bae741c64045f",
+      "ollamaRequestSha256": "e12cf380d0d87830477d3cc61b61f6f3e5dda81a86f47c192ebe62579386f806",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "d8880624b220c398d5232c7e15c8e39b9c850e9b966747b887b35655c7526ce7",
+      "ollamaRequestSha256": "ab3897522db877b2983f823d956332ce19602e5b2157489af0697a3084c22647",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "b1b599bb03fe09c38fee98d5bac91462d941121aa0918cab6391031fa772a148",
+      "ollamaRequestSha256": "ddf246b9aa3afb73fe9d11b1beb1c429296a28a7b6ec2b1d2042b52cd603ef4f",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "4cc6a63d1841c57c245304c1ede948563caeb51c53aca8b1faed00f871b2594f",
+      "ollamaRequestSha256": "604318790876c156afdcc763ac35463e9a637c7f21cc8e0c375abf043e2be150",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "5f7112973b1d2365c3764e15cabfcb112da41bb6014cf175afb1e0fbe593d356",
+      "ollamaRequestSha256": "fb7884a02cb80b07bc7d952589a3e62f27a08b152ed14543b5c99274742c4729",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "98e0db95c5f9a815bb9b791e8ecd1424af05dfe9f411c6e05d6a5953eb13b8af",
+      "ollamaRequestSha256": "5c0aad250202f6af9f6f3ab60f1fcd8423c5a33deea218ec9e6c15be3e860b18",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "005011881f38f7514860f47e6df403b44b415ebbbc8549263d315d49b9783636",
+      "ollamaRequestSha256": "cd642b7b74059d75b6af3155b08c7d3718f226cb7211abdb723f66bf98a832d7",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "36ecd5162b536c534863966138009e16d0bf5e158520619a971ad75ee6fa6cd8",
+      "ollamaRequestSha256": "1e403653c6918b3ab1fde6dd467381bc473b6acda6526c9dbcc9041ef57361d4",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "fcb50853bde264b702d0d2a9897a81edc75c081927c31a76d5a6edd1c1789367",
+      "ollamaRequestSha256": "7218eb5cf9f17ce4fc9d3594b3ccac7532c5af50ebd6cd03c81c6f4ee92789fa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "d65209cec8dbf67e8e722a3cc55fd9ad8c685de2348b690737d59821ac1f0db5",
+      "ollamaRequestSha256": "0adb67d796862ddc0bb236e88ac6c9b3ecc2ba2772d89065efc8d222cc97dc52",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "7758c5465c37b623cf5d1dfc1a8f0c60ffb6f91e08e90d57b747360f65d0ef61",
+      "ollamaRequestSha256": "90fb675cf8d5c6764a7e97e88cee9c16f46966ae5c0bf5b694fbbde6f4b6e7d2",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "2018f0f44c102e75e41ed92071b8ba91b4e931a9ce63db42c90dd1aea2f77874",
+      "ollamaRequestSha256": "80346bd3a87b4db370ff30d244c0d139354f5fcfa2eb9afc95c00afb245775f2",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "2038fbdeb314d6f9630850fdf39a88eece75ad5018e0be0445c61e285ee61557",
+      "ollamaRequestSha256": "f2f0c53b9cf8ec6c07d3c3fa303dcd7fc23a35732f1d14d4a6025e8cd63ebb30",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1b295e7cd4aa14631cf147e68d6a1e4d341253c1c393cfd9af0a77c7519a46d1",
+      "ollamaRequestSha256": "9db8eee2e30204bf48030e51b94ba4d5521849b44f0389bbcfd0f1b6e361a8d4",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::88a58650d84539d7": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1018ad4a98a26988ff09e0acc05cb0e46fdfeb4de173e74fe5b26d1d53ea8a99",
+      "ollamaRequestSha256": "6a36aceb38a5b85222547bf1405276fd0c32b0a42101802b2917ee2e12ca053d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::88a58650d84539d7": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "417d0d9427911b61e5ea4c7a0f29ebdc6873089aa05908bf678b4b3b2a7356f8",
+      "ollamaRequestSha256": "24f21c4c3709651c487e1e65d4b99d5e6caddf5d30ebdbd8e648da85aede0d9d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::88a58650d84539d7": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "7925c66be6dcfbf716b43c980accd2ddc52644e9ed9774af112baef5d6ea6c2e",
+      "ollamaRequestSha256": "9532105d2a1e44a3c4955a4f76e248f1109d6f1226a99b354d7eab88b4af24c7",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::88a58650d84539d7": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "Find a route from Oxford to Cardiff next Friday afternoon.",
+      "messagesSha256": "1dad5a147605a0f8541e457e4d087736fccb97d30d30856a374455cf56ac7708",
+      "ollamaRequestSha256": "86508d9eb7e2578e478d7e9163f9589e3be052850d45acb8a39d39385531d0ed",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "88d12d0cd0d313a0505df69057295866d27f73a48204ab15035cb6c4e5e22d83",
+      "ollamaRequestSha256": "d0e6849b324726acaa95c4b3b15d26a2fea976dbbbae63d56fc8082fb9d2829b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "0d51623a668b7cd86e359e113232f870c4b291541ce3b673771d101c79d1c223",
+      "ollamaRequestSha256": "356a99b889b2149d4e598b936bfcadb73c8a1183885e47eb153a6064f31f1f7b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "3429590cd1d1e4f67e014f580a51f4355995ab3181342f3944ad11d3905774a9",
+      "ollamaRequestSha256": "11e6b6c149718477b375fa3560a378add92b741d886da15dfdf46dc0c2d753a1",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "2b5e8fb4f2bead48f30d4a50baf4282b1103966a2a6783cbbbabada85b964753",
+      "ollamaRequestSha256": "fd2d3d6a73417d15d9e239843f918e2cb4be4974b9aee23f50575413bdec1538",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "0445e4b78bc4759c871d99498a874c74309f1425059b3d65fb339591dab383d9",
+      "ollamaRequestSha256": "7cb4565249e41d17075eba279ca28b6092856c0c2ea9ae0b412e9854bb4c6384",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "78951b8cea7826b597cbff3be51fd9a0ff5b68e52b725694e59f52b453e36c24",
+      "ollamaRequestSha256": "b885d5ef7f1f3b6122d822a2b4360f39654ba3695d3f956592eb50170e7517ff",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8a3dac25c691bd8046870c708ea603e288c59dcaba74706f2154090e1dcdee61",
+      "ollamaRequestSha256": "9c5c5890efb12bb6a726c75a744cfc9b009b51ab051a701734eb2048304a06f4",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "f49bc2887b09fa3077cca883120504d5801e551f8f0877d7db1c7f2e23e79d40",
+      "ollamaRequestSha256": "61085aa53349232058df14548f2938464f5b0852dda658e8d22046d7f29b9e73",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "051bf7761c1352ebd9ef7c3be6f04e5881151fd6c188e2069a7e26c72a2a7ede",
+      "ollamaRequestSha256": "bca2e86a61129363dbe96325505f265dc8f35ad107220debcccee412c7593308",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "ef48459b6f37bdb0dadbc6720cf04c66863fe206ddba1adaecedcee05c5162e1",
+      "ollamaRequestSha256": "c0258ea33b1709a8b00c0df10920ba58a444ccad575fcbd0b7d257ba0a1c8999",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "9b48cf035a1b5f5231a881611fcdb35f066b5d224ef965ecdf452efd35d8a56a",
+      "ollamaRequestSha256": "44721c49c6d10697a09748c401bcb9aa080a48758d98aa498c06135adfb37836",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "fe436e0f674371a8563e5019a190d26135e4434b4fb134b580714034bf441b07",
+      "ollamaRequestSha256": "3b15946086f2e29722c88ede3cd3f6e2c244d6e77844acd640181f8cc074c2cb",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "844b2e4a3829ac828cda33a788960cbff8c567444dbaab19516c837d7235a52c",
+      "ollamaRequestSha256": "fb83598751ede7bbd5a52dc6b906d0e8cd0ac7bf90f7bce03b892f8b5ff95717",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "f0c6a33f5c34a855c91e5541e8f03e02479933c885b61fe40627c39bf6a73ae0",
+      "ollamaRequestSha256": "48785f5637f8c0d9d23d782a9dbcd7571a05d24170192920bf22e15faadf1532",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "62fd52819d6d3c559a8324fdd6ad3700c7a6b9f5fb18e637cdf364424294e8ae",
+      "ollamaRequestSha256": "ea51588c5712b70ed582f7b2aca207734e07d846e709de01d2f7ac71309bc72d",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "c6bd3d13818bcc03ae2b47e9aebf0a2852a383b683027dd467c1786708c21591",
+      "ollamaRequestSha256": "35ef0f76ecb8d353273d802ac08dc8764386220f4545d0277dc101a3f1810c6b",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "83ed0a5300e88cb3f30b2565d758c21ca0763c0ffbdeceb8d098f04ab65a6e9f",
+      "ollamaRequestSha256": "bbd36066735ad2ce18fc2de98f187102464561a0756c8ffc9491ddf440c0333d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "33069be6f34594e545ff59aa9fc884ffa36aa110db305ea2ff2045748dfd34fb",
+      "ollamaRequestSha256": "2b2e9cb2124df44e7495d341f8c21728ccc560fbe32b9d2dfe004fa8a8846a18",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "7fd4c553e6cabf0d7c2764dd5c691660f889e71bb07bcec7f24140ccb42595c1",
+      "ollamaRequestSha256": "ae952be2a6ab016d9fa990c9665f42527a554269eb221eb9945d3bb6aa75c4e4",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "6b552d3582c2cb3ae63227c4e99985cb4a0318b12fc671332c9620a322512b5e",
+      "ollamaRequestSha256": "221c5ddcd0a12fd2c1a9fb87a7bce3918fa0221f60d61ad6680d02d150f5aa42",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "47830081f56f1dc313c05c94b87a24bd5bdf4ad7ce058345b1dc23fd3e08507a",
+      "ollamaRequestSha256": "83feace65a29ef43f2a3ffc873758cc14b0afe4804589dd632738f05073628b7",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::b89752136705764d": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "8acc6af2f59d2a8a3f5574988cf7bed17017e0f0cba2baaab4132a0e4209b9bc",
+      "ollamaRequestSha256": "877b889b3f8845c164fc9948e3b6c5ec57dfb8a29218f3c51b32c49ad43b618c",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::b89752136705764d": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "d309f8bc9719f6f78bea80ee423e14e320ce5e74914ded1535c44c70cf0bc7f5",
+      "ollamaRequestSha256": "73cc42043f8d928a0fa04afe0fd2519ec871276182393b11406c18adfaac7e56",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::b89752136705764d": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "5f790abad442d2cd0c6271f35b069f5c8169e935d2101a7e9d2e391edfe4e2fc",
+      "ollamaRequestSha256": "6e69f29e20527840576d666c86bdfa549ae8929c402b9cebf56fa48e3bc0ea7e",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::b89752136705764d": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "Find somewhere near Café René, 12 Rue de l'Église.\nI would prefer to avoid motorways.",
+      "messagesSha256": "7192351a96f844da6a31bde3168e6ed751000cdc63b0c4f8eb1682b2caac035a",
+      "ollamaRequestSha256": "769c55485f6588efffd92830356f9efbc6d9515dbd6d56f1897d698a08c9ec25",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-winter::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "london-winter",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-winter::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "london-winter",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "86b6488355d1cf8f7c4068f981868f4a4165312dc37dbfddbb977c24b567ea0a",
+      "ollamaRequestSha256": "d34e85b8d2884e7d30e0cb1a651d739edb40dbcadc274c950d34fb48cb3c642d",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-winter::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "london-winter",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "d392b75fcd06635ab4500ef6da42476a19f081f9facf79eee3037242ef2f42c9",
+      "ollamaRequestSha256": "ee5f8fd62640b9ae948ee3a5ac55084e5608cc28f7fd518c2417a2c0d7bcfe59",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-winter::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "london-winter",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "13958dbca98e7c7d694f22abb6d7a0177a9756ecf770def5f07eaee74da3d02c",
+      "ollamaRequestSha256": "20a586e9bebd5c706dd3f5eec66bf9a02d4b610580004466850f51a535440367",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-summer::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "london-summer",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-summer::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "london-summer",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "fde3a188a4ec6ecbcd515be61061a5a7a452f1918d25e7063803b96e92c2e289",
+      "ollamaRequestSha256": "acdcf9abf8bb185afd52d843140baf3fdaafe3d899382168f1523358f6feb70a",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-summer::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "london-summer",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "eaa83e0d7e159aaf8bdaaa20eac6aef04ce886e577c2c74436daea2246be0886",
+      "ollamaRequestSha256": "adc56bbc3401e55b17e1d09c46d32ddefc4a62445dc8f73c687abb04978427a8",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-summer::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "london-summer",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "47c52613e7287f1e874f77bfba070ddc8df2f0a81400f537562ed3d091fc3b2e",
+      "ollamaRequestSha256": "6ac21b9e0fd517e2bda4fcd8d6e8b817c5896d9c0070c6147bb764080fa5ab25",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-spring-transition::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "london-spring-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-spring-transition::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "london-spring-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "08645028b626955c96d197ef5ab32f8cc9c5cbb959c7da4ba64745e9f711fe85",
+      "ollamaRequestSha256": "3a3e8a79d7a16f6a4a77d7993ee37c038ef523f6ccc18983c94391f6d78c5276",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-spring-transition::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "london-spring-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "609416f7fae62a4cbd141799aa7f5972b9b0d769ee16ba04a0ae6f19ca85fb17",
+      "ollamaRequestSha256": "da4da274cb59bba0ea2e5bedb5123225166ac04ac09b966181a3a51fa1af5a30",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-spring-transition::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "london-spring-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "0a2e789db6f82ebb5d1e659075b58399f424bdc4235764d533f2ad3e5a25f363",
+      "ollamaRequestSha256": "ea1d1bb37f72cb385544e1e7eddd8713cffbf625fcced4e28a99a6acbbe3884e",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::london-autumn-transition::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "london-autumn-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::london-autumn-transition::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "london-autumn-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "07f604d01c2a5b1b9679eaedae37fc93973a0c629b85432c285127fc16cb69ac",
+      "ollamaRequestSha256": "dc3619db22397788650d053a3075e659c1bfa9e96e5fa2a6db3946cdfb291747",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::london-autumn-transition::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "london-autumn-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "1e414414654441f21c13756c805ee7e5ad665288f8cc9c14b49fa515652e5969",
+      "ollamaRequestSha256": "38c2b30d44778fb6a43bb5d830a5a0cb4fe231cff4c9d6a7f04a3cafeed6caf8",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::london-autumn-transition::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "london-autumn-transition",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "1227724e3935a668ff596b8127b0ac784345670d51f8177e16626d12dbc1fd1a",
+      "ollamaRequestSha256": "0748e97b2ce730c4e5c74a68429fd7f524908e30794be6a9d263c16e0444ffe8",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::new-york::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "new-york",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::new-york::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "new-york",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "01fbd5e6bb4733de8fad2975fa7c66c984c73e501f97f3865d2c1d41b905b338",
+      "ollamaRequestSha256": "b5e1cc81f162138b09bf65fd8f09102b21191b89505d9c01ca7612ebf9c0fb18",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::new-york::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "new-york",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "ec1c1b2451fc137d6781598cd39375a6a886d5fabca2e13a8371f387947de84e",
+      "ollamaRequestSha256": "3cb0933f2f7f02933a40a7056ca402f9667aceee437d22a1d86319fc3ffafd08",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::new-york::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "new-york",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "8d9ec63ad993b5091c198ef9716bb383c4af446875cc746a5d793d340b5472ee",
+      "ollamaRequestSha256": "2241b1dc4006376671e77731c065c2523d9be2650089aae909dccf805e6c53d3",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::kathmandu::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "kathmandu",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::kathmandu::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "kathmandu",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "e2dc086ad9a0a815fa6ae2f702f513bc354addfd3ad74d738a1dc8c0e91652ce",
+      "ollamaRequestSha256": "b934ea9341810a773ebfd3394b1fb5712552c5f76b08baaad794b5803ad6b8c8",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::kathmandu::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "kathmandu",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "a0483e31e2167e5e5a44eae264632ec009747cc47820cef63f1eef4b0640647b",
+      "ollamaRequestSha256": "c577c676707a03448d54a5a080d79f1ecc25874d05a6688541e131dbdce8f072",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::kathmandu::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "kathmandu",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "28c8bb952db2411e3042228293c5dcc7fc3c2356aa5ec53a266d26a15b8757a8",
+      "ollamaRequestSha256": "a0222136bfd094766fd6db9109c6e51ce3829e8752b25c19095575bac255683b",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::utc::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "utc",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::utc::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "utc",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "021001d75972d22bb6b8089643fe833428552606b68e74a1fbbbf08fbd4f8359",
+      "ollamaRequestSha256": "899795feba01efef558174e058e02f4d11f6ed57a9dffcef61c77e58bcc27d08",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::utc::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "utc",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "15ca63b2b680db3e14bddf1168974b005e88d054080cf21267713533d419e8cb",
+      "ollamaRequestSha256": "0abfe8ec00a81d92e90ee993c762d1c45c507209eaa9f2c0b00f32a4809dd274",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::utc::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "utc",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "794f52c00c6042803e7ba53bd5a79896e78be5ca22393ec284b7a2d3cc7caf40",
+      "ollamaRequestSha256": "3619b115d77c2f1683b2d5866f15d65704cd0770c9004df73e19f10c95a3169a",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    },
+    "reasoning::captured-context-override::a73c1bb0b6be0770": {
+      "mode": "reasoning",
+      "contextId": "captured-context-override",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "61a1598779f6938012aa3fbaf68b74d76f06b93e4f7c27228f5c1d2c39e2e5ec",
+      "ollamaRequestSha256": "18c041fcd7aba065b01b27d0af8ecdcbdedf5a3e6760efa0f66ecf08780b75aa",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "instructions::captured-context-override::a73c1bb0b6be0770": {
+      "mode": "instructions",
+      "contextId": "captured-context-override",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "e70157251e75860884657dfa77d89542d9e4b04acbcb361644bad3df3bfe0469",
+      "ollamaRequestSha256": "99f6b128d08a79bd11b3fd6a094a8fb262dfc74a1d4b21fa08d4ea2510618d1e",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "semantics::captured-context-override::a73c1bb0b6be0770": {
+      "mode": "semantics",
+      "contextId": "captured-context-override",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "e13f96fe90de4bf541c49bc03fb97b5084868c503bbbdf43c376c4c98d370289",
+      "ollamaRequestSha256": "c9a3ba31cc9e48eec72502ca5ccfba6f2c64655eec99ff1173461768b35356c9",
+      "jsonSchemaSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "schema::captured-context-override::a73c1bb0b6be0770": {
+      "mode": "schema",
+      "contextId": "captured-context-override",
+      "question": "Schedule the journey from next Tuesday.",
+      "messagesSha256": "307779a447cc12d648ef3d05043e6ffc6c5d3b1f78eae4c023e2ac438ef2305a",
+      "ollamaRequestSha256": "510c1880fd08443375c12ec449cb55ae6b650257552add0ad0a75107d0430f6e",
+      "jsonSchemaSha256": "b9d72a15b1db0ce12cfc6aaafc0b1b28bc7b657709b5a2d06fb3b60e8ff7bbe0"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "readme",
+      "title": "Project Overview",
+      "file": "README.md",
+      "group": "Introduction",
+      "order": 1
+    },
+    {
+      "id": "workflow",
+      "title": "Workflow",
+      "file": "docs/Workflow.md",
+      "group": "Project Documentation",
+      "order": 1
+    },
+    {
+      "id": "workstreams",
+      "title": "Workstreams",
+      "file": "docs/Workstreams.md",
+      "group": "Project Documentation",
+      "order": 2
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "file": "docs/Questions.md",
+      "group": "Project Documentation",
+      "order": 3
+    },
+    {
+      "id": "design-notes",
+      "title": "Design Notes",
+      "file": "docs/DesignNotes.md",
+      "group": "Technical Reference",
+      "order": 1
+    },
+    {
+      "id": "assetGuide",
+      "title": "Asset Guide",
+      "file": "js/assets/README.md",
+      "group": "Technical Reference",
+      "order": 2
+    },
+    {
+      "id": "analysis-workspace",
+      "title": "Analysis Workspace",
+      "file": "docs/AnalysisWorkspace.md",
+      "group": "Technical Reference",
+      "order": 3
+    },
+    {
+      "id": "graph-read-models",
+      "title": "Graph Read Models",
+      "file": "docs/GraphReadModels.md",
+      "group": "Technical Reference",
+      "order": 4
+    },
+    {
+      "id": "application-support-envelope",
+      "title": "Application Support Envelope",
+      "file": "docs/ApplicationSupportEnvelope.md",
+      "group": "Technical Reference",
+      "order": 5
+    },
+    {
+      "id": "experiment-quality",
+      "title": "Experiment Quality",
+      "file": "docs/ExperimentQuality.md",
+      "group": "Technical Reference",
+      "order": 6
+    },
+    {
+      "id": "temporal-handoff-c7-test",
+      "title": "Temporal Handoff C7 Test",
+      "file": "docs/TemporalHandoff-C7-Test.md",
+      "group": "Linked References",
+      "order": 1,
+      "navigation": false
+    },
+    {
+      "id": "temporal-reference-clock-e9-test",
+      "title": "Temporal Reference Clock E9 Test",
+      "file": "docs/TemporalReferenceClock-E9-Test.md",
+      "group": "Linked References",
+      "order": 2,
+      "navigation": false
+    },
+    {
+      "id": "text-bounded-extraction-d8-test",
+      "title": "Text-Bounded Extraction D8 Test",
+      "file": "docs/TextBoundedExtraction-D8-Test.md",
+      "group": "Linked References",
+      "order": 3,
+      "navigation": false
+    },
+    {
+      "id": "neo4j-operations",
+      "title": "Neo4j Operations",
+      "file": "docs/neo4j/README.md",
+      "group": "Linked References",
+      "order": 4,
+      "navigation": false
+    },
+    {
+      "id": "license-marked",
+      "title": "Marked [18.4.1]",
+      "file": "lib/marked/LICENSE.txt",
+      "format": "text",
+      "version": "18.4.1",
+      "group": "LICENSES",
+      "order": 1
+    },
+    {
+      "id": "license-dompurify",
+      "title": "DOMPurify [3.5.1]",
+      "file": "lib/dompurify/LICENSE.txt",
+      "format": "text",
+      "version": "3.5.1",
+      "group": "LICENSES",
+      "order": 2
+    },
+    {
+      "id": "license-mermaid",
+      "title": "Mermaid [10.9.3]",
+      "file": "lib/mermaid/LICENSE.txt",
+      "format": "text",
+      "version": "10.9.3",
+      "group": "LICENSES",
+      "order": 3
+    },
+    {
+      "id": "license-openmatrixproject",
+      "title": "OpenMatrixProject [unversioned]",
+      "file": "LICENSE",
+      "format": "text",
+      "version": null,
+      "group": "LICENSES",
+      "order": 4
+    }
+  ]
+}

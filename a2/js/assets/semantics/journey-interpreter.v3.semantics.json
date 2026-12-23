@@ -1,0 +1,95 @@
+{
+  "id": "journey-interpreter",
+  "version": 3,
+  "name": "Location and Time",
+  "description": "The conceptual meaning of each property, the information it represents, and its interpretation boundaries. In this version, time is a local wall-clock interpretation in the application-supplied IANA reference timezone; UTC normalization is explicitly outside the LLM task.",
+  "propertyMeanings": [
+    {
+      "property": "locationName",
+      "description": "The name, address or geographical description of the location relevant to the user's question."
+    },
+    {
+      "property": "locationType",
+      "description": "The category of the identified location."
+    },
+    {
+      "property": "time",
+      "description": "The explicitly stated local calendar date and clock time, expressed in the application-supplied reference timezone. When both an absolute date and a clock time are explicitly present, return a timezone-naive ISO 8601 local datetime in the format YYYY-MM-DDTHH:mm:ss (use seconds 00 when omitted). Do not append Z, a UTC offset or a timezone abbreviation. This is a local wall-clock value, not a UTC instant. Use null when the absolute date or clock time would have to be calculated or inferred from relative wording."
+    },
+    {
+      "property": "timeDescription",
+      "description": "The exact original natural-language description of the time expression, preserved without paraphrasing or normalisation."
+    }
+  ],
+  "interpretationFields": [
+    {
+      "field": "value",
+      "meaning": "The value extracted or interpreted from the user's input. Use null when no value can be established within the responsibility boundary of this experiment. For time, return only an explicitly supplied absolute local date and clock time in the agreed timezone-naive format; do not perform clock or calendar calculations."
+    },
+    {
+      "field": "confidence",
+      "meaning": "Your estimated confidence in the interpretation of the supplied information. Use a number between 0 and 1. Use null if confidence cannot reasonably be assessed. This is an estimate, not a calibrated probability. For time, assess confidence in reading the user's local date/time components only; do not claim confidence in UTC conversion or DST resolution."
+    },
+    {
+      "field": "status",
+      "meaning": "Describe the state of the interpretation using exactly\n  one of the following values:"
+    },
+    {
+      "field": "clarificationRequired",
+      "meaning": "Set to true when additional information is needed\n  to resolve an ambiguity, complete the value, or\n  establish which interpretation is intended."
+    },
+    {
+      "field": "clarification",
+      "meaning": "Explain what is uncertain or what additional\n  information is required.\n  Use null when clarification is not required."
+    }
+  ],
+  "statuses": [
+    {
+      "value": "resolved",
+      "meaning": "The value is explicitly stated or unambiguously established."
+    },
+    {
+      "value": "inferred",
+      "meaning": "The value has been derived from the available context,\n  rather than explicitly stated."
+    },
+    {
+      "value": "ambiguous",
+      "meaning": "More than one plausible interpretation exists."
+    },
+    {
+      "value": "incomplete",
+      "meaning": "Some relevant information is available, but it is\n  insufficient to establish a complete value."
+    },
+    {
+      "value": "missing",
+      "meaning": "No relevant information was provided or established."
+    },
+    {
+      "value": "invalid",
+      "meaning": "The supplied information cannot be interpreted as\n  a valid value for this property."
+    }
+  ],
+  "interpretationGuidance": [
+    "Preserve information that can be extracted, even when its interpretation is uncertain.",
+    "Do not silently discard ambiguity. If multiple interpretations are plausible, identify the ambiguity and set clarificationRequired to true.",
+    "Do not treat an inferred value as explicitly stated.",
+    "Use missing when no relevant information is available. Do not invent a value to fill a missing property.",
+    "Use incomplete when some information is available, but the value cannot yet be fully established.",
+    "Use invalid when the supplied information cannot represent a valid value for the property.",
+    "Confidence should reflect your assessment of the interpretation, not simply whether a value is present.",
+    "When clarification is required, explain precisely what needs to be clarified.",
+    "For time, the supplied IANA reference timezone identifies the local wall-clock context; it does not authorize timezone conversion.",
+    "For a complete, explicitly stated absolute date and clock time, format the local wall-clock value as YYYY-MM-DDTHH:mm:ss without Z, UTC offset or timezone abbreviation.",
+    "Do not convert time to UTC, calculate or apply timezone offsets, apply or infer daylight-saving rules, shift clock times, calculate relative dates from the current date, validate weekday/date combinations, or calculate durations or range boundaries.",
+    "If a complete absolute date and clock time are not explicitly present and would require calendar calculation, set time.value to null with incomplete status and preserve the original phrase in timeDescription.",
+    "If an explicitly named timezone differs from the supplied reference timezone, do not convert it; return time.value as null with ambiguous status and explain the conflict in clarification.",
+    "The time confidence and status describe interpretation of local date/time components only. They do not assert that an instant in UTC has been resolved."
+  ],
+  "notes": [
+    "Version 3 establishes a local-wall-time handoff contract for the LLM.",
+    "The time value is timezone-naive ISO 8601 local wall time in the reference IANA timezone: YYYY-MM-DDTHH:mm:ss.",
+    "The LLM must not perform UTC conversion, timezone-offset arithmetic, DST resolution, relative-date arithmetic, weekday/date validation, duration calculation or range-boundary calculation.",
+    "The application-side local-to-UTC normalization stage is not implemented by this asset; this Experiment tests only the model-side handoff.",
+    "Demonstration examples remain in the separate examples asset."
+  ]
+}

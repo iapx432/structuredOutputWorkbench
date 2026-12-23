@@ -1,0 +1,5676 @@
+[
+  {
+    "schema": {
+      "toro4n": "neo4j-schema",
+      "relationships": [
+        {
+          "from": [
+            "AssessmentRequest"
+          ],
+          "to": [
+            "RelationshipAssessment"
+          ],
+          "type": "HAS_ASSESSMENT"
+        },
+        {
+          "from": [
+            "AssessmentRequest"
+          ],
+          "to": [
+            "LLMExecutionAttempt"
+          ],
+          "type": "HAS_EXECUTION_ATTEMPT"
+        },
+        {
+          "from": [
+            "AssessmentRequest"
+          ],
+          "to": [
+            "RelationshipSubject"
+          ],
+          "type": "ASSESSES_SUBJECT"
+        },
+        {
+          "from": [
+            "AssessmentRequest"
+          ],
+          "to": [
+            "EvidenceSnapshot"
+          ],
+          "type": "USES_EVIDENCE_SNAPSHOT"
+        },
+        {
+          "from": [
+            "RelationshipAssessment"
+          ],
+          "to": [
+            "RelationshipSubject"
+          ],
+          "type": "ASSESSES_SUBJECT"
+        },
+        {
+          "from": [
+            "RelationshipAssessment"
+          ],
+          "to": [
+            "EvidenceSnapshot"
+          ],
+          "type": "BASED_ON_EVIDENCE"
+        },
+        {
+          "from": [
+            "RelationshipAssessment"
+          ],
+          "to": [
+            "LLMExecutionAttempt"
+          ],
+          "type": "USES_EXECUTION_ATTEMPT"
+        },
+        {
+          "from": [
+            "AssessmentSelection"
+          ],
+          "to": [
+            "RelationshipAssessment"
+          ],
+          "type": "INCLUDES_ASSESSMENT"
+        },
+        {
+          "from": [
+            "GroupingRun"
+          ],
+          "to": [
+            "AssessmentSelection"
+          ],
+          "type": "USES_ASSESSMENT_SELECTION"
+        },
+        {
+          "from": [
+            "GroupingRun"
+          ],
+          "to": [
+            "GroupingPolicyVersion"
+          ],
+          "type": "APPLIES_GROUPING_POLICY"
+        },
+        {
+          "from": [
+            "GroupingRun"
+          ],
+          "to": [
+            "GroupingResult"
+          ],
+          "type": "PRODUCES_GROUPING_RESULT"
+        },
+        {
+          "from": [
+            "GroupingRun"
+          ],
+          "to": [
+            "IssueGroup"
+          ],
+          "type": "HAS_ISSUE_GROUP"
+        },
+        {
+          "from": [
+            "GroupingRun"
+          ],
+          "to": [
+            "CandidateGroupingDisposition"
+          ],
+          "type": "HAS_CANDIDATE_DISPOSITION"
+        },
+        {
+          "from": [
+            "GroupingResult"
+          ],
+          "to": [
+            "IssueGroup"
+          ],
+          "type": "CONTAINS_ISSUE_GROUP"
+        },
+        {
+          "from": [
+            "GroupingResult"
+          ],
+          "to": [
+            "CandidateGroupingDisposition"
+          ],
+          "type": "DISPOSES_CANDIDATE"
+        },
+        {
+          "from": [
+            "IssueGroup"
+          ],
+          "to": [
+            "GroupMembership"
+          ],
+          "type": "HAS_MEMBERSHIP"
+        },
+        {
+          "from": [
+            "GroupMembership"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "INCLUDES_CANDIDATE"
+        },
+        {
+          "from": [
+            "CandidateGroupingDisposition"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "DISPOSES"
+        },
+        {
+          "from": [
+            "CandidateGroupingDisposition"
+          ],
+          "to": [
+            "IssueGroup"
+          ],
+          "type": "ASSIGNS_TO_GROUP"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "Schema"
+          ],
+          "type": "ANALYSES_SCHEMA"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "AnalysisScope"
+          ],
+          "type": "HAS_SCOPE"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "InputSnapshot"
+          ],
+          "type": "HAS_INPUT_SNAPSHOT"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "FindingPatternSet"
+          ],
+          "type": "HAS_PATTERN_SET"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "FindingBatch"
+          ],
+          "type": "HAS_FINDING_BATCH"
+        },
+        {
+          "from": [
+            "FindingPatternSet"
+          ],
+          "to": [
+            "PatternMatchingRuleVersion"
+          ],
+          "type": "USES_PATTERN_MATCHING_RULE"
+        },
+        {
+          "from": [
+            "FindingPatternSet"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "CONTAINS_PATTERN_SNAPSHOT"
+        },
+        {
+          "from": [
+            "FindingPatternSnapshot"
+          ],
+          "to": [
+            "Finding"
+          ],
+          "type": "INCLUDES_FINDING"
+        },
+        {
+          "from": [
+            "FindingBatch"
+          ],
+          "to": [
+            "FindingBatchInputSnapshot"
+          ],
+          "type": "HAS_INPUT_SNAPSHOT"
+        },
+        {
+          "from": [
+            "FindingBatch"
+          ],
+          "to": [
+            "FindingBatchRequest"
+          ],
+          "type": "HAS_REQUEST"
+        },
+        {
+          "from": [
+            "FindingBatchInputSnapshot"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "INCLUDES_PATTERN_SNAPSHOT"
+        },
+        {
+          "from": [
+            "FindingBatchRequest"
+          ],
+          "to": [
+            "Model"
+          ],
+          "type": "USES_MODEL"
+        },
+        {
+          "from": [
+            "FindingBatchRequest"
+          ],
+          "to": [
+            "ModelConfig"
+          ],
+          "type": "USES_MODEL_CONFIG"
+        },
+        {
+          "from": [
+            "FindingBatchRequest"
+          ],
+          "to": [
+            "LLMExecutionAttempt"
+          ],
+          "type": "HAS_EXECUTION_ATTEMPT"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "PatternOutcome"
+          ],
+          "type": "HAS_PATTERN_OUTCOME"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "ComparisonScope"
+          ],
+          "type": "HAS_COMPARISON_SCOPE"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "GroupingRun"
+          ],
+          "type": "HAS_GROUPING_RUN"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "PatternClassificationRequest"
+          ],
+          "type": "HAS_PATTERN_CLASSIFICATION_REQUEST"
+        },
+        {
+          "from": [
+            "FindingBatch"
+          ],
+          "to": [
+            "FindingBatchResult"
+          ],
+          "type": "HAS_RESULT"
+        },
+        {
+          "from": [
+            "FindingBatchRequest"
+          ],
+          "to": [
+            "FindingBatchResult"
+          ],
+          "type": "HAS_VALIDATED_RESULT"
+        },
+        {
+          "from": [
+            "FindingBatchResult"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "PROPOSED_CANDIDATE"
+        },
+        {
+          "from": [
+            "FindingBatchResult"
+          ],
+          "to": [
+            "FindingPatternAssessment"
+          ],
+          "type": "HAS_PATTERN_ASSESSMENT"
+        },
+        {
+          "from": [
+            "FindingPatternAssessment"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "ASSESSES_PATTERN_SNAPSHOT"
+        },
+        {
+          "from": [
+            "Candidate"
+          ],
+          "to": [
+            "CandidatePatternAssociation"
+          ],
+          "type": "HAS_PATTERN_ASSOCIATION"
+        },
+        {
+          "from": [
+            "Candidate"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "DERIVED_FROM"
+        },
+        {
+          "from": [
+            "Candidate"
+          ],
+          "to": [
+            "CandidateCategoryAssignment"
+          ],
+          "type": "HAS_CATEGORY_ASSIGNMENT"
+        },
+        {
+          "from": [
+            "Candidate"
+          ],
+          "to": [
+            "InterventionProposal"
+          ],
+          "type": "PROPOSES_INTERVENTION"
+        },
+        {
+          "from": [
+            "CandidatePatternAssociation"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "ASSOCIATES_PATTERN_SNAPSHOT"
+        },
+        {
+          "from": [
+
+          ],
+          "to": [
+            "CandidatePatternAssociation"
+          ],
+          "type": "HAS_CANDIDATE_ASSOCIATION"
+        },
+        {
+          "from": [
+            "CandidateCategoryAssignment"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "DERIVED_FROM"
+        },
+        {
+          "from": [
+            "PatternOutcome"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "CLASSIFIES_PATTERN"
+        },
+        {
+          "from": [
+            "PatternOutcome"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "ASSOCIATED_WITH_CANDIDATE"
+        },
+        {
+          "from": [
+            "PatternClassificationRequest"
+          ],
+          "to": [
+            "Model"
+          ],
+          "type": "USES_MODEL"
+        },
+        {
+          "from": [
+            "PatternClassificationRequest"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "CLASSIFIES_PATTERN"
+        },
+        {
+          "from": [
+            "PatternClassificationRequest"
+          ],
+          "to": [
+            "ModelConfig"
+          ],
+          "type": "USES_MODEL_CONFIG"
+        },
+        {
+          "from": [
+            "PatternClassificationRequest"
+          ],
+          "to": [
+            "LLMExecutionAttempt"
+          ],
+          "type": "HAS_EXECUTION_ATTEMPT"
+        },
+        {
+          "from": [
+            "PatternOutcome"
+          ],
+          "to": [
+            "PatternClassificationRequest"
+          ],
+          "type": "RESULT_OF_REQUEST"
+        },
+        {
+          "from": [
+            "ComparisonScope"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "INCLUDES_CANDIDATE"
+        },
+        {
+          "from": [
+            "ComparisonScope"
+          ],
+          "to": [
+            "PairSelectionDecision"
+          ],
+          "type": "HAS_PAIR_SELECTION"
+        },
+        {
+          "from": [
+            "RelationshipSubject"
+          ],
+          "to": [
+            "Candidate"
+          ],
+          "type": "HAS_PARTICIPANT"
+        },
+        {
+          "from": [
+            "RelationshipSubject"
+          ],
+          "to": [
+            "EvidenceSnapshot"
+          ],
+          "type": "HAS_EVIDENCE_SNAPSHOT"
+        },
+        {
+          "from": [
+            "PairSelectionDecision"
+          ],
+          "to": [
+            "RelationshipSubject"
+          ],
+          "type": "SELECTS_SUBJECT"
+        },
+        {
+          "from": [
+            "AssessmentCampaign"
+          ],
+          "to": [
+            "Model"
+          ],
+          "type": "USES_MODEL"
+        },
+        {
+          "from": [
+            "AssessmentCampaign"
+          ],
+          "to": [
+            "ModelConfig"
+          ],
+          "type": "USES_MODEL_CONFIG"
+        },
+        {
+          "from": [
+            "AssessmentCampaign"
+          ],
+          "to": [
+            "ComparisonScope"
+          ],
+          "type": "ASSESSES_SCOPE"
+        },
+        {
+          "from": [
+            "AssessmentCampaign"
+          ],
+          "to": [
+            "JudgementLogicVersion"
+          ],
+          "type": "USES_JUDGEMENT_LOGIC"
+        },
+        {
+          "from": [
+            "AssessmentCampaign"
+          ],
+          "to": [
+            "AssessmentRequest"
+          ],
+          "type": "HAS_ASSESSMENT_REQUEST"
+        },
+        {
+          "from": [
+            "TestCase"
+          ],
+          "to": [
+            "Execution"
+          ],
+          "type": "HAS_EXECUTION"
+        },
+        {
+          "from": [
+            "TestCase"
+          ],
+          "to": [
+            "TestBatch"
+          ],
+          "type": "HAS_BATCH"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "Model"
+          ],
+          "type": "USES_MODEL"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "ModelConfig"
+          ],
+          "type": "USES_CONFIG"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "Schema"
+          ],
+          "type": "USES_SCHEMA"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "Request"
+          ],
+          "type": "SENT"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "Response"
+          ],
+          "type": "RECEIVED"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "ValidationAssessment"
+          ],
+          "type": "HAS_VALIDATION"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "StaticGuidance"
+          ],
+          "type": "USES_STATIC_GUIDANCE"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "EffectiveSystemMessage"
+          ],
+          "type": "USES_EFFECTIVE_SYSTEM_MESSAGE"
+        },
+        {
+          "from": [
+            "Execution"
+          ],
+          "to": [
+            "FindingAnalysisAssessment"
+          ],
+          "type": "HAS_ASSESSMENT"
+        },
+        {
+          "from": [
+            "TestBatch"
+          ],
+          "to": [
+            "Execution"
+          ],
+          "type": "HAS_EXECUTION"
+        },
+        {
+          "from": [
+            "TestBatch"
+          ],
+          "to": [
+            "ReferenceContext"
+          ],
+          "type": "USES_REFERENCE_CONTEXT"
+        },
+        {
+          "from": [
+            "ReferenceContext"
+          ],
+          "to": [
+            "EffectiveSystemMessage"
+          ],
+          "type": "CONTRIBUTES_TO"
+        },
+        {
+          "from": [
+            "FindingAnalysisAssessment"
+          ],
+          "to": [
+            "Finding"
+          ],
+          "type": "IDENTIFIES"
+        },
+        {
+          "from": [
+            "AnalysisRun"
+          ],
+          "to": [
+            "FindingAnalysisAssessment"
+          ],
+          "type": "HAS_FINDINGS_ASSESSMENT"
+        },
+        {
+          "from": [
+            "AnalysisScope"
+          ],
+          "to": [
+            "Execution"
+          ],
+          "type": "INCLUDES_EXECUTION"
+        },
+        {
+          "from": [
+            "FindingPattern"
+          ],
+          "to": [
+            "FindingPatternSnapshot"
+          ],
+          "type": "HAS_SNAPSHOT"
+        },
+        {
+          "from": [
+            "StaticGuidance"
+          ],
+          "to": [
+            "EffectiveSystemMessage"
+          ],
+          "type": "CONTRIBUTES_TO"
+        },
+        {
+          "from": [
+            "ValidationAssessment"
+          ],
+          "to": [
+            "ValidationFinding"
+          ],
+          "type": "HAS_FINDING"
+        }
+      ],
+      "nodes": [
+        {
+          "labels": [
+
+          ],
+          "property": null,
+          "types": null
+        },
+        {
+          "labels": [
+            "TestCase"
+          ],
+          "property": "testCaseId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "TestCase"
+          ],
+          "property": "question",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "executionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "completedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "durationMs",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "finishReason",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "httpStatus",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "startedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "transportSuccess",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "questionSetId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "questionSetVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "experimentVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "corpusClass",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "questionSource",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "executionSource",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "assetReferencesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Execution"
+          ],
+          "property": "experimentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Model"
+          ],
+          "property": "modelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Model"
+          ],
+          "property": "provider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ModelConfig"
+          ],
+          "property": "configId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ModelConfig"
+          ],
+          "property": "contextSize",
+          "types": [
+            "FLOAT NOT NULL",
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ModelConfig"
+          ],
+          "property": "optionsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ModelConfig"
+          ],
+          "property": "parametersJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ModelConfig"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Schema"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Schema"
+          ],
+          "property": "definitionJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Schema"
+          ],
+          "property": "hash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Schema"
+          ],
+          "property": "name",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Schema"
+          ],
+          "property": "version",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "requestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "bodyHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "bodyText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "endpoint",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "headersJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Request"
+          ],
+          "property": "method",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "headersJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "responseId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "finalContent",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "rawBodyText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "status",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "metricsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "thinkingContent",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "normalisedResultJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Response"
+          ],
+          "property": "parsedBodyJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "TestBatch"
+          ],
+          "property": "startedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "TestBatch"
+          ],
+          "property": "requestedCount",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "TestBatch"
+          ],
+          "property": "batchId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "schemaVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "outcome",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "validationStatus",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "isValid",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "mode",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "assessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "findingCount",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "validatorId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "assessmentVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "assessedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "parseStatus",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationAssessment"
+          ],
+          "property": "validatorVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "findingNumber",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "message",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "propertyPath",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "findingId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "rule",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ValidationFinding"
+          ],
+          "property": "severity",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "hash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "capturedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "valuesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "promptContent",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "definitionVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "referenceContextId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "definitionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ReferenceContext"
+          ],
+          "property": "batchId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "StaticGuidance"
+          ],
+          "property": "hash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "StaticGuidance"
+          ],
+          "property": "content",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "StaticGuidance"
+          ],
+          "property": "sourceAssetsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "StaticGuidance"
+          ],
+          "property": "staticGuidanceId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "StaticGuidance"
+          ],
+          "property": "mode",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "sequenceNumber",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "hash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "content",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "role",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "effectiveSystemMessageId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EffectiveSystemMessage"
+          ],
+          "property": "mode",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisMetricsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "thinkingTruncated",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "overallJudgement",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "assessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisModelConfigVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisModelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "assessmentVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "responseRecoveryAttempt",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisResponseText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "assessedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "rationale",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "findingCount",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisModelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisThinkingMode",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "promptVersion",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisModelProvider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "analysisModelConfigJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingAnalysisAssessment"
+          ],
+          "property": "systemMessageTruncated",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "title",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "category",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "affectedPropertyPathsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "assessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "description",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "subcategory",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "recommendationTitle",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "findingId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "disposition",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "evidenceText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "relatedOutcomeIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "priority",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "targetAssetType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Finding"
+          ],
+          "property": "recommendationText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GraphSchemaVersion"
+          ],
+          "property": "schemaName",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GraphSchemaVersion"
+          ],
+          "property": "schemaVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GraphSchemaVersion"
+          ],
+          "property": "targetDatabase",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GraphSchemaVersion"
+          ],
+          "property": "description",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GraphSchemaVersion"
+          ],
+          "property": "installedAt",
+          "types": [
+            "ZONED DATETIME NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "statusDetail",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "experimentVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "inputSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "analysisType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "experimentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "statusUpdatedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "analysisPurpose",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "applicationVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "analysisScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "corpusSelectionJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "analysisModelConfigJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "experimentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisRun"
+          ],
+          "property": "assetReferencesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "executionIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "executionCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "scopeType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "criteriaJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "experimentVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "experimentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "frozenAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "scopeKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "analysisScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "experimentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "scopeHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AnalysisScope"
+          ],
+          "property": "assetReferencesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "executionCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "experimentVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "schemaName",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "schemaVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "inputSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "experimentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "capturedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "schemaDefinitionJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "schemaDefinitionHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "experimentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "assetReferencesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InputSnapshot"
+          ],
+          "property": "executionIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternMatchingRuleVersion"
+          ],
+          "property": "version",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternMatchingRuleVersion"
+          ],
+          "property": "patternMatchingRuleVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternMatchingRuleVersion"
+          ],
+          "property": "description",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "schemaId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "title",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "category",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "identityContentJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "matchingRuleVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "findingPatternId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "patternIdentityKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "disposition",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPattern"
+          ],
+          "property": "targetAssetType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "findingPatternSetId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "patternSetKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "matchingRuleVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSet"
+          ],
+          "property": "patternCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "sourceExecutionIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "category",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "findingPatternId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "disposition",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "targetAssetType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "executionCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "sourceOccurrencesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "title",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "identityContentJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "sourceExecutionIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "occurrenceCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "sourceFindingIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "averageConfidence",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "capturedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "snapshotKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "findingPatternSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "priority",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternSnapshot"
+          ],
+          "property": "sourceFindingIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "patternCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "batchKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "batchIndex",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "batchCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "findingBatchId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatch"
+          ],
+          "property": "patternSnapshotIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "capturedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "requestJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "inputSnapshotKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "findingBatchInputSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchInputSnapshot"
+          ],
+          "property": "patternSnapshotIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "modelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "provider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "requestKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "requestJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "statusUpdatedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "findingBatchRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "modelProfileId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "modelProfileVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchRequest"
+          ],
+          "property": "findingBatchId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "finishReason",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "issueCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "validatedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "summary",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "responseText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "findingBatchRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "responseJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "payloadJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "performanceJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingBatchResult"
+          ],
+          "property": "findingBatchResultId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "categoriesJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "directSupportPatternSnapshotIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "proposalOrdinal",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "title",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "categories",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "directSupportPatternSnapshotIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "description",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "proposalKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "candidateRef",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "sourcePatternSnapshotIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "findingBatchResultId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "Candidate"
+          ],
+          "property": "candidateKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "candidateGroupingDispositionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "disposition",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "issueGroupId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "groupingRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateGroupingDisposition"
+          ],
+          "property": "basisAssessmentIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "sourcePatternSnapshotIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "candidateCategoryAssignmentKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "category",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "sourcePatternSnapshotIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidateCategoryAssignment"
+          ],
+          "property": "candidateCategoryAssignmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "rationale",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "associationRole",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "evidenceField",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "associationKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "candidateRef",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "candidatePatternAssociationId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "findingPatternAssessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "findingPatternSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "CandidatePatternAssociation"
+          ],
+          "property": "evidenceExcerpt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "interventionProposalId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "proposalOrdinal",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "title",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "confidence",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "interventionOrdinal",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "description",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "proposalKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "disposition",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "targetAssetType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "priority",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "InterventionProposal"
+          ],
+          "property": "findingBatchResultId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "patternOutcomeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "sourceExecutionIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "outcome",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "classificationResponseJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "patternClassificationRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "candidateIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "executionCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "rationale",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "occurrenceCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "sourceFindingIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "classificationRequestJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "classifiedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "candidateIds",
+          "types": [
+            "LIST<NOTHING> NOT NULL",
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "findingPatternSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternOutcome"
+          ],
+          "property": "outcomeKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "candidateIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "scopeHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "comparisonScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "candidateCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "candidateIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "policyVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "ComparisonScope"
+          ],
+          "property": "possiblePairCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "pairKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "decision",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "comparisonScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "relationshipSubjectId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "pairSelectionDecisionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PairSelectionDecision"
+          ],
+          "property": "reason",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipSubject"
+          ],
+          "property": "subjectKind",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipSubject"
+          ],
+          "property": "symmetric",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipSubject"
+          ],
+          "property": "subjectKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipSubject"
+          ],
+          "property": "relationshipSubjectId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipSubject"
+          ],
+          "property": "propositionType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "definitionJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "version",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "judgementType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "outputContractVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "logicKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "JudgementLogicVersion"
+          ],
+          "property": "judgementLogicVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "modelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "modelProvider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "campaignKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "comparisonScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "modelProfileId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "assessmentCampaignId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "expectedOutputContractVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "modelProfileVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentCampaign"
+          ],
+          "property": "judgementLogicVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "selectionKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "assessmentCampaignId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "assessmentCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "assessmentIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "comparisonScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "selectionPolicy",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "assessmentSelectionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentSelection"
+          ],
+          "property": "selectedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "requestKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "statusUpdatedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "assessmentCampaignId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "expectedOutputContractVersion",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "assessmentRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "relationshipSubjectId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "evidenceSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "AssessmentRequest"
+          ],
+          "property": "judgementLogicVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "capturedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "evidenceType",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "snapshotContentJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "relationshipSubjectId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "evidenceSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "EvidenceSnapshot"
+          ],
+          "property": "payloadJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "completedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "durationMs",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "finishReason",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "startedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "modelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "provider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "validationFailureDetailsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "stage",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "promptTokens",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "recoveryAttempt",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "affectedEvidenceRefsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "stageAttemptNumber",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "affectedCandidateRefsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "responseText",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "validationFailureSummary",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "affectedPatternRefsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "responseJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "errorCategory",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "llmExecutionAttemptId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "providerDurationMs",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "assessmentRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "outputTokens",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "affectedCandidateIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "affectedPatternSnapshotIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "patternClassificationRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "requestJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "durationSource",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "transportDurationMs",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "isValidationFailure",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "validationFailureEventId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "attemptNumber",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "validationFailureAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "findingBatchRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "validationFailureCode",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "LLMExecutionAttempt"
+          ],
+          "property": "errorMessage",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "outcome",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "semanticClassificationsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "assessmentVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "assessmentCampaignId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "assessmentRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "assessedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "semanticClassifications",
+          "types": [
+            "LIST<NOTHING> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "semanticClassificationStatus",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "relationshipSubjectId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "evidenceSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "judgementLogicVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "rationale",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "llmExecutionAttemptIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "confidence",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "llmExecutionAttemptIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "RelationshipAssessment"
+          ],
+          "property": "relationshipAssessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingPolicyVersion"
+          ],
+          "property": "definitionJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingPolicyVersion"
+          ],
+          "property": "version",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingPolicyVersion"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingPolicyVersion"
+          ],
+          "property": "groupingPolicyVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "groupingPolicyVersionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "comparisonScopeId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "candidateIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "groupingRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingRun"
+          ],
+          "property": "assessmentSelectionId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "candidateCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "groupingConflictCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "groupingResultId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "completedAssessmentCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "issueGroupCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "groupingRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "complete",
+          "types": [
+            "BOOLEAN NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupingResult"
+          ],
+          "property": "possiblePairCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "IssueGroup"
+          ],
+          "property": "membershipCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "IssueGroup"
+          ],
+          "property": "candidateIds",
+          "types": [
+            "LIST<STRING NOT NULL> NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "IssueGroup"
+          ],
+          "property": "issueGroupId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "IssueGroup"
+          ],
+          "property": "groupingRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "IssueGroup"
+          ],
+          "property": "groupKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "basisAssessmentIdsJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "candidateId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "membershipKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "membershipRole",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "issueGroupId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "groupingRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "GroupMembership"
+          ],
+          "property": "groupMembershipId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "modelTag",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "provider",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "requestKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "requestJson",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "status",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "contentHash",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "statusUpdatedAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "modelProfileId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "modelConfigId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "modelProfileVersion",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "findingPatternSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "PatternClassificationRequest"
+          ],
+          "property": "patternClassificationRequestId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "analysisRunId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "assessmentRationale",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "patternNumber",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "createdAt",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "assessmentKey",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "findingPatternAssessmentId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "findingPatternSnapshotId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "associationCount",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "labels": [
+            "FindingPatternAssessment"
+          ],
+          "property": "findingBatchResultId",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        }
+      ],
+      "relationshipProperties": [
+        {
+          "property": "sequenceNumber",
+          "type": ":`HAS_EXECUTION`",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "property": null,
+          "type": ":`USES_MODEL`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_CONFIG`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_SCHEMA`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`SENT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`RECEIVED`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_BATCH`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_VALIDATION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_FINDING`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_REFERENCE_CONTEXT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_STATIC_GUIDANCE`",
+          "types": null
+        },
+        {
+          "property": "sequenceNumber",
+          "type": ":`USES_EFFECTIVE_SYSTEM_MESSAGE`",
+          "types": [
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "property": "role",
+          "type": ":`USES_EFFECTIVE_SYSTEM_MESSAGE`",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "property": null,
+          "type": ":`CONTRIBUTES_TO`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_ASSESSMENT`",
+          "types": null
+        },
+        {
+          "property": "confidence",
+          "type": ":`IDENTIFIES`",
+          "types": [
+            "FLOAT NOT NULL",
+            "INTEGER NOT NULL"
+          ]
+        },
+        {
+          "property": null,
+          "type": ":`CLASSIFIES_PATTERN`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ANALYSES_SCHEMA`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_SCOPE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_INPUT_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`INCLUDES_EXECUTION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PATTERN_SET`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_PATTERN_MATCHING_RULE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`CONTAINS_PATTERN_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": "confidence",
+          "type": ":`INCLUDES_FINDING`",
+          "types": [
+            "FLOAT NOT NULL"
+          ]
+        },
+        {
+          "property": "sourceExecutionId",
+          "type": ":`INCLUDES_FINDING`",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "property": null,
+          "type": ":`HAS_FINDING_BATCH`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_REQUEST`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_MODEL_CONFIG`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`INCLUDES_PATTERN_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_EXECUTION_ATTEMPT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_VALIDATED_RESULT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_RESULT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`PROPOSED_CANDIDATE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PATTERN_ASSOCIATION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSOCIATES_PATTERN_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`DERIVED_FROM`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_CATEGORY_ASSIGNMENT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`PROPOSES_INTERVENTION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PATTERN_OUTCOME`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSOCIATED_WITH_CANDIDATE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_COMPARISON_SCOPE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`INCLUDES_CANDIDATE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_ASSESSMENT_SELECTION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`APPLIES_GROUPING_POLICY`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`PRODUCES_GROUPING_RESULT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_GROUPING_RUN`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_ISSUE_GROUP`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`CONTAINS_ISSUE_GROUP`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_MEMBERSHIP`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_CANDIDATE_DISPOSITION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`DISPOSES_CANDIDATE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`DISPOSES`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSIGNS_TO_GROUP`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PATTERN_CLASSIFICATION_REQUEST`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`RESULT_OF_REQUEST`",
+          "types": null
+        },
+        {
+          "property": "participantRole",
+          "type": ":`HAS_PARTICIPANT`",
+          "types": [
+            "STRING NOT NULL"
+          ]
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PAIR_SELECTION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`SELECTS_SUBJECT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSESSES_SCOPE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_JUDGEMENT_LOGIC`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_ASSESSMENT_REQUEST`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSESSES_SUBJECT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_EVIDENCE_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_EVIDENCE_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`BASED_ON_EVIDENCE`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`USES_EXECUTION_ATTEMPT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`INCLUDES_ASSESSMENT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_PATTERN_ASSESSMENT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`ASSESSES_PATTERN_SNAPSHOT`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_CANDIDATE_ASSOCIATION`",
+          "types": null
+        },
+        {
+          "property": null,
+          "type": ":`HAS_FINDINGS_ASSESSMENT`",
+          "types": null
+        }
+      ]
+    }
+  }
+]

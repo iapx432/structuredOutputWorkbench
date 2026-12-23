@@ -1,0 +1,18 @@
+{
+	"model": "qwen3.5:4b",
+	"created_at": "2026-12-08T00:00:35.1809519Z",
+	"message": {
+		"role": "assistant",
+		"content": "{\n  \"locationName\": {\n    \"value\": \"17 Blockfield Close, Perry Bar, Birmingham, B12 6BS\",\n    \"confidence\": 1,\n    \"status\": \"resolved\",\n    \"clarificationRequired\": false,\n    \"clarification\": null\n  },\n  \"locationType\": {\n    \"value\": \"Address\",\n    \"confidence\": 1,\n    \"status\": \"resolved\",\n    \"clarificationRequired\": false,\n    \"clarification\": null\n  },\n  \"time\": {\n    \"value\": \"2026-12-09T15:00:07Z\",\n    \"confidence\": 1,\n    \"status\": \"resolved\",\n    \"clarificationRequired\": false,\n    \"clarification\": null\n  },\n  \"timeDescription\": {\n    \"value\": \"3pm tomorrow\",\n    \"confidence\": 1,\n    \"status\": \"resolved\",\n    \"clarificationRequired\": false,\n    \"clarification\": null\n  }\n}",
+		"thinking": "Okay, let me break down how to structure this response. The user's query is: \"17 Blockfield Close, Perry Bar, Birmingham, B12 6BS 3pm tomorrow\". I need to extract location and time information based on the given schema and context.\n\nFirst, looking at the location name. The address provided is \"17 Blockfield Close, Perry Bar, Birmingham, B12 6BS\". That's a specific street address in Birmingham. So the locationName should be that exact string. Confidence would be high because it's explicitly stated. Status is resolved since there's no ambiguity here.\n\nNext, locationType. Since this is a street address, the type should be \"Address\". Again, confidence 1, status resolved. No need for clarification.\n\nTime handling: The user mentions \"3pm tomorrow\". I know the current time in UTC is 2026-12-08T00:00:07.551Z, and the reference timezone is Europe/London. So today is Tuesday, December 8th. Therefore, \"tomorrow\" would be December 9th, 2026. The time given is 3pm, which converts to UTC as +1 hour (since GMT+0 is mentioned, so London time is UTC). Wait, wait—the current time in Europe/London is GMT+0. So 3pm there is 2026-12-08T15:00:07.551Z UTC. But \"tomorrow\" would be the next day, so 2026-12-09T15:00:07.551Z.\n\nSo time value is 2026-12-09T15:00:07Z (since we need ISO8601 with Z). The timeDescription would be \"3pm tomorrow\". Confidence 1, status resolved. Wait, but the current context says that relative date/time expressions should resolve using the reference context. So the UTC time for tomorrow 3pm in London is 2026-12-09T15:00:07Z. Wait, GMT+0 means UTC is the same as local time here? Because Europe/London is GMT+0 in winter and BST (UTC+1) in summer. But the current time given is 2026-12-08 at 00:00:07 GMT+0, so it's standard time (GMT). Therefore, 3pm GMT is UTC+0, so the UTC time would be the same as local time. So 2026-12-09T15:00:07Z is correct.\n\nNow check if any ambiguity exists. The address and time are specific. No need for clarification. Status resolved, confidence high.\n\nCheck example 4: when no info is provided, use missing. Here, all info is present. So status resolved. ClarificationRequired is false because everything is clear.\n\nPutting it all together into JSON structure with the required fields and nested objects. Ensure proper formatting and valid JSON without markdown."
+	},
+	"done": true,
+	"done_reason": "stop",
+	"total_duration": 27617892200,
+	"load_duration": 5392520900,
+	"prompt_eval_count": 1825,
+	"prompt_eval_cached_count": 0,
+	"prompt_eval_duration": 1052848999,
+	"eval_count": 921,
+	"eval_duration": 21149731000
+}

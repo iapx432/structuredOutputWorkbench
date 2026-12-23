@@ -1,0 +1,27 @@
+{
+  "id": "qwen3.8-27b",
+  "version": 5,
+  "name": "Qwen 3.8 27B (Ollama, low thinking enabled)",
+  "description": "Research-workbench Question execution profile. Explicitly enables Qwen thinking so the original reasoning trace can be analysed, and increases the output budget to test whether the model can complete its final structured response.",
+  "model": {
+    "provider": "ollama",
+    "tag": "qwen3.8:27b"
+  },
+  "parameters": {
+    "num_ctx": 16384,
+    "num_predict": 12288
+  },
+  "providerRequest": {
+    "stream": false,
+    "think": "low"
+  },
+  "notes": [
+    "This profile is intended for experimental Question execution, where the model's own thinking trace is primary evidence for Findings Analysis.",
+    "It explicitly sets top-level think=true; it does not rely on Ollama's implicit model default.",
+    "num_predict=12288 increases the generation allowance by 50% over the previous 8192-token profile, which was exhausted entirely by thinking before final content was produced.",
+    "num_ctx remains 16384. For the controlled Oxford test, the captured prompt previously used about 1832 input tokens, leaving room for this output allowance within the context window.",
+    "The generated JSON Schema format constraint remains active in schema mode.",
+    "Findings Analysis and Intervention Analysis retain their own explicit think=false request overrides. This profile change applies to Question execution only.",
+    "Earlier qwen3.5-4b model profiles v1-v3 remain available unchanged for reproducibility."
+  ]
+}

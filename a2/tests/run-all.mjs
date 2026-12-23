@@ -1,0 +1,67 @@
+// Run the application's regression tests in a predictable sequence.
+// Execute from the project root with: node tests/run-all.mjs
+
+const testModules = [
+    "./analysisController.test.mjs",
+    "./analysisFindingsController.test.mjs",
+    "./analysisFindings.test.mjs",
+    "./analysisFindingsPersistence.test.mjs",
+    "./issueInterventionAnalysis.test.mjs",
+    "./candidateReferenceStages.test.mjs",
+    "./issueInterventionBatching.test.mjs",
+    "./issueInterventionPersistence.test.mjs",
+    "./issueInterventionController.test.mjs",
+    "./issueInterventionRunControls.test.mjs",
+    "./analysisModel.test.mjs",
+    "./analysisRepository.test.mjs",
+    "./persistenceFirstDomain.test.mjs",
+    "./validationFailureEvent.test.mjs",
+    "./validationFailureComparisonModel.test.mjs",
+    "./validationFailureComparisonController.test.mjs",
+    "./comparisonSideMarker.test.mjs",
+    "./persistenceFirstRepository.test.mjs",
+    "./persistenceFirstPipeline.test.mjs",
+    "./persistenceFirstGroupProjection.test.mjs",
+    "./persistenceFirstGroupController.test.mjs",
+    "./semanticDescriptions.test.mjs",
+    "./sankeyRenderer.test.mjs",
+    "./sankeyInteraction.test.mjs",
+    "./inspectionDataResolver.test.mjs",
+    "./inspectionController.test.mjs",
+    "./structuredAnswerFormatting.test.mjs",
+    "./sankeyInspectionSelection.test.mjs",
+    "./batchExecutionController.test.mjs",
+    "./batchProgress.test.mjs",
+    "./corpusClassification.test.mjs",
+    "./corpusPopulation.test.mjs",
+    "./corpusPopulationController.test.mjs",
+    "./externalExecution.test.mjs",
+    "./ollamaTokenizerIntegration.test.mjs",
+    "./ollamaTokenizerBase.test.mjs",
+    "./promptProvenance.test.mjs",
+    "./protocolScrollBehavior.test.mjs",
+    "./batchPropertyReport.test.mjs",
+    "./validationAssessment.test.mjs",
+    "./workspace.test.mjs",
+    "./docsViewer.test.mjs",
+    "./experimentContext.test.mjs",
+    "./experimentExecutionContext.test.mjs",
+    "./experimentCatalogue.test.mjs",
+    "./questionControls.test.mjs",
+    "./providerSettings.test.mjs",
+    "./guidanceIsolationFixtures.test.mjs",
+    "./temporalHandoffV7.test.mjs",
+    "./textBoundedExtractionV8.test.mjs",
+    "./temporalReferenceV9.test.mjs",
+    "./taxonomyRetrieval.test.mjs",
+    "./experimentTaxonomyRetrieval.test.mjs",
+    "./protocolTaxonomyRetrieval.test.mjs",
+    "./schemaEvidenceMap.test.mjs",
+    "./schemaEvidenceMapControls.test.mjs"
+];
+
+for (const modulePath of testModules) {
+    await import(modulePath);
+}
+
+console.log(`PASS: all ${testModules.length} regression test modules completed.`);

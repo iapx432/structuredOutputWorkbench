@@ -1,0 +1,116 @@
+{
+  "id": "guidance-isolation",
+  "version": 10,
+  "name": "Guidance isolation F — lexical taxonomy retrieval diagnostics",
+  "description": "Diagnostic successor to E@9. Retains E@9 model, schema, guidance, semantics, examples, reference context and question set. Adds the exact Journey Interpreter taxonomy v1 and runs lexical taxonomy retrieval for each submitted Question. Retrieval output is displayed in the Protocol inspector for inspection only; retrieved terms are deliberately not added to the StructuredOutput request. The LLM request composition therefore remains unchanged.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 4
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 5
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 5
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "questionSet": {
+      "id": "test-questions",
+      "version": 1
+    },
+    "taxonomy": {
+      "id": "journey-interpreter",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "E@9 is a controlled successor to D@8 and deliberately reintroduces currentUtcTime, timeZone and currentLocalTime into the runtime reference context.",
+    "The reference-clock snapshot is generated once at the beginning of each submitted batch and remains fixed across all repetitions in that batch. Each of the four TestQuestions should be run as a separate batch so its captured reference time is explicit and independently reproducible.",
+    "The intended experimental change is that the LLM may use currentLocalTime to resolve relative date/time expressions to local calendar dates and local wall-clock values. This is a test of reference-clock-assisted temporal interpretation, not an application-side resolver implementation.",
+    "For 'in 20 minutes time' and 'in two hours time', the intended representation is a complete local datetime calculated from the batch's currentLocalTime. Do not append Z, a UTC offset or a timezone abbreviation.",
+    "For 'next Friday' and 'Saturday this week', the intended representation is the resolved local date only (YYYY-MM-DD) with incomplete status because no clock time was stated. Do not invent a clock time.",
+    "The E@9 test explicitly permits relative date/time calculation from the supplied local reference clock. It continues to prohibit UTC conversion, UTC-offset calculation, timezone conversion and daylight-saving conversion. E@9 does not settle whether this work should ultimately remain with the LLM or move to deterministic application logic; that is what the experiment helps us evaluate.",
+    "The text-bounded location contract is retained: location types must be grounded in explicit descriptors in the question; no external entity classification or enrichment is permitted.",
+    "Run all four TestQuestions in Schema mode, Core corpus. Use Repeat=3 for each question to assess output repeatability while keeping the reference context fixed within each batch. Capture structured JSON, thinking trace, exact composed prompt, frozen reference context and provider metrics.",
+    "Evaluate relative temporal value correctness against each execution's own captured currentLocalTime, not against the time the results are later inspected.",
+    "Relative durations that cross a daylight-saving transition are outside this test set and are not validated by E@9.",
+    "Do not alter A@5, B@6, C@7 or D@8. Their manifests and assets remain immutable.",
+    "E@10 preserves E@9 request composition exactly. Taxonomy retrieval is diagnostic-only and its selected terms are not supplied to the LLM.",
+    "The taxonomy retrieval strategy is pinned by the manifest as lexical. Its strategy version and match evidence are displayed in each execution Protocol entry.",
+    "The taxonomy asset includes additional descriptive term properties such as synonyms and form. The initial lexical strategy deliberately reads only canonicalName and description."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  },
+  "retrieval": {
+    "taxonomy": {
+      "strategy": "lexical"
+    }
+  }
+}

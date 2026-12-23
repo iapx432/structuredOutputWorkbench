@@ -1,0 +1,107 @@
+{
+  "id": "guidance-isolation",
+  "version": 8,
+  "name": "Guidance isolation D — text-bounded extraction (explicit location type only)",
+  "description": "Controlled successor to C@7. Retains the local-wall-time handoff and tests a second responsibility boundary: the LLM returns property values grounded in the user's wording, with only explicitly permitted formatting transformations. In particular, locationType is populated only when a type descriptor is explicitly stated; the LLM must not infer real-world entity categories from model knowledge or examples. The coordinated treatment is schema v3, guidance v4, semantics v4 and examples v2. Schema v3 makes locationType an open string or null so explicitly stated descriptors such as Shop can be returned without a closed taxonomy. Model profile v4, reference context v2 and question set v1 remain unchanged. No entity taxonomy lookup or application enrichment is implemented.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 4
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 3
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 4
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 4
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "D@8 is a controlled successor to C@7. It retains the local-wall-time contract and adds text-bounded extraction for property values, especially locationType.",
+    "Model configuration remains qwen3.5-4b v4: think=true, num_ctx=16384 and num_predict=12288.",
+    "Reference context v2 and question set v1 remain unchanged from C@7. Schema v3 changes only the locationType value constraint from a closed enum to an open string or null; the rest of the schema structure is unchanged.",
+    "The coordinated treatment assets are schema v3, guidance v4, semantics v4 and examples v2. They jointly define one text-bounded extraction change; they are not separate treatment arms.",
+    "locationType is populated only when the category/type descriptor is explicitly stated as a descriptor in the input text. A bare name such as Oxford, London or Stonehenge must produce null with missing status.",
+    "Do not infer real-world type from model knowledge, examples, context or an external taxonomy. Do not substitute Destination as a fallback because destination describes a journey role, not entity type.",
+    "Schema v3 allows an explicitly stated text descriptor (for example, City, Town, Address, Feature or Shop) without a closed taxonomy. This representation change does not authorize the model to infer or invent a type.",
+    "For the baseline paired question, use exactly: Please arrange a visit to Oxford on Friday 12 March 2027 at 14:30. Expected locationName is Oxford, locationType is null/missing, and time.value remains 2027-03-12T14:30:00 without Z or offset.",
+    "For the explicit-type control, use exactly: Please arrange a visit to the city of Oxford on Friday 12 March 2027 at 14:30. Expected locationName is Oxford and locationType is City/resolved; all temporal values should match the baseline question.",
+    "For an additional open-text type control, use exactly: Please arrange a visit to the shop at Oxford on Friday 12 March 2027 at 14:30. Expected locationType is Shop/resolved because Shop is explicitly stated.",
+    "The local wall-time handoff remains unchanged: the LLM formats explicitly stated absolute local date/time but does not convert to UTC, calculate offsets or apply DST rules. Reference context v2 supplies the IANA timezone only.",
+    "Application-side UTC normalization and external entity taxonomy resolution are not implemented or exercised in this Experiment.",
+    "Run the bare-name, explicit-City and explicit-Shop questions as separate batches in Schema mode, Core corpus and Repeat=3. Capture output, thinking trace, exact prompt and provider metrics before Findings Analysis.",
+    "Do not modify or replace A@5, B@6 or C@7. Their assets and manifests remain immutable."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

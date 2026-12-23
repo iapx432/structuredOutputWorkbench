@@ -1,0 +1,100 @@
+{
+  "id": "guidance-isolation",
+  "version": 5,
+  "name": "Guidance isolation A — baseline guidance (thinking enabled, 12,288-token allowance)",
+  "description": "Fresh Stage 3 thinking-capacity acceptance fixture. Uses Qwen 3.5 4B model profile v4 (think=true, num_predict=12288), schema v2, semantics v2, guidance v1, examples v1, reference context v1 and question set v1. The paired experiment has identical configuration except for the guidance asset version.",
+  "assets": {
+    "modelConfig": {
+      "id": "qwen3.5-4b",
+      "version": 4
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 2
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "Fresh controlled guidance-isolation pair created to test Question execution with original LLM thinking retained.",
+    "Uses model profile qwen3.5-4b v4: explicit top-level think=true, num_ctx=16384 and num_predict=12288.",
+    "The pair shares the exact same model profile, schema, semantics, examples, reference context and question set. Only guidance asset version differs.",
+    "This version references journey-interpreter guidance asset v1.",
+    "Use the same question text, Question Analysis Mode, corpus class and repeat count for both versions.",
+    "Use Repeat=1 and Core corpus for the initial controlled execution.",
+    "Expected purpose: capture the original Question LLM thinking trace for Findings Analysis. Findings and Intervention model requests continue to use their own think=false overrides."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

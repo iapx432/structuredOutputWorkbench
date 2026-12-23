@@ -1,0 +1,320 @@
+{
+  "id": "journey-interpreter",
+  "version": 2,
+  "name": "Location and Time text-bounded extraction examples",
+  "description": "Examples demonstrate direct extraction and explicitly permitted formatting only. Location types are returned only when the type descriptor appears in the input text.",
+  "examples": [
+    {
+      "id": "location-time-example-001",
+      "input": "What is the weather like in London tomorrow?",
+      "output": {
+        "locationName": {
+          "value": "London",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "incomplete",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "tomorrow",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-002",
+      "input": "What is the weather like at the address 27 Rochdale Road, Ealing tomorrow afternoon?",
+      "output": {
+        "locationName": {
+          "value": "27 Rochdale Road, Ealing",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Address",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "incomplete",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "tomorrow afternoon",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-003",
+      "input": "Tell me about the feature Stonehenge.",
+      "output": {
+        "locationName": {
+          "value": "Stonehenge",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Feature",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-004",
+      "input": "What is the capital of France?",
+      "output": {
+        "locationName": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-005",
+      "input": "Please arrange a visit to Oxford on Friday 12 March 2027 at 14:30.",
+      "output": {
+        "locationName": {
+          "value": "Oxford",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": "2027-03-12T14:30:00",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "Friday 12 March 2027 at 14:30",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-006",
+      "input": "Please arrange a visit to the city of Oxford on Friday 12 March 2027 at 14:30.",
+      "output": {
+        "locationName": {
+          "value": "Oxford",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "City",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": "2027-03-12T14:30:00",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "Friday 12 March 2027 at 14:30",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-007",
+      "input": "Please arrange a visit to the town of Banbury on Friday 12 March 2027 at 14:30.",
+      "output": {
+        "locationName": {
+          "value": "Banbury",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Town",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": "2027-03-12T14:30:00",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "Friday 12 March 2027 at 14:30",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-008",
+      "input": "Tell me about Stonehenge.",
+      "output": {
+        "locationName": {
+          "value": "Stonehenge",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": null,
+          "confidence": null,
+          "status": "missing",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    },
+    {
+      "id": "location-time-example-009",
+      "input": "Please arrange a visit to the shop at Oxford on Friday 12 March 2027 at 14:30.",
+      "output": {
+        "locationName": {
+          "value": "Oxford",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "locationType": {
+          "value": "Shop",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "time": {
+          "value": "2027-03-12T14:30:00",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        },
+        "timeDescription": {
+          "value": "Friday 12 March 2027 at 14:30",
+          "confidence": 1,
+          "status": "resolved",
+          "clarificationRequired": false,
+          "clarification": null
+        }
+      }
+    }
+  ],
+  "notes": [
+    "A place name alone never establishes locationType. For example, London, Oxford and Stonehenge produce null/missing locationType unless their type is explicitly stated in the same question.",
+    "The explicit type descriptor must be associated with the named location: “the city of Oxford” -> City; “the town of Banbury” -> Town; “the address ...” -> Address; “the feature Stonehenge” -> Feature; “the shop at Oxford” -> Shop.",
+    "Schema v3 represents locationType as an open string or null. This permits direct extraction of an explicitly stated descriptor without requiring a closed taxonomy.",
+    "Examples 005–007 and 009 preserve C@7 local-wall-time formatting; no UTC conversion or calendar calculation is demonstrated."
+  ]
+}

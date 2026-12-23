@@ -1,0 +1,55 @@
+{
+  "id": "journey-interpreter",
+  "version": 3,
+  "name": "Journey interpreter reference clock context",
+  "description": "Supplies a frozen runtime reference instant, IANA timezone and formatted local clock value for relative temporal interpretation. The LLM may resolve relative expressions to local wall time, but must not convert to UTC or calculate timezone offsets or daylight-saving transitions.",
+  "properties": [
+    {
+      "id": "currentUtcTime",
+      "promptLabel": "Current UTC time (reference instant)",
+      "dataType": "dateTime",
+      "required": true,
+      "source": "systemClock.utcNow",
+      "format": "ISO-8601 UTC"
+    },
+    {
+      "id": "timeZone",
+      "promptLabel": "Reference timezone",
+      "dataType": "ianaTimeZone",
+      "required": true,
+      "source": "systemClock.localTimeZone",
+      "fallback": "UTC"
+    },
+    {
+      "id": "currentLocalTime",
+      "promptLabel": "Current local time",
+      "dataType": "string",
+      "required": true,
+      "source": "systemClock.formatLocalTime",
+      "dependsOn": [
+        "currentUtcTime",
+        "timeZone"
+      ],
+      "formatOptions": {
+        "locale": "en-GB",
+        "dateStyle": "full",
+        "timeStyle": "long"
+      }
+    }
+  ],
+  "promptInstructions": [
+    "The application supplies currentUtcTime, timeZone and currentLocalTime as one runtime reference-clock snapshot. These values are resolved once for each submitted batch and remain fixed across all repetitions in that batch.",
+    "Use currentLocalTime as the reference for interpreting relative date and time expressions such as 'in 20 minutes', 'in two hours', 'next Friday' and 'Saturday this week'. Resolve those expressions to the corresponding local calendar date and/or local wall-clock time in the supplied reference timezone.",
+    "For relative durations expressed in minutes or hours, determine the resulting local wall-clock date and time by applying the stated duration to currentLocalTime. Do not convert the result to UTC.",
+    "For relative date expressions, use the date in currentLocalTime as the anchor and interpret week expressions using the en-GB Monday-to-Sunday calendar. 'This week' refers to the current Monday-to-Sunday week; 'next Friday' means the Friday in the following week when the current local day is Friday, otherwise the next Friday after the current local date.",
+    "If a relative expression establishes a calendar date but supplies no clock time, return the date component only in YYYY-MM-DD form and mark the time property incomplete because the clock time is unspecified. Do not invent a clock time.",
+    "The currentUtcTime value is supplied for provenance and reproducibility. Do not calculate a UTC output, timezone offset, daylight-saving adjustment or conversion between timezones. Return local wall-clock values only."
+  ],
+  "notes": [
+    "All three properties are resolved dynamically by the application for each submitted batch. currentLocalTime depends on currentUtcTime and timeZone and is formatted with the en-GB locale, full date and long time.",
+    "timeZone is the IANA identifier returned by Intl.DateTimeFormat().resolvedOptions().timeZone, with UTC as the fallback.",
+    "The context snapshot is created once before the batch request is composed, so repeated executions in one batch share exactly the same reference clock.",
+    "This Experiment deliberately tests LLM-assisted resolution of relative expressions into local wall-clock values. It does not authorize UTC conversion, offset arithmetic or daylight-saving conversion.",
+    "The application-side local-to-UTC normalization step remains outside this Experiment and is not implemented or exercised here."
+  ]
+}

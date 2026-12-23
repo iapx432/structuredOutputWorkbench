@@ -1,0 +1,98 @@
+{
+  "id": "journey-baseline",
+  "version": 1,
+  "name": "Journey interpreter baseline",
+  "description": "Initial external asset manifest representing the current application configuration and interactive execution behaviour. Not yet consumed by the active application.",
+  "assets": {
+    "modelConfig": {
+      "id": "lfm3-1.7b",
+      "version": 1
+    },
+    "schema": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "guidance": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "semantics": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "examples": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "referenceContext": {
+      "id": "journey-interpreter",
+      "version": 1
+    },
+    "questionSet": {
+      "id": "journey-baseline",
+      "version": 1
+    }
+  },
+  "runtimeSelection": {
+    "interpretationMode": {
+      "source": "userSelection",
+      "default": "reasoning",
+      "allowedValues": [
+        "reasoning",
+        "instructions",
+        "semantics",
+        "schema"
+      ]
+    },
+    "question": {
+      "source": "userInput"
+    },
+    "repeatCount": {
+      "source": "userInput",
+      "default": 1,
+      "minimum": 1,
+      "integerOnly": true
+    }
+  },
+  "notes": [
+    "This file is an initial description of the existing baseline, not an execution instruction for the current application.",
+    "The current UI defaults to Reasoning mode and a repeat count of 1, but allows the user to select the mode, question and repeat count at runtime.",
+    "The active provider is Ollama. The OpenAI settings present in js/config/config.js are not the active provider configuration and are not represented in this baseline profile.",
+    "Acceptance-test assets are not included because the current project does not yet contain an independent acceptance-test collection or evaluator.",
+    "Neo4j execution-graph persistence remains an application/runtime choice and is not treated as an experimental model or interpretation variable."
+  ],
+  "modeBehaviour": {
+    "reasoning": {
+      "structured": false,
+      "guidance": false,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": false,
+      "providerStructuredOutputConstraint": false
+    },
+    "instructions": {
+      "structured": true,
+      "guidance": true,
+      "semantics": false,
+      "examples": false,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "semantics": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": false
+    },
+    "schema": {
+      "structured": true,
+      "guidance": true,
+      "semantics": true,
+      "examples": true,
+      "referenceContext": true,
+      "providerStructuredOutputConstraint": true
+    }
+  }
+}

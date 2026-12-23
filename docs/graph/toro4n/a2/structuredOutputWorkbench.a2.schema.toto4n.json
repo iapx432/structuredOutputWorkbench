@@ -1,0 +1,2150 @@
+{
+  "version": 12,
+  "id": "d_2geQ08kQsHwX",
+  "name": "neo4j_query_table_data_2026-12-20",
+  "createdAt": "2026-12-20T13:19:18.000Z",
+  "updatedAt": "2026-12-20T13:29:54.397Z",
+  "layers": [
+    {
+      "id": "l_b3a3ZnH0r6St",
+      "name": "neo4j_query_table_data_2026-12-20",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "propertiesVisible": true,
+  "notesVisible": true,
+  "nodes": {
+    "n_eit4x5JLoXvm": {
+      "id": "n_eit4x5JLoXvm",
+      "position": {
+        "x": -2138,
+        "y": 1428
+      },
+      "labels": [
+        "TestCase"
+      ],
+      "properties": {
+        "question": "STRING",
+        "testCaseId": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_DRDwHibdhGa3": {
+      "id": "n_DRDwHibdhGa3",
+      "position": {
+        "x": -1718,
+        "y": 1000
+      },
+      "labels": [
+        "Execution"
+      ],
+      "properties": {
+        "assetReferencesJson": "STRING",
+        "completedAt": "STRING",
+        "corpusClass": "STRING",
+        "durationMs": "INTEGER",
+        "executionId": "STRING",
+        "executionSource": "STRING",
+        "experimentId": "STRING",
+        "experimentVersion": "INTEGER",
+        "finishReason": "STRING",
+        "httpStatus": "INTEGER",
+        "questionSetId": "STRING",
+        "questionSetVersion": "INTEGER",
+        "questionSource": "STRING",
+        "startedAt": "STRING",
+        "transportSuccess": "BOOLEAN"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_okOvJxzd7G17": {
+      "id": "n_okOvJxzd7G17",
+      "position": {
+        "x": 759.0926591625955,
+        "y": 2435
+      },
+      "labels": [
+        "Model"
+      ],
+      "properties": {
+        "modelTag": "STRING",
+        "provider": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_LMOoyGA5HF0u": {
+      "id": "n_LMOoyGA5HF0u",
+      "position": {
+        "x": 180,
+        "y": 1751
+      },
+      "labels": [
+        "ModelConfig"
+      ],
+      "properties": {
+        "configId": "STRING",
+        "contextSize": "",
+        "createdAt": "STRING",
+        "optionsJson": "STRING",
+        "parametersJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_4fuGmx3BL9Zp": {
+      "id": "n_4fuGmx3BL9Zp",
+      "position": {
+        "x": -1807,
+        "y": 1780
+      },
+      "labels": [
+        "Schema"
+      ],
+      "properties": {
+        "definitionJson": "STRING",
+        "hash": "STRING",
+        "name": "STRING",
+        "schemaId": "STRING",
+        "version": "INTEGER"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_XwC1eBmaoQfE": {
+      "id": "n_XwC1eBmaoQfE",
+      "position": {
+        "x": -1245,
+        "y": 868
+      },
+      "labels": [
+        "Request"
+      ],
+      "properties": {
+        "bodyHash": "STRING",
+        "bodyText": "STRING",
+        "endpoint": "STRING",
+        "headersJson": "STRING",
+        "method": "STRING",
+        "requestId": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_0TwrdtsWMT4R": {
+      "id": "n_0TwrdtsWMT4R",
+      "position": {
+        "x": -1571,
+        "y": 319
+      },
+      "labels": [
+        "Response"
+      ],
+      "properties": {
+        "finalContent": "STRING",
+        "headersJson": "STRING",
+        "metricsJson": "STRING",
+        "normalisedResultJson": "STRING",
+        "parsedBodyJson": "STRING",
+        "rawBodyText": "STRING",
+        "responseId": "STRING",
+        "status": "INTEGER",
+        "thinkingContent": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_mW4jYC5dwONt": {
+      "id": "n_mW4jYC5dwONt",
+      "position": {
+        "x": -2153,
+        "y": 1924
+      },
+      "labels": [
+        "TestBatch"
+      ],
+      "properties": {
+        "batchId": "STRING",
+        "requestedCount": "INTEGER",
+        "startedAt": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_zY0SyCM2E1qS": {
+      "id": "n_zY0SyCM2E1qS",
+      "position": {
+        "x": 1247,
+        "y": 1305
+      },
+      "labels": [
+        "ValidationAssessment"
+      ],
+      "properties": {
+        "assessedAt": "STRING",
+        "assessmentId": "STRING",
+        "assessmentVersion": "INTEGER",
+        "findingCount": "INTEGER",
+        "isValid": "BOOLEAN",
+        "mode": "STRING",
+        "outcome": "STRING",
+        "parseStatus": "STRING",
+        "schemaId": "STRING",
+        "schemaVersion": "INTEGER",
+        "validationStatus": "STRING",
+        "validatorId": "STRING",
+        "validatorVersion": "INTEGER"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_84pBCV5SR2O1": {
+      "id": "n_84pBCV5SR2O1",
+      "position": {
+        "x": 1645.533550910178,
+        "y": 1305
+      },
+      "labels": [
+        "ValidationFinding"
+      ],
+      "properties": {
+        "findingId": "STRING",
+        "findingNumber": "INTEGER",
+        "message": "STRING",
+        "propertyPath": "STRING",
+        "rule": "STRING",
+        "severity": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_KCIlMNvdcehj": {
+      "id": "n_KCIlMNvdcehj",
+      "position": {
+        "x": -2637,
+        "y": 1527
+      },
+      "labels": [
+        "ReferenceContext"
+      ],
+      "properties": {
+        "batchId": "STRING",
+        "capturedAt": "STRING",
+        "definitionId": "STRING",
+        "definitionVersion": "INTEGER",
+        "hash": "STRING",
+        "promptContent": "STRING",
+        "referenceContextId": "STRING",
+        "valuesJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_25xFFKGuLaTY": {
+      "id": "n_25xFFKGuLaTY",
+      "position": {
+        "x": -1966,
+        "y": 422
+      },
+      "labels": [
+        "StaticGuidance"
+      ],
+      "properties": {
+        "content": "STRING",
+        "hash": "STRING",
+        "mode": "STRING",
+        "sourceAssetsJson": "STRING",
+        "staticGuidanceId": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_77fzZAKAZAVp": {
+      "id": "n_77fzZAKAZAVp",
+      "position": {
+        "x": -2385,
+        "y": 982
+      },
+      "labels": [
+        "EffectiveSystemMessage"
+      ],
+      "properties": {
+        "content": "STRING",
+        "effectiveSystemMessageId": "STRING",
+        "hash": "STRING",
+        "mode": "STRING",
+        "role": "STRING",
+        "sequenceNumber": "INTEGER"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_RcH41cKcG6Cs": {
+      "id": "n_RcH41cKcG6Cs",
+      "position": {
+        "x": -1035,
+        "y": 1959
+      },
+      "labels": [
+        "FindingAnalysisAssessment"
+      ],
+      "properties": {
+        "analysisMetricsJson": "STRING",
+        "analysisModelConfigId": "STRING",
+        "analysisModelConfigJson": "STRING",
+        "analysisModelConfigVersion": "INTEGER",
+        "analysisModelProvider": "STRING",
+        "analysisModelTag": "STRING",
+        "analysisResponseText": "STRING",
+        "analysisThinkingMode": "STRING",
+        "analysisVersion": "INTEGER",
+        "assessedAt": "STRING",
+        "assessmentId": "STRING",
+        "assessmentVersion": "INTEGER",
+        "findingCount": "INTEGER",
+        "overallJudgement": "STRING",
+        "promptVersion": "INTEGER",
+        "rationale": "STRING",
+        "responseRecoveryAttempt": "INTEGER",
+        "systemMessageTruncated": "BOOLEAN",
+        "thinkingTruncated": "BOOLEAN"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_WJnSy6apDJNj": {
+      "id": "n_WJnSy6apDJNj",
+      "position": {
+        "x": -460,
+        "y": 2082
+      },
+      "labels": [
+        "Finding"
+      ],
+      "properties": {
+        "affectedPropertyPathsJson": "STRING",
+        "assessmentId": "STRING",
+        "category": "STRING",
+        "description": "STRING",
+        "disposition": "STRING",
+        "evidenceText": "STRING",
+        "findingId": "STRING",
+        "priority": "STRING",
+        "recommendationText": "STRING",
+        "recommendationTitle": "STRING",
+        "relatedOutcomeIdsJson": "STRING",
+        "subcategory": "STRING",
+        "targetAssetType": "STRING",
+        "title": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_RRBayWtXK5cZ": {
+      "id": "n_RRBayWtXK5cZ",
+      "position": {
+        "x": -3120,
+        "y": 6201
+      },
+      "labels": [
+        "GraphSchemaVersion"
+      ],
+      "properties": {
+        "description": "STRING",
+        "installedAt": "ZONED DATETIME",
+        "schemaName": "STRING",
+        "schemaVersion": "STRING",
+        "targetDatabase": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_jsj0rcg7DBCI": {
+      "id": "n_jsj0rcg7DBCI",
+      "position": {
+        "x": -1609,
+        "y": 2335
+      },
+      "labels": [
+        "AnalysisRun"
+      ],
+      "properties": {
+        "analysisModelConfigJson": "STRING",
+        "analysisPurpose": "STRING",
+        "analysisRunId": "STRING",
+        "analysisScopeId": "STRING",
+        "analysisType": "STRING",
+        "applicationVersion": "STRING",
+        "assetReferencesJson": "STRING",
+        "corpusSelectionJson": "STRING",
+        "createdAt": "STRING",
+        "experimentHash": "STRING",
+        "experimentId": "STRING",
+        "experimentVersion": "FLOAT",
+        "inputSnapshotId": "STRING",
+        "schemaId": "STRING",
+        "status": "STRING",
+        "statusDetail": "STRING",
+        "statusUpdatedAt": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_j69B8v0uOg0V": {
+      "id": "n_j69B8v0uOg0V",
+      "position": {
+        "x": -1451,
+        "y": 1654
+      },
+      "labels": [
+        "AnalysisScope"
+      ],
+      "properties": {
+        "analysisScopeId": "STRING",
+        "assetReferencesJson": "STRING",
+        "criteriaJson": "STRING",
+        "executionCount": "FLOAT",
+        "executionIdsJson": "STRING",
+        "experimentHash": "STRING",
+        "experimentId": "STRING",
+        "experimentVersion": "FLOAT",
+        "frozenAt": "STRING",
+        "schemaId": "STRING",
+        "scopeHash": "STRING",
+        "scopeKey": "STRING",
+        "scopeType": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_zHrH2F2sbXxC": {
+      "id": "n_zHrH2F2sbXxC",
+      "position": {
+        "x": -2063,
+        "y": 2789
+      },
+      "labels": [
+        "InputSnapshot"
+      ],
+      "properties": {
+        "assetReferencesJson": "STRING",
+        "capturedAt": "STRING",
+        "contentHash": "STRING",
+        "executionCount": "FLOAT",
+        "executionIdsJson": "STRING",
+        "experimentHash": "STRING",
+        "experimentId": "STRING",
+        "experimentVersion": "FLOAT",
+        "inputSnapshotId": "STRING",
+        "schemaDefinitionHash": "STRING",
+        "schemaDefinitionJson": "STRING",
+        "schemaId": "STRING",
+        "schemaName": "STRING",
+        "schemaVersion": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_BKQ4tvO3ZN9h": {
+      "id": "n_BKQ4tvO3ZN9h",
+      "position": {
+        "x": -205.54312111653945,
+        "y": 4148.258726699237
+      },
+      "labels": [
+        "PatternMatchingRuleVersion"
+      ],
+      "properties": {
+        "description": "STRING",
+        "patternMatchingRuleVersionId": "STRING",
+        "version": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_eK0OJGV9WQHo": {
+      "id": "n_eK0OJGV9WQHo",
+      "position": {
+        "x": -205.54312111653945,
+        "y": 3236.6964651699745
+      },
+      "labels": [
+        "FindingPattern"
+      ],
+      "properties": {
+        "category": "STRING",
+        "createdAt": "STRING",
+        "disposition": "STRING",
+        "findingPatternId": "STRING",
+        "identityContentJson": "STRING",
+        "matchingRuleVersion": "STRING",
+        "patternIdentityKey": "STRING",
+        "schemaId": "STRING",
+        "targetAssetType": "STRING",
+        "title": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_HCpfmIuRgD51": {
+      "id": "n_HCpfmIuRgD51",
+      "position": {
+        "x": -205.54312111653945,
+        "y": 3704.2013054610684
+      },
+      "labels": [
+        "FindingPatternSet"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "createdAt": "STRING",
+        "findingPatternSetId": "STRING",
+        "matchingRuleVersion": "STRING",
+        "patternCount": "FLOAT",
+        "patternSetKey": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_aZRC1JkjGXGN": {
+      "id": "n_aZRC1JkjGXGN",
+      "position": {
+        "x": 180,
+        "y": 3051.1182165048344
+      },
+      "labels": [
+        "FindingPatternSnapshot"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "averageConfidence": "FLOAT",
+        "capturedAt": "STRING",
+        "category": "STRING",
+        "disposition": "STRING",
+        "executionCount": "FLOAT",
+        "findingPatternId": "STRING",
+        "findingPatternSnapshotId": "STRING",
+        "identityContentJson": "STRING",
+        "occurrenceCount": "FLOAT",
+        "priority": "STRING",
+        "snapshotKey": "STRING",
+        "sourceExecutionIds": "LIST<STRING>",
+        "sourceExecutionIdsJson": "STRING",
+        "sourceFindingIds": "LIST<STRING>",
+        "sourceFindingIdsJson": "STRING",
+        "sourceOccurrencesJson": "STRING",
+        "targetAssetType": "STRING",
+        "title": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_kB3u4VKDLL3F": {
+      "id": "n_kB3u4VKDLL3F",
+      "position": {
+        "x": 1327.744426577608,
+        "y": 3051.1182165048344
+      },
+      "labels": [
+        "FindingBatch"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "batchCount": "FLOAT",
+        "batchIndex": "FLOAT",
+        "batchKey": "STRING",
+        "createdAt": "STRING",
+        "findingBatchId": "STRING",
+        "patternCount": "FLOAT",
+        "patternSnapshotIdsJson": "STRING",
+        "status": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_wwNDcgfnqnDz": {
+      "id": "n_wwNDcgfnqnDz",
+      "position": {
+        "x": 831,
+        "y": 3051.1182165048344
+      },
+      "labels": [
+        "FindingBatchInputSnapshot"
+      ],
+      "properties": {
+        "capturedAt": "STRING",
+        "contentHash": "STRING",
+        "findingBatchInputSnapshotId": "STRING",
+        "inputSnapshotKey": "STRING",
+        "modelConfigId": "STRING",
+        "patternSnapshotIdsJson": "STRING",
+        "requestJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_3a1E6HiY0q7z": {
+      "id": "n_3a1E6HiY0q7z",
+      "position": {
+        "x": 1290.2843944173028,
+        "y": 2435
+      },
+      "labels": [
+        "FindingBatchRequest"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "contentHash": "STRING",
+        "createdAt": "STRING",
+        "findingBatchId": "STRING",
+        "findingBatchRequestId": "STRING",
+        "modelConfigId": "STRING",
+        "modelProfileId": "STRING",
+        "modelProfileVersion": "FLOAT",
+        "modelTag": "STRING",
+        "provider": "STRING",
+        "requestJson": "STRING",
+        "requestKey": "STRING",
+        "status": "STRING",
+        "statusUpdatedAt": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_ojMde6srkFOn": {
+      "id": "n_ojMde6srkFOn",
+      "position": {
+        "x": 1764.616639866412,
+        "y": 3358.309951759542
+      },
+      "labels": [
+        "FindingBatchResult"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "contentHash": "STRING",
+        "createdAt": "STRING",
+        "findingBatchRequestId": "STRING",
+        "findingBatchResultId": "STRING",
+        "finishReason": "STRING",
+        "issueCount": "FLOAT",
+        "payloadJson": "STRING",
+        "performanceJson": "STRING",
+        "responseJson": "STRING",
+        "responseText": "STRING",
+        "status": "STRING",
+        "summary": "STRING",
+        "validatedAt": "STRING"
+      },
+      "style": {
+        "strokeWidth": 4,
+        "propertyBackground": "#d6ebff"
+      },
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_lJq6BfaoaZ09": {
+      "id": "n_lJq6BfaoaZ09",
+      "position": {
+        "x": 1290.2843944173028,
+        "y": 4836
+      },
+      "labels": [
+        "Candidate"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "candidateId": "STRING",
+        "candidateKey": "STRING",
+        "candidateRef": "STRING",
+        "categories": "LIST<STRING>",
+        "categoriesJson": "STRING",
+        "createdAt": "STRING",
+        "description": "STRING",
+        "directSupportPatternSnapshotIds": "LIST<STRING>",
+        "directSupportPatternSnapshotIdsJson": "STRING",
+        "findingBatchResultId": "STRING",
+        "proposalKey": "STRING",
+        "proposalOrdinal": "FLOAT",
+        "sourcePatternSnapshotIds": "LIST<STRING>",
+        "title": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_fYI6m3UBGoQH": {
+      "id": "n_fYI6m3UBGoQH",
+      "position": {
+        "x": -2148,
+        "y": 4465
+      },
+      "labels": [
+        "CandidateGroupingDisposition"
+      ],
+      "properties": {
+        "basisAssessmentIdsJson": "STRING",
+        "candidateGroupingDispositionId": "STRING",
+        "candidateId": "STRING",
+        "disposition": "STRING",
+        "groupingRunId": "STRING",
+        "issueGroupId": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_rfK2XNXuoTrX": {
+      "id": "n_rfK2XNXuoTrX",
+      "position": {
+        "x": 599,
+        "y": 4115
+      },
+      "labels": [
+        "CandidateCategoryAssignment"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "candidateCategoryAssignmentId": "STRING",
+        "candidateCategoryAssignmentKey": "STRING",
+        "candidateId": "STRING",
+        "category": "STRING",
+        "createdAt": "STRING",
+        "sourcePatternSnapshotIds": "LIST<STRING>",
+        "sourcePatternSnapshotIdsJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_qnNJ5mHb6nzF": {
+      "id": "n_qnNJ5mHb6nzF",
+      "position": {
+        "x": 1129.9553022450382,
+        "y": 3845
+      },
+      "labels": [
+        "CandidatePatternAssociation"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "associationKey": "STRING",
+        "associationRole": "STRING",
+        "candidateId": "STRING",
+        "candidatePatternAssociationId": "STRING",
+        "candidateRef": "STRING",
+        "createdAt": "STRING",
+        "evidenceExcerpt": "STRING",
+        "evidenceField": "STRING",
+        "findingPatternAssessmentId": "STRING",
+        "findingPatternSnapshotId": "STRING",
+        "rationale": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_1Via7a3FMYC2": {
+      "id": "n_1Via7a3FMYC2",
+      "position": {
+        "x": 1954.9390943575063,
+        "y": 4177.252530521374
+      },
+      "labels": [
+        "InterventionProposal"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "candidateId": "STRING",
+        "confidence": "FLOAT",
+        "createdAt": "STRING",
+        "description": "STRING",
+        "disposition": "STRING",
+        "findingBatchResultId": "STRING",
+        "interventionOrdinal": "FLOAT",
+        "interventionProposalId": "STRING",
+        "priority": "STRING",
+        "proposalKey": "STRING",
+        "proposalOrdinal": "FLOAT",
+        "targetAssetType": "STRING",
+        "title": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_Z3MoxYCpbTaE": {
+      "id": "n_Z3MoxYCpbTaE",
+      "position": {
+        "x": -777.6102229368956,
+        "y": 3051.1182165048344
+      },
+      "labels": [
+        "PatternOutcome"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "candidateIds": "LIST<STRING>",
+        "candidateIdsJson": "STRING",
+        "classificationRequestJson": "STRING",
+        "classificationResponseJson": "STRING",
+        "classifiedAt": "STRING",
+        "createdAt": "STRING",
+        "executionCount": "FLOAT",
+        "findingPatternSnapshotId": "STRING",
+        "occurrenceCount": "FLOAT",
+        "outcome": "STRING",
+        "outcomeKey": "STRING",
+        "patternClassificationRequestId": "STRING",
+        "patternOutcomeId": "STRING",
+        "rationale": "STRING",
+        "sourceExecutionIdsJson": "STRING",
+        "sourceFindingIdsJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_f7wYU6d8d163": {
+      "id": "n_f7wYU6d8d163",
+      "position": {
+        "x": -1287,
+        "y": 3137
+      },
+      "labels": [
+        "ComparisonScope"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "candidateCount": "FLOAT",
+        "candidateIds": "LIST<STRING>",
+        "candidateIdsJson": "STRING",
+        "comparisonScopeId": "STRING",
+        "createdAt": "STRING",
+        "policyVersion": "STRING",
+        "possiblePairCount": "FLOAT",
+        "scopeHash": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_miDmXzRgh2F0": {
+      "id": "n_miDmXzRgh2F0",
+      "position": {
+        "x": 239.87536656564885,
+        "y": 5331.105493021628
+      },
+      "labels": [
+        "PairSelectionDecision"
+      ],
+      "properties": {
+        "comparisonScopeId": "STRING",
+        "createdAt": "STRING",
+        "decision": "STRING",
+        "pairKey": "STRING",
+        "pairSelectionDecisionId": "STRING",
+        "reason": "STRING",
+        "relationshipSubjectId": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_HBaLxBykcWw6": {
+      "id": "n_HBaLxBykcWw6",
+      "position": {
+        "x": 2437.850554985788,
+        "y": 5419.109889705191
+      },
+      "labels": [
+        "RelationshipSubject"
+      ],
+      "properties": {
+        "propositionType": "STRING",
+        "relationshipSubjectId": "STRING",
+        "subjectKey": "STRING",
+        "subjectKind": "STRING",
+        "symmetric": "BOOLEAN"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_1jihbR25oVJi": {
+      "id": "n_1jihbR25oVJi",
+      "position": {
+        "x": 1100.5845552188293,
+        "y": 1959
+      },
+      "labels": [
+        "JudgementLogicVersion"
+      ],
+      "properties": {
+        "contentHash": "STRING",
+        "createdAt": "STRING",
+        "definitionJson": "STRING",
+        "judgementLogicVersionId": "STRING",
+        "judgementType": "STRING",
+        "logicKey": "STRING",
+        "outputContractVersion": "STRING",
+        "version": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_7dwTw98q3iFF": {
+      "id": "n_7dwTw98q3iFF",
+      "position": {
+        "x": 797,
+        "y": 1475
+      },
+      "labels": [
+        "AssessmentCampaign"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "assessmentCampaignId": "STRING",
+        "campaignKey": "STRING",
+        "comparisonScopeId": "STRING",
+        "createdAt": "STRING",
+        "expectedOutputContractVersion": "STRING",
+        "judgementLogicVersionId": "STRING",
+        "modelConfigId": "STRING",
+        "modelProfileId": "STRING",
+        "modelProfileVersion": "FLOAT",
+        "modelProvider": "STRING",
+        "modelTag": "STRING",
+        "status": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_3uTCYPyUuL8v": {
+      "id": "n_3uTCYPyUuL8v",
+      "position": {
+        "x": 2102.1724844661576,
+        "y": 5620.472866019339
+      },
+      "labels": [
+        "AssessmentSelection"
+      ],
+      "properties": {
+        "assessmentCampaignId": "STRING",
+        "assessmentCount": "FLOAT",
+        "assessmentIdsJson": "STRING",
+        "assessmentSelectionId": "STRING",
+        "comparisonScopeId": "STRING",
+        "selectedAt": "STRING",
+        "selectionKey": "STRING",
+        "selectionPolicy": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_1ZJpGz7obi2z": {
+      "id": "n_1ZJpGz7obi2z",
+      "position": {
+        "x": 3236.3578027913486,
+        "y": 3001.488963531043
+      },
+      "labels": [
+        "AssessmentRequest"
+      ],
+      "properties": {
+        "assessmentCampaignId": "STRING",
+        "assessmentRequestId": "STRING",
+        "createdAt": "STRING",
+        "evidenceSnapshotId": "STRING",
+        "expectedOutputContractVersion": "STRING",
+        "judgementLogicVersionId": "STRING",
+        "modelConfigId": "STRING",
+        "relationshipSubjectId": "STRING",
+        "requestKey": "STRING",
+        "status": "STRING",
+        "statusUpdatedAt": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_9FLR0tY4Kvw7": {
+      "id": "n_9FLR0tY4Kvw7",
+      "position": {
+        "x": 3196.457595896333,
+        "y": 3845
+      },
+      "labels": [
+        "EvidenceSnapshot"
+      ],
+      "properties": {
+        "capturedAt": "STRING",
+        "contentHash": "STRING",
+        "evidenceSnapshotId": "STRING",
+        "evidenceType": "STRING",
+        "payloadJson": "STRING",
+        "relationshipSubjectId": "STRING",
+        "snapshotContentJson": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_yTq1ZRTA05dk": {
+      "id": "n_yTq1ZRTA05dk",
+      "position": {
+        "x": 2354.8154274371877,
+        "y": 3120
+      },
+      "labels": [
+        "LLMExecutionAttempt"
+      ],
+      "properties": {
+        "affectedCandidateIdsJson": "STRING",
+        "affectedCandidateRefsJson": "STRING",
+        "affectedEvidenceRefsJson": "STRING",
+        "affectedPatternRefsJson": "STRING",
+        "affectedPatternSnapshotIdsJson": "STRING",
+        "assessmentRequestId": "STRING",
+        "attemptNumber": "FLOAT",
+        "completedAt": "STRING",
+        "durationMs": "FLOAT",
+        "durationSource": "STRING",
+        "errorCategory": "STRING",
+        "errorMessage": "STRING",
+        "findingBatchRequestId": "STRING",
+        "finishReason": "STRING",
+        "isValidationFailure": "BOOLEAN",
+        "llmExecutionAttemptId": "STRING",
+        "modelTag": "STRING",
+        "outputTokens": "FLOAT",
+        "patternClassificationRequestId": "STRING",
+        "promptTokens": "FLOAT",
+        "provider": "STRING",
+        "providerDurationMs": "FLOAT",
+        "recoveryAttempt": "BOOLEAN",
+        "requestJson": "STRING",
+        "responseJson": "STRING",
+        "responseText": "STRING",
+        "stage": "STRING",
+        "stageAttemptNumber": "FLOAT",
+        "startedAt": "STRING",
+        "status": "STRING",
+        "transportDurationMs": "FLOAT",
+        "validationFailureAt": "STRING",
+        "validationFailureCode": "STRING",
+        "validationFailureDetailsJson": "STRING",
+        "validationFailureEventId": "STRING",
+        "validationFailureSummary": "STRING"
+      },
+      "style": {
+        "stroke": "#8e8e93",
+        "strokeWidth": 7,
+        "propertyBackground": "#fff5c2",
+        "propertyFontSize": 18
+      },
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_a8b25O1ReaH3": {
+      "id": "n_a8b25O1ReaH3",
+      "position": {
+        "x": 2354.8154274371877,
+        "y": 3845
+      },
+      "labels": [
+        "RelationshipAssessment"
+      ],
+      "properties": {
+        "assessedAt": "STRING",
+        "assessmentCampaignId": "STRING",
+        "assessmentRequestId": "STRING",
+        "assessmentVersion": "FLOAT",
+        "confidence": "FLOAT",
+        "evidenceSnapshotId": "STRING",
+        "judgementLogicVersionId": "STRING",
+        "llmExecutionAttemptIds": "LIST<STRING>",
+        "llmExecutionAttemptIdsJson": "STRING",
+        "modelConfigId": "STRING",
+        "outcome": "STRING",
+        "rationale": "STRING",
+        "relationshipAssessmentId": "STRING",
+        "relationshipSubjectId": "STRING",
+        "semanticClassifications": "",
+        "semanticClassificationsJson": "STRING",
+        "semanticClassificationStatus": "STRING",
+        "status": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_AC3V3WXTT1hi": {
+      "id": "n_AC3V3WXTT1hi",
+      "position": {
+        "x": -638.1760792463101,
+        "y": 5331.105493021628
+      },
+      "labels": [
+        "GroupingPolicyVersion"
+      ],
+      "properties": {
+        "createdAt": "STRING",
+        "definitionJson": "STRING",
+        "groupingPolicyVersionId": "STRING",
+        "version": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_dRdG7KgJbh4S": {
+      "id": "n_dRdG7KgJbh4S",
+      "position": {
+        "x": -2818.567928668088,
+        "y": 5746.477817655359
+      },
+      "labels": [
+        "GroupingRun"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "assessmentSelectionId": "STRING",
+        "candidateIds": "LIST<STRING>",
+        "comparisonScopeId": "STRING",
+        "createdAt": "STRING",
+        "groupingPolicyVersionId": "STRING",
+        "groupingRunId": "STRING",
+        "status": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_gEWkOJp3vNEr": {
+      "id": "n_gEWkOJp3vNEr",
+      "position": {
+        "x": -2338,
+        "y": 5057
+      },
+      "labels": [
+        "GroupingResult"
+      ],
+      "properties": {
+        "candidateCount": "FLOAT",
+        "complete": "BOOLEAN",
+        "completedAssessmentCount": "FLOAT",
+        "createdAt": "STRING",
+        "groupingConflictCount": "FLOAT",
+        "groupingResultId": "STRING",
+        "groupingRunId": "STRING",
+        "issueGroupCount": "FLOAT",
+        "possiblePairCount": "FLOAT"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_b0A2kzLN7cBd": {
+      "id": "n_b0A2kzLN7cBd",
+      "position": {
+        "x": -1753,
+        "y": 4996
+      },
+      "labels": [
+        "IssueGroup"
+      ],
+      "properties": {
+        "candidateIds": "LIST<STRING>",
+        "groupingRunId": "STRING",
+        "groupKey": "STRING",
+        "issueGroupId": "STRING",
+        "membershipCount": "FLOAT"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_PG6Ylq9kfg8E": {
+      "id": "n_PG6Ylq9kfg8E",
+      "position": {
+        "x": -528,
+        "y": 4836
+      },
+      "labels": [
+        "GroupMembership"
+      ],
+      "properties": {
+        "basisAssessmentIdsJson": "STRING",
+        "candidateId": "STRING",
+        "createdAt": "STRING",
+        "groupingRunId": "STRING",
+        "groupMembershipId": "STRING",
+        "issueGroupId": "STRING",
+        "membershipKey": "STRING",
+        "membershipRole": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_B75j69fiBIdC": {
+      "id": "n_B75j69fiBIdC",
+      "position": {
+        "x": 102,
+        "y": 2435
+      },
+      "labels": [
+        "PatternClassificationRequest"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "contentHash": "STRING",
+        "createdAt": "STRING",
+        "findingPatternSnapshotId": "STRING",
+        "modelConfigId": "STRING",
+        "modelProfileId": "STRING",
+        "modelProfileVersion": "FLOAT",
+        "modelTag": "STRING",
+        "patternClassificationRequestId": "STRING",
+        "provider": "STRING",
+        "requestJson": "STRING",
+        "requestKey": "STRING",
+        "status": "STRING",
+        "statusUpdatedAt": "STRING"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    },
+    "n_p2NgSYKAo1rD": {
+      "id": "n_p2NgSYKAo1rD",
+      "position": {
+        "x": 831,
+        "y": 3358.309951759542
+      },
+      "labels": [
+        "FindingPatternAssessment"
+      ],
+      "properties": {
+        "analysisRunId": "STRING",
+        "assessmentKey": "STRING",
+        "assessmentRationale": "STRING",
+        "associationCount": "FLOAT",
+        "createdAt": "STRING",
+        "findingBatchResultId": "STRING",
+        "findingPatternAssessmentId": "STRING",
+        "findingPatternSnapshotId": "STRING",
+        "patternNumber": "FLOAT"
+      },
+      "style": {},
+      "layerIds": [
+        "l_b3a3ZnH0r6St"
+      ]
+    }
+  },
+  "relationships": {
+    "r_zfevDlJB52Y0": {
+      "id": "r_zfevDlJB52Y0",
+      "fromId": "n_1ZJpGz7obi2z",
+      "toId": "n_a8b25O1ReaH3",
+      "type": "HAS_ASSESSMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_8XBTk7NNsSKC": {
+      "id": "r_8XBTk7NNsSKC",
+      "fromId": "n_1ZJpGz7obi2z",
+      "toId": "n_yTq1ZRTA05dk",
+      "type": "HAS_EXECUTION_ATTEMPT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_gUANemGou3Ch": {
+      "id": "r_gUANemGou3Ch",
+      "fromId": "n_1ZJpGz7obi2z",
+      "toId": "n_HBaLxBykcWw6",
+      "type": "ASSESSES_SUBJECT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_z02pgln7ck7K": {
+      "id": "r_z02pgln7ck7K",
+      "fromId": "n_1ZJpGz7obi2z",
+      "toId": "n_9FLR0tY4Kvw7",
+      "type": "USES_EVIDENCE_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_NWMweebZLG5U": {
+      "id": "r_NWMweebZLG5U",
+      "fromId": "n_a8b25O1ReaH3",
+      "toId": "n_HBaLxBykcWw6",
+      "type": "ASSESSES_SUBJECT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_5BjgAb1qtuPy": {
+      "id": "r_5BjgAb1qtuPy",
+      "fromId": "n_a8b25O1ReaH3",
+      "toId": "n_9FLR0tY4Kvw7",
+      "type": "BASED_ON_EVIDENCE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_7P71xWmSZig0": {
+      "id": "r_7P71xWmSZig0",
+      "fromId": "n_a8b25O1ReaH3",
+      "toId": "n_yTq1ZRTA05dk",
+      "type": "USES_EXECUTION_ATTEMPT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Z0XUILAOV1QU": {
+      "id": "r_Z0XUILAOV1QU",
+      "fromId": "n_3uTCYPyUuL8v",
+      "toId": "n_a8b25O1ReaH3",
+      "type": "INCLUDES_ASSESSMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_ksAc6syms7TD": {
+      "id": "r_ksAc6syms7TD",
+      "fromId": "n_dRdG7KgJbh4S",
+      "toId": "n_3uTCYPyUuL8v",
+      "type": "USES_ASSESSMENT_SELECTION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_W0ICbsolusE8": {
+      "id": "r_W0ICbsolusE8",
+      "fromId": "n_dRdG7KgJbh4S",
+      "toId": "n_AC3V3WXTT1hi",
+      "type": "APPLIES_GROUPING_POLICY",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_nIUBWZ6od5Na": {
+      "id": "r_nIUBWZ6od5Na",
+      "fromId": "n_dRdG7KgJbh4S",
+      "toId": "n_gEWkOJp3vNEr",
+      "type": "PRODUCES_GROUPING_RESULT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_sQqEWaJ8tkd6": {
+      "id": "r_sQqEWaJ8tkd6",
+      "fromId": "n_dRdG7KgJbh4S",
+      "toId": "n_b0A2kzLN7cBd",
+      "type": "HAS_ISSUE_GROUP",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_UyKQ7ZehzmRX": {
+      "id": "r_UyKQ7ZehzmRX",
+      "fromId": "n_dRdG7KgJbh4S",
+      "toId": "n_fYI6m3UBGoQH",
+      "type": "HAS_CANDIDATE_DISPOSITION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_TBMEQEQFarGO": {
+      "id": "r_TBMEQEQFarGO",
+      "fromId": "n_gEWkOJp3vNEr",
+      "toId": "n_b0A2kzLN7cBd",
+      "type": "CONTAINS_ISSUE_GROUP",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_J4LLmp2mgMi9": {
+      "id": "r_J4LLmp2mgMi9",
+      "fromId": "n_gEWkOJp3vNEr",
+      "toId": "n_fYI6m3UBGoQH",
+      "type": "DISPOSES_CANDIDATE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_lWTFFc65fgnq": {
+      "id": "r_lWTFFc65fgnq",
+      "fromId": "n_b0A2kzLN7cBd",
+      "toId": "n_PG6Ylq9kfg8E",
+      "type": "HAS_MEMBERSHIP",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Y8FU0qGeZqjL": {
+      "id": "r_Y8FU0qGeZqjL",
+      "fromId": "n_PG6Ylq9kfg8E",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "INCLUDES_CANDIDATE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_kUoc0FGJfaGu": {
+      "id": "r_kUoc0FGJfaGu",
+      "fromId": "n_fYI6m3UBGoQH",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "DISPOSES",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_0TLKd9mP5T0p": {
+      "id": "r_0TLKd9mP5T0p",
+      "fromId": "n_fYI6m3UBGoQH",
+      "toId": "n_b0A2kzLN7cBd",
+      "type": "ASSIGNS_TO_GROUP",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_herOxpz6z3f6": {
+      "id": "r_herOxpz6z3f6",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_4fuGmx3BL9Zp",
+      "type": "ANALYSES_SCHEMA",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_8IT1aLJ6b4h7": {
+      "id": "r_8IT1aLJ6b4h7",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_j69B8v0uOg0V",
+      "type": "HAS_SCOPE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_MSIX0TuDh4MF": {
+      "id": "r_MSIX0TuDh4MF",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_zHrH2F2sbXxC",
+      "type": "HAS_INPUT_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_PNfL7MDtja1T": {
+      "id": "r_PNfL7MDtja1T",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_HCpfmIuRgD51",
+      "type": "HAS_PATTERN_SET",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_fBHhjDr4AsTF": {
+      "id": "r_fBHhjDr4AsTF",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_kB3u4VKDLL3F",
+      "type": "HAS_FINDING_BATCH",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_mMzhVzzsY6Qp": {
+      "id": "r_mMzhVzzsY6Qp",
+      "fromId": "n_HCpfmIuRgD51",
+      "toId": "n_BKQ4tvO3ZN9h",
+      "type": "USES_PATTERN_MATCHING_RULE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_elAhjFd7gMU0": {
+      "id": "r_elAhjFd7gMU0",
+      "fromId": "n_HCpfmIuRgD51",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "CONTAINS_PATTERN_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_aZA7yvfyrtrW": {
+      "id": "r_aZA7yvfyrtrW",
+      "fromId": "n_aZRC1JkjGXGN",
+      "toId": "n_WJnSy6apDJNj",
+      "type": "INCLUDES_FINDING",
+      "properties": {
+        "confidence": "FLOAT",
+        "sourceExecutionId": "STRING"
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Q3OAAVTA6h90": {
+      "id": "r_Q3OAAVTA6h90",
+      "fromId": "n_kB3u4VKDLL3F",
+      "toId": "n_wwNDcgfnqnDz",
+      "type": "HAS_INPUT_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_B1tTFWzW6tqq": {
+      "id": "r_B1tTFWzW6tqq",
+      "fromId": "n_kB3u4VKDLL3F",
+      "toId": "n_3a1E6HiY0q7z",
+      "type": "HAS_REQUEST",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_yhFOvY9XK1F0": {
+      "id": "r_yhFOvY9XK1F0",
+      "fromId": "n_wwNDcgfnqnDz",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "INCLUDES_PATTERN_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_51pghp3drFOg": {
+      "id": "r_51pghp3drFOg",
+      "fromId": "n_3a1E6HiY0q7z",
+      "toId": "n_okOvJxzd7G17",
+      "type": "USES_MODEL",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_GetBAaDHfXyc": {
+      "id": "r_GetBAaDHfXyc",
+      "fromId": "n_3a1E6HiY0q7z",
+      "toId": "n_LMOoyGA5HF0u",
+      "type": "USES_MODEL_CONFIG",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_YePzCqXn166q": {
+      "id": "r_YePzCqXn166q",
+      "fromId": "n_3a1E6HiY0q7z",
+      "toId": "n_yTq1ZRTA05dk",
+      "type": "HAS_EXECUTION_ATTEMPT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_vZdc0ayCEuSU": {
+      "id": "r_vZdc0ayCEuSU",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_Z3MoxYCpbTaE",
+      "type": "HAS_PATTERN_OUTCOME",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_ob7PLGG11HuV": {
+      "id": "r_ob7PLGG11HuV",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_f7wYU6d8d163",
+      "type": "HAS_COMPARISON_SCOPE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_9SHh2AryePV8": {
+      "id": "r_9SHh2AryePV8",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_dRdG7KgJbh4S",
+      "type": "HAS_GROUPING_RUN",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_6zJhvg3hBh1h": {
+      "id": "r_6zJhvg3hBh1h",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_B75j69fiBIdC",
+      "type": "HAS_PATTERN_CLASSIFICATION_REQUEST",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_r6j0aZBy4Fs4": {
+      "id": "r_r6j0aZBy4Fs4",
+      "fromId": "n_kB3u4VKDLL3F",
+      "toId": "n_ojMde6srkFOn",
+      "type": "HAS_RESULT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_HmSXqowtx7eL": {
+      "id": "r_HmSXqowtx7eL",
+      "fromId": "n_3a1E6HiY0q7z",
+      "toId": "n_ojMde6srkFOn",
+      "type": "HAS_VALIDATED_RESULT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_EldliyKFxL8N": {
+      "id": "r_EldliyKFxL8N",
+      "fromId": "n_ojMde6srkFOn",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "PROPOSED_CANDIDATE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_ki7iGxanChD4": {
+      "id": "r_ki7iGxanChD4",
+      "fromId": "n_ojMde6srkFOn",
+      "toId": "n_p2NgSYKAo1rD",
+      "type": "HAS_PATTERN_ASSESSMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_QMpa4VIJuYRj": {
+      "id": "r_QMpa4VIJuYRj",
+      "fromId": "n_p2NgSYKAo1rD",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "ASSESSES_PATTERN_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Pl6QvD1VgU2x": {
+      "id": "r_Pl6QvD1VgU2x",
+      "fromId": "n_lJq6BfaoaZ09",
+      "toId": "n_qnNJ5mHb6nzF",
+      "type": "HAS_PATTERN_ASSOCIATION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_uTe5xeTX6r3b": {
+      "id": "r_uTe5xeTX6r3b",
+      "fromId": "n_lJq6BfaoaZ09",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "DERIVED_FROM",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_71oHSWYitOqg": {
+      "id": "r_71oHSWYitOqg",
+      "fromId": "n_lJq6BfaoaZ09",
+      "toId": "n_rfK2XNXuoTrX",
+      "type": "HAS_CATEGORY_ASSIGNMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_6ed1A41dbOOZ": {
+      "id": "r_6ed1A41dbOOZ",
+      "fromId": "n_lJq6BfaoaZ09",
+      "toId": "n_1Via7a3FMYC2",
+      "type": "PROPOSES_INTERVENTION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_T6KCdGZx6C4o": {
+      "id": "r_T6KCdGZx6C4o",
+      "fromId": "n_qnNJ5mHb6nzF",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "ASSOCIATES_PATTERN_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_FvlnZQEaTyOk": {
+      "id": "r_FvlnZQEaTyOk",
+      "fromId": "n_rfK2XNXuoTrX",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "DERIVED_FROM",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Ivf74rvMuRGo": {
+      "id": "r_Ivf74rvMuRGo",
+      "fromId": "n_Z3MoxYCpbTaE",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "CLASSIFIES_PATTERN",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_bccxt5hSlusJ": {
+      "id": "r_bccxt5hSlusJ",
+      "fromId": "n_Z3MoxYCpbTaE",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "ASSOCIATED_WITH_CANDIDATE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_ij3eiVUwwE4x": {
+      "id": "r_ij3eiVUwwE4x",
+      "fromId": "n_B75j69fiBIdC",
+      "toId": "n_okOvJxzd7G17",
+      "type": "USES_MODEL",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Tpm2ae9NSY04": {
+      "id": "r_Tpm2ae9NSY04",
+      "fromId": "n_B75j69fiBIdC",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "CLASSIFIES_PATTERN",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_LNUzdMyv8bot": {
+      "id": "r_LNUzdMyv8bot",
+      "fromId": "n_B75j69fiBIdC",
+      "toId": "n_LMOoyGA5HF0u",
+      "type": "USES_MODEL_CONFIG",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_H3jXS3ARxL1G": {
+      "id": "r_H3jXS3ARxL1G",
+      "fromId": "n_B75j69fiBIdC",
+      "toId": "n_yTq1ZRTA05dk",
+      "type": "HAS_EXECUTION_ATTEMPT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_YSXVhdeLTyNv": {
+      "id": "r_YSXVhdeLTyNv",
+      "fromId": "n_Z3MoxYCpbTaE",
+      "toId": "n_B75j69fiBIdC",
+      "type": "RESULT_OF_REQUEST",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_3f3xCtxhViXU": {
+      "id": "r_3f3xCtxhViXU",
+      "fromId": "n_f7wYU6d8d163",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "INCLUDES_CANDIDATE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_6pFjbVMEHCNW": {
+      "id": "r_6pFjbVMEHCNW",
+      "fromId": "n_f7wYU6d8d163",
+      "toId": "n_miDmXzRgh2F0",
+      "type": "HAS_PAIR_SELECTION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_ud6417p4iZya": {
+      "id": "r_ud6417p4iZya",
+      "fromId": "n_HBaLxBykcWw6",
+      "toId": "n_lJq6BfaoaZ09",
+      "type": "HAS_PARTICIPANT",
+      "properties": {
+        "participantRole": "STRING"
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_FDb7EDshPCZU": {
+      "id": "r_FDb7EDshPCZU",
+      "fromId": "n_HBaLxBykcWw6",
+      "toId": "n_9FLR0tY4Kvw7",
+      "type": "HAS_EVIDENCE_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_1DD6uDtHAsKF": {
+      "id": "r_1DD6uDtHAsKF",
+      "fromId": "n_miDmXzRgh2F0",
+      "toId": "n_HBaLxBykcWw6",
+      "type": "SELECTS_SUBJECT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_GsxJeu0ZQDrg": {
+      "id": "r_GsxJeu0ZQDrg",
+      "fromId": "n_7dwTw98q3iFF",
+      "toId": "n_okOvJxzd7G17",
+      "type": "USES_MODEL",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_iwbHNXgC3DKe": {
+      "id": "r_iwbHNXgC3DKe",
+      "fromId": "n_7dwTw98q3iFF",
+      "toId": "n_LMOoyGA5HF0u",
+      "type": "USES_MODEL_CONFIG",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_2H0T8ZnUpHkD": {
+      "id": "r_2H0T8ZnUpHkD",
+      "fromId": "n_7dwTw98q3iFF",
+      "toId": "n_f7wYU6d8d163",
+      "type": "ASSESSES_SCOPE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_XrBKmNimARbG": {
+      "id": "r_XrBKmNimARbG",
+      "fromId": "n_7dwTw98q3iFF",
+      "toId": "n_1jihbR25oVJi",
+      "type": "USES_JUDGEMENT_LOGIC",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_dM5zcjk2a9ht": {
+      "id": "r_dM5zcjk2a9ht",
+      "fromId": "n_7dwTw98q3iFF",
+      "toId": "n_1ZJpGz7obi2z",
+      "type": "HAS_ASSESSMENT_REQUEST",
+      "properties": {},
+      "style": {
+        "color": "#ff3b30",
+        "typeBackground": "#ffffff"
+      },
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_wO4p3RAFoqNB": {
+      "id": "r_wO4p3RAFoqNB",
+      "fromId": "n_eit4x5JLoXvm",
+      "toId": "n_DRDwHibdhGa3",
+      "type": "HAS_EXECUTION",
+      "properties": {
+        "sequenceNumber": "INTEGER"
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_wTIMK4zXMobt": {
+      "id": "r_wTIMK4zXMobt",
+      "fromId": "n_eit4x5JLoXvm",
+      "toId": "n_mW4jYC5dwONt",
+      "type": "HAS_BATCH",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_rD95QVypxnWp": {
+      "id": "r_rD95QVypxnWp",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_okOvJxzd7G17",
+      "type": "USES_MODEL",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_CMtkhvSMUl1e": {
+      "id": "r_CMtkhvSMUl1e",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_LMOoyGA5HF0u",
+      "type": "USES_CONFIG",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_F7w1L5EDdaPB": {
+      "id": "r_F7w1L5EDdaPB",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_4fuGmx3BL9Zp",
+      "type": "USES_SCHEMA",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_LZGgjRnbyW05": {
+      "id": "r_LZGgjRnbyW05",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_XwC1eBmaoQfE",
+      "type": "SENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_nE0H6g6zxP1D": {
+      "id": "r_nE0H6g6zxP1D",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_0TwrdtsWMT4R",
+      "type": "RECEIVED",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_G09zo4WymxGE": {
+      "id": "r_G09zo4WymxGE",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_zY0SyCM2E1qS",
+      "type": "HAS_VALIDATION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_gnrCUg5tLR3c": {
+      "id": "r_gnrCUg5tLR3c",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_25xFFKGuLaTY",
+      "type": "USES_STATIC_GUIDANCE",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_kHC4HA8hFibx": {
+      "id": "r_kHC4HA8hFibx",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_77fzZAKAZAVp",
+      "type": "USES_EFFECTIVE_SYSTEM_MESSAGE",
+      "properties": {
+        "role": "STRING",
+        "sequenceNumber": "INTEGER"
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_W608I15PwCUN": {
+      "id": "r_W608I15PwCUN",
+      "fromId": "n_DRDwHibdhGa3",
+      "toId": "n_RcH41cKcG6Cs",
+      "type": "HAS_ASSESSMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_aZJ4yMS5QAH9": {
+      "id": "r_aZJ4yMS5QAH9",
+      "fromId": "n_mW4jYC5dwONt",
+      "toId": "n_DRDwHibdhGa3",
+      "type": "HAS_EXECUTION",
+      "properties": {
+        "sequenceNumber": "INTEGER"
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_jjo1derqvjmD": {
+      "id": "r_jjo1derqvjmD",
+      "fromId": "n_mW4jYC5dwONt",
+      "toId": "n_KCIlMNvdcehj",
+      "type": "USES_REFERENCE_CONTEXT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_5LG1EGJd44g7": {
+      "id": "r_5LG1EGJd44g7",
+      "fromId": "n_KCIlMNvdcehj",
+      "toId": "n_77fzZAKAZAVp",
+      "type": "CONTRIBUTES_TO",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_0ckUjGqISfOv": {
+      "id": "r_0ckUjGqISfOv",
+      "fromId": "n_RcH41cKcG6Cs",
+      "toId": "n_WJnSy6apDJNj",
+      "type": "IDENTIFIES",
+      "properties": {
+        "confidence": ""
+      },
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_dOVpLeYC5dUh": {
+      "id": "r_dOVpLeYC5dUh",
+      "fromId": "n_jsj0rcg7DBCI",
+      "toId": "n_RcH41cKcG6Cs",
+      "type": "HAS_FINDINGS_ASSESSMENT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Xkfxtly48UGx": {
+      "id": "r_Xkfxtly48UGx",
+      "fromId": "n_j69B8v0uOg0V",
+      "toId": "n_DRDwHibdhGa3",
+      "type": "INCLUDES_EXECUTION",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_CXpI6J8PrrK6": {
+      "id": "r_CXpI6J8PrrK6",
+      "fromId": "n_eK0OJGV9WQHo",
+      "toId": "n_aZRC1JkjGXGN",
+      "type": "HAS_SNAPSHOT",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_Kjustc2VgtVT": {
+      "id": "r_Kjustc2VgtVT",
+      "fromId": "n_25xFFKGuLaTY",
+      "toId": "n_77fzZAKAZAVp",
+      "type": "CONTRIBUTES_TO",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    },
+    "r_JMcAl47qP6vL": {
+      "id": "r_JMcAl47qP6vL",
+      "fromId": "n_zY0SyCM2E1qS",
+      "toId": "n_84pBCV5SR2O1",
+      "type": "HAS_FINDING",
+      "properties": {},
+      "style": {},
+      "layerId": "l_b3a3ZnH0r6St"
+    }
+  },
+  "notes": {},
+  "style": {
+    "node": {
+      "radius": 50,
+      "autoRadius": true,
+      "fill": "#ffffff",
+      "stroke": "#0a84ff",
+      "strokeWidth": 2,
+      "captionColor": "#000000",
+      "captionFontSize": 20,
+      "labelColor": "#000000",
+      "labelBackground": "#ffffff",
+      "labelBorderColor": "#000000",
+      "labelBorderWidth": 2.5,
+      "labelFontSize": 18,
+      "propertyColor": "#000000",
+      "propertyBackground": "#ffffff",
+      "propertyBorderColor": "#000000",
+      "propertyBorderWidth": 2,
+      "propertyFontSize": 14
+    },
+    "relationship": {
+      "color": "#8e8e93",
+      "width": 5,
+      "arrowSize": 8,
+      "dashed": false,
+      "typeColor": "#000000",
+      "typeFontSize": 16,
+      "typeBackground": "#ffffff",
+      "propertyColor": "#000000",
+      "propertyBackground": "#ffffff",
+      "propertyBorderColor": "#000000",
+      "propertyBorderWidth": 2,
+      "propertyFontSize": 14,
+      "directed": true
+    },
+    "background": "#f3f3f3",
+    "nodeShape": "card"
+  }
+}

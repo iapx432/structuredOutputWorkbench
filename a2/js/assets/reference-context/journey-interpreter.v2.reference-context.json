@@ -1,0 +1,28 @@
+{
+  "id": "journey-interpreter",
+  "version": 2,
+  "name": "Journey interpreter local timezone context",
+  "description": "Supplies the application-selected IANA timezone as the local wall-clock context for temporal interpretation. It deliberately does not supply a current date or time for model-side calendar calculations.",
+  "properties": [
+    {
+      "id": "timeZone",
+      "promptLabel": "Reference timezone",
+      "dataType": "ianaTimeZone",
+      "required": true,
+      "source": "systemClock.localTimeZone",
+      "fallback": "UTC"
+    }
+  ],
+  "promptInstructions": [
+    "The reference timezone is supplied by the application. It identifies the local timezone context in which the user’s clock-time expression should be interpreted.",
+    "Use this timezone as context only. Do not calculate its UTC offset, convert a local time to UTC, convert between timezones, or apply daylight-saving rules.",
+    "The application deliberately does not supply a current date or time in this experiment. Do not calculate absolute calendar dates from relative expressions or perform other calendar arithmetic.",
+    "If a complete absolute calendar date and clock time are not explicitly present in the user’s wording, preserve the wording in timeDescription and return time.value as null with the appropriate status."
+  ],
+  "notes": [
+    "The timeZone value is resolved dynamically for each submitted batch and remains fixed across all repetitions in that batch.",
+    "timeZone is the IANA identifier returned by Intl.DateTimeFormat().resolvedOptions().timeZone, with UTC as the fallback.",
+    "This version intentionally omits currentUtcTime and currentLocalTime so the LLM is not asked to perform clock or calendar calculations.",
+    "The application retains the timezone in the frozen execution/reference-context provenance. This Experiment does not implement local-to-UTC normalization."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "lfm3-1.7b",
+  "version": 1,
+  "name": "LFM3 1.7B (Ollama)",
+  "description": "Runnable model profile reflecting the currently active Ollama configuration.",
+  "model": {
+    "provider": "ollama",
+    "tag": "lfm3:1.7b"
+  },
+  "parameters": {
+    "num_ctx": 16384
+  },
+  "providerRequest": {
+    "stream": false
+  },
+  "notes": [
+    "The current application explicitly supplies num_ctx=16384 in the Ollama options object.",
+    "Temperature, top_p, top_k, seed and other Ollama generation options are not currently supplied; Ollama/model defaults therefore apply.",
+    "The Ollama endpoint URL is deployment configuration in js/config/config.js and is deliberately not copied into this portable model profile.",
+    "The current application sends the messages array using POST /api/chat."
+  ]
+}
