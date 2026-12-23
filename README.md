@@ -15,7 +15,7 @@ Look up a term, see where it matters and follow a worked example across the Work
 ## Run A3
 
 1. Open the repository in VS Code.
-2. Start Live Server using the A3 application (`a3/`) as its root, or serve the repository root and navigate to `/a3/`. Use the port shown by Live Server.
+2. Start Live Server using the A3 application (`/`) as its root, or serve the repository root and navigate to `/`. Use the port shown by Live Server.
 3. Read the project purpose, warning and **Licences & acknowledgements** on the opening screen. No database connection is needed to inspect them.
 4. Enter the Neo4j password for the local instance and select **Connect and test**.
 5. Confirm the connection targets the `structuredoutputworkbench` database. Connection testing also checks the applied graph schema against the available migrations. It does not change the graph.
