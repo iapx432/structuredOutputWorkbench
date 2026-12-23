@@ -1,6 +1,6 @@
 # A3 — application foundation, graph schema lifecycle and Domain Registry
 
-A3 is an independent application within the existing project repository. **A2 is sealed**: its runnable application, assets, configuration, browser settings, Neo4j database and terminal documentation remain separate and unchanged by A3. A3 may take useful material and learnings from A2, but all A3 implementation and living documentation changes belong under `a3/`. No A3 migration into or over A2 is agreed or permitted.
+A3 is an independent application within the existing project repository. **A2 is sealed**: its runnable application, assets, configuration, browser settings, Neo4j database and terminal documentation remain separate and unchanged by A3. A3 may take useful material and learnings from A2, but all A3 implementation and living documentation changes belong under `/`. The `/a2`folder contains the Architecture version 2 read-only reference files.
 
 This version is in its early life stage while I work out some fundamental UI and memory object to graph schema transform map injection logic. Then I can gradually bring the a2 features into it.  See a2 folder for the previous [Old Architecture Version 2 Reference Project and Documentation](a2/README.md) which may give you some idea of where I am headed.
 
