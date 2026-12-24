@@ -14,7 +14,7 @@ test("opening screen identifies the project, warning and licences before connect
         assert.ok(html.indexOf(`id="${id}"`) < html.indexOf('id="connection-form"'));
         assert.ok(html.indexOf(`id="${id}"`) >= 0);
     }
-    for (const relative of ["assets/OMLogo-Large.webp", "LICENSE", "docs/licenses/Apache-2.0.txt"]) {
+    for (const relative of ["assets/icons/icon-logo-openmatrixproject.webp", "LICENSE", "docs/licenses/Apache-2.0.txt"]) {
         assert.ok(html.includes(`"./${relative}"`));
         assert.ok((await readFile(new URL(relative, root))).length > 0);
     }
