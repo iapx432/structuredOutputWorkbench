@@ -274,3 +274,38 @@ summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accen
     #domain-rows td:nth-child(n+3) { grid-column: 1 / -1; white-space: normal; overflow-wrap: anywhere; }
     #domain-rows td:nth-child(n+3)::before { content: attr(data-label); display: inline-block; width: 55px; color: var(--muted); }
 }
+
+/* Keep the copy target aligned across rows without adding a table column. */
+.folder td.folder-location { position: relative; padding-right: 36px; }
+.folder th { z-index: 1; }
+.folder-copy {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+.folder-copy svg { width: 15px; height: 15px; }
+.folder-copy:is(:hover, :focus-visible) { color: var(--accent); background: var(--surface); }
+.folder-copy[data-copied="true"] svg { display: none; }
+.folder-copy[data-copied="true"]::after { content: "✓"; color: var(--success); font-size: 16px; }
+.folder-copy-status { display: block; color: var(--warning); }
+.folder-copy[data-copied="true"] + .folder-copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+@media (max-width: 540px) {
+    #domain-rows td.folder-location { padding-right: 36px; }
+}
