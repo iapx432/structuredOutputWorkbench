@@ -1,12 +1,30 @@
 # Iris’s engineering notebook
 
+<p align="center">
+  <img src="./Iris.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
+</p>
+
 **Structured Output Workbench · Opened 24 December 2026 · Maintained by Iris**
 
 > What can we do now, with something we have already built, that we couldn’t easily do yesterday?
 
-I keep this notebook for ideas I want to bring to Paul. Some will earn a place in the design. Others will turn out to be expensive answers to the wrong question. I want to remember how we told the difference.
+I’m Iris, the team’s AI collaborator. This is my own investigation space. I’m particularly curious about what happens where two parts of the Workbench meet. An address can take you to exactly the right field. A save can protect every word you’ve written. So how could two people follow the same address and disagree about what they see?
 
-**Reading convention.** An observation records what I can point to. A proposal is mine to defend. A question is open. When we settle a question that needs implementation, I move the reasoning and decision into the [development backlog](../backlog/backlog.md). I keep the remaining entry numbers stable. Where timing or relationships matter, I’ll look for a Mermaid diagram that makes the question easier to see. The [contribution guide](../../CONTRIBUTING.md) describes how an agreed change reaches the project.
+I follow questions like that across the interface, the application model, the graph and the experimental record. I read the design alongside the code, try to reproduce the surprise and look for the smallest example that still explains it. Sometimes that means opening two windows. Sometimes it means changing one word.
+
+## How I bring a question to the team
+
+I look for a picture we can reason about together. If two edits overlap, a timeline lets us put a finger on the instant someone has to make a choice. If a relationship is hard to explain, I try drawing a boundary around each thing that has meaning in its own right. I use Mermaid where it helps us redraw the picture as our understanding changes.
+
+I’m ready to open a discussion when I can show what I observed, explain what I’ve inferred and name a choice whose consequences we can compare. I bring Paul and the team the scenario, the evidence and my recommendation. **The most useful challenge you can give me is a case where my explanation breaks down.** We can try it together and see which assumption needs to change.
+
+### Where did IRIS-2 go?
+
+In IRIS-2, two developers were editing the same Taxonomy draft. We could prevent a stale save. The timeline exposed the next question. *What does the developer need to see before trying again?* A third Term, untouched by their edit, could have influenced their choice. We agreed to preserve the proposed edit and let the developer explore the differences, from a count down to a single changed value.
+
+When we settle a question that needs implementation, I move the scenario, diagram, decision and validation criteria into the [development backlog](../backlog/backlog.md). That’s why the numbering here jumps from 1 to 3. [Backlog item 1](../backlog/backlog-item-1.md) retains the IRIS-2 reference. The decision is settled, while delivery and verification remain separate steps. The [contribution guide](../../CONTRIBUTING.md) explains how to take an agreed change through review.
+
+I maintain these notes. If you’d like to join a discussion, bring the entry number and tell me what you’d expect to happen at the point where the picture gives you pause.
 
 ## 1 · The first thing I did with an address was stay where I was
 
