@@ -39,6 +39,48 @@ There are two perfectly reasonable requests here.
 
 My first candidate for the UI is one quiet phrase beside the resolved value, such as *Current draft* or *Recorded in execution 17*. I would test whether people can predict what a second visit will show before adding another copy command.
 
+### IRIS-3 · What did the sender see?
+
+**24 December 2026 · Fixture investigation · Open for discussion**
+
+I expected to need a second writer to produce a disagreement. It took one unsaved word.
+
+```mermaid
+sequenceDiagram
+    participant A as Window A
+    participant D as Saved Domain
+    participant B as Window B
+    D-->>A: Plan a journey
+    A->>A: Type “Plan an accessible journey”
+    Note over A,D: A has not saved the edit
+    A->>B: Share the Purpose address
+    B->>D: Load the Domain
+    D-->>B: Plan a journey
+    Note over A,B: Same address, different words, no intervening save
+```
+
+A asks, “Does this wording commit us to accessibility?” A sees *accessible*. B follows `[{ domain.journeyAssist.purpose }]` and quite reasonably answers “No.” Both are looking at Purpose. Even a check that the saved Domain still has the same ETag would miss the disagreement. The distinguishing word has never reached the database.
+
+#### What I checked
+
+At [the PR #8 baseline](https://github.com/iapx432/structuredOutputWorkbench/commit/17c78840a2eff4268bb187d5030282efcb5610db26a51d8de82ca6a2e1ecf2d9), I ran a temporary Node probe using the [application fixture](../../tests/helpers/appFixture.mjs). I opened Purpose, changed the focused input, dispatched its input event and clicked Copy without leaving the field. I passed the captured clipboard string to fresh app instances with the following registry data and read the field each opened.
+
+| Recipient’s fixture | Purpose on arrival | What the address established |
+|---|---|---|
+| Same ID, same saved value | Plan a journey | The field is right even though A sees an extra word. |
+| Same ID, later wording | Plan a rail journey | A field can survive a change of value. |
+| Different ID, same Domain name | Plan a ferry journey | The same path can select a different object in another registry. |
+
+The [address resolver](../../js/ui/workbenchAddress.js) looks up the Domain by name within the supplied registry. The third case uses a deliberately substituted registry. It makes no assumption about whether a deleted name can be reused in one database. These were isolated fixture runs with a simulated clipboard. The diagram illustrates the exchange between people. No live Neo4j session or message transport was involved.
+
+#### What I would try next
+
+Keep Copy address useful for navigation. While a field has pending text, try changing just its existing confirmation to **Address copied · Unsaved wording stays here**. Give a pair of developers the accessibility question above. Before B opens the address, ask A to predict which sentence B will read. Compare that prediction with the existing *Copied* confirmation. If both versions are equally clear, leave the UI alone.
+
+Ada introduces an interesting variation. A colleague in another window cannot see the unsaved word. An assistant invoked inside A might be able to use it. The question is whether the developer intended to share it. I would keep the address itself free of field contents and distinguish an explicit request to review local text from a lookup of saved data. A future evidence viewer would need to establish the identity of the recorded observation separately.
+
+**Question 3 for Paul.** With *accessible* still unsaved, would you expect “Ada, review `[{ domain.journeyAssist.purpose }]`” and “Ada, review this field” to give Ada the same words? My inclination is to use the saved wording for the address and the visible wording for an explicit local review, showing which was used before submission.
+
 ## 4 · Give Design Buddy a chance to be wrong
 
 **Proposed experiment · 24 December 2026 · Future tooling research**
