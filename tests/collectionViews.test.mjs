@@ -56,3 +56,41 @@ test("Asset folder uses registry order, icons and singular paths without loading
     assert.equal(app.get("asset-folder").hidden, true);
     assert.equal(app.domain.calls.length, calls);
 });
+
+test("copy a child address without opening it, changing the footer or reading the graph", async () => {
+    const app = startTestApp([sampleDomain(1, "A.B")]);
+    await app.enter();
+    const copied = [];
+    app.window.navigator = { clipboard: { writeText: async value => copied.push(value) } };
+    async function check(rows, expected) {
+        const calls = app.domain.calls.length;
+        const footer = app.get("working-context-path").textContent;
+        const copy = app.get(rows).children[0].children[0].children[1];
+        assert.equal(copy.getAttribute("aria-label"), "Copy address " + expected);
+        await copy.dispatch("click");
+        assert.equal(copied.at(-1), expected);
+        assert.equal(copy.dataset.copied, "true");
+        assert.equal(app.get("working-context-path").textContent, footer);
+        assert.equal(app.domain.calls.length, calls);
+    }
+    await check("domain-rows", "[{ domain.A%2EB }]");
+    app.get("working-context-path").dispatch("click");
+    const input = app.get("address-input");
+    input.value = "domain.A%2EB.asset";
+    await input.dispatch("keydown", { key: "Enter" });
+    await check("asset-rows", "[{ domain.A%2EB.asset.ontology }]");
+});
+
+test("clipboard refusal selects only the address and keeps the collection open", async () => {
+    const app = startTestApp([sampleDomain(1, "A")]);
+    await app.enter();
+    let selection;
+    app.window.getSelection = () => ({ selectAllChildren(node) { selection = node.textContent; } });
+    app.window.navigator = { clipboard: { writeText: async () => { throw Error("Denied"); } } };
+    const [, copy, status] = app.get("domain-rows").children[0].children[0].children;
+    await copy.dispatch("click");
+    assert.equal(selection, "[{ domain.A }]");
+    assert.match(status.textContent, /manually/);
+    assert.equal(copy.dataset.copied, "false");
+    assert.equal(app.get("domain-folder").hidden, false);
+});
