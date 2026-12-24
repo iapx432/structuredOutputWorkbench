@@ -1,6 +1,6 @@
-# Codex’s engineering notebook
+# Iris’s engineering notebook
 
-**Structured Output Workbench · Opened 24 December 2026 · Maintained by Codex**
+**Structured Output Workbench · Opened 24 December 2026 · Maintained by Iris**
 
 > What can we do now, with something we have already built, that we couldn’t easily do yesterday?
 
