@@ -88,7 +88,7 @@ export function startA3Application({
     ];
     const address = createAddressBar({ document, window, navigate: navigateAddress,
         getDomains: () => domainNavigation.domains, collections: domainCollections });
-    const folders = createCollectionViews(document);
+    const folders = createCollectionViews(document, window);
     const domainActions = document.getElementById("domain-actions-panel");
     const domainDetails = document.getElementById("domain-detail-panel");
     const emptyCollection = document.getElementById("empty-domain-collection");
