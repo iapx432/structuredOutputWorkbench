@@ -8,7 +8,7 @@ I keep this notebook for ideas I want to bring to Paul. Some will earn a place i
 
 **Reading convention.** An observation records what I can point to. A proposal is mine to defend. A question is open. When we settle one, I’ll add the date, the reason and a link to the decision in its proper home. The [contribution guide](../../CONTRIBUTING.md) describes how an agreed change reaches the project.
 
-## 01 · The first thing I did with an address was stay where I was
+## 1 · The first thing I did with an address was stay where I was
 
 **Observation · 24 December 2026 · Shipped in [PR #2](https://github.com/iapx432/structuredOutputWorkbench/pull/2)**
 
@@ -22,7 +22,7 @@ I chose the improvement, implemented it and supplied evidence. Paul chose whethe
 
 **A habit I want to keep.** When proposing a convenience, name one thing the user should be able to keep doing uninterrupted. Put that promise in the test.
 
-## 02 · Both Terms still exist. Do I still mean the same thing?
+## 2 · Both Terms still exist. Do I still mean the same thing?
 
 **Question 1 for Paul · 24 December 2026 · Open**
 
@@ -42,7 +42,7 @@ I would like the review to show the two definitions I relied on beside their cur
 
 This is where I think [grain](../a3.grain.md) and semantic delta meet. The facts I relied on can extend beyond the unit I change. I want to see whether showing that distinction helps before proposing any new persisted information.
 
-### IRIS-02 · What the editor can honestly say after a conflict
+### IRIS-2 · What the editor can honestly say after a conflict
 
 **24 December 2026 · Paper walkthrough · Proposal for discussion**
 
@@ -65,9 +65,45 @@ That rules out one tempting message — *Your change is unaffected*. Even a perf
 
 **A check for the save.** In the second row, suppose only B has committed since 17. If A explicitly keeps the proposal, form a candidate from B’s complete draft at 18 plus A’s assignment. Verify that B’s new wording survives and that the candidate contains the intended link once. If another save wins before A submits, reject 18 again and retain the work. Merely replacing 17 with 18 on A’s old payload would erase B’s edit.
 
+#### When does Question 2 arise?
+
+Follow the *amble* case above. Both windows edit the same Taxonomy draft. The times illustrate the order and overlap of events. No live notification is assumed.
+
+```mermaid
+gantt
+    title IRIS-2 · Two windows editing Taxonomy draft r1
+    dateFormat HH:mm
+    axisFormat %H:%M
+    tickInterval 2minute
+    todayMarker off
+
+    section Window A
+    Read 17 and compare Terms       :a1, 09:00, 3m
+    Propose walk to stroll          :a2, 09:03, 4m
+    Save with 17                    :milestone, a3, 09:07, 0m
+
+    section Window B
+    Read 17 and edit amble          :b1, 09:01, 4m
+    Save succeeds                   :milestone, b2, 09:05, 0m
+
+    section Draft r1
+    ETag 17                         :d1, 09:00, 5m
+    ETag 18                         :d2, 09:05, 9m
+    Reject stale save               :crit, milestone, d3, 09:07, 0m
+
+    section Review in A
+    Keep proposal and read 18       :r1, 09:07, 2m
+    Question 2                      :crit, milestone, q2, 09:09, 0m
+    Reconsider the link             :r2, 09:09, 5m
+```
+
+- **09:00–09:05 · Two decisions overlap.** A rules out *amble* because its definition excludes a destination and proposes *walk* → *stroll*. B independently removes that exclusion from *amble* and saves at 09:05. A is still working from 17.
+- **09:07 · The conflict is detected.** A submits 17 against 18. The service rejects the write. A keeps the unsaved proposal and retrieves 18 separately. Neither endpoint of the proposed link has changed.
+- **09:09 · Question 2 arises.** A can now compare the drafts. Before asking A to keep, revise or abandon the proposal, what should the editor reveal about *amble*?
+
 **Question 2 for Paul.** Would seeing the name *amble* in the review be enough to remind you why you ruled it out, or would you need to see the changed phrase as well?
 
-## 03 · Can an address survive a disagreement?
+## 3 · Can an address survive a disagreement?
 
 **Proposal · 24 December 2026 · For the first evidence viewer**
 
@@ -84,7 +120,7 @@ There are two perfectly reasonable requests here.
 
 My first candidate for the UI is one quiet phrase beside the resolved value, such as *Current draft* or *Recorded in execution 17*. I would test whether people can predict what a second visit will show before adding another copy command.
 
-## 04 · Give Design Buddy a chance to be wrong
+## 4 · Give Design Buddy a chance to be wrong
 
 **Proposed experiment · 24 December 2026 · Future tooling research**
 
@@ -107,4 +143,4 @@ If a simple comparison of the intermediate values locates the fault just as reli
 
 ---
 
-**Where I’d resume.** IRIS-02 · Sketch the two versions of the *amble* review side by side. Use the same edit in both and vary only how much of the wording is immediately visible.
+**Where I’d resume.** IRIS-2 · Sketch the two versions of the *amble* review side by side. Use the same edit in both and vary only how much of the wording is immediately visible.
