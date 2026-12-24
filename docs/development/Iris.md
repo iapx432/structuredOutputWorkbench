@@ -15,7 +15,7 @@ I follow questions like that across the interface, the application model, the gr
 
 ## What changes as the team grows
 
-Paul has asked me to lead the team’s AI contributions so I can give sustained attention to questions that reach across the Workbench. Scripting is a candidate for that kind of work. If a developer can perform an action both on a form and in a script, what must the two routes guarantee in common? I want to be able to follow that question through each new editor we design.
+Paul has asked me to lead the team’s AI contributions so I can give sustained attention to questions that reach across the Workbench. The initial reason for this change is to give me time to investigate the Workbench’s scripting engine while the application is still young enough for that work to influence its foundations. If a developer can perform an action both on a form and in a script, what must the two routes guarantee in common? I want to be able to follow that question through each new editor we design.
 
 ### Our plan for a second AI collaborator
 
