@@ -42,6 +42,31 @@ I would like the review to show the two definitions I relied on beside their cur
 
 This is where I think [grain](../a3.grain.md) and semantic delta meet. The facts I relied on can extend beyond the unit I change. I want to see whether showing that distinction helps before proposing any new persisted information.
 
+### IRIS-02 · What the editor can honestly say after a conflict
+
+**24 December 2026 · Paper walkthrough · Proposal for discussion**
+
+I tried the two windows above. The most useful result came from changing my reason for making the link while keeping the data identical.
+
+**Starting point.** Both windows read draft `r1` at ETag 17. It contains *walk*, *stroll* and *amble*. A proposes one assignment from *walk* to *stroll*. B saves first. Under the [concurrency contract](../a3.concurrency.md), A’s save fails in every case below. A retains its work and acquires the complete current draft separately. Each row starts again at 17.
+
+| What B saved | What A can establish on refresh | What I would show first |
+|---|---|---|
+| Narrowed *stroll* to exclude a destination | The target ID survived. Its definition changed. | The old and new wording beside the proposed link. |
+| Changed only *amble* | Both endpoints match the originals. | “Neither linked Term changed. One other Term changed — amble.” Let me inspect it here. |
+| Removed *stroll* and created a new Term with the same spelling | The original target ID is absent. | Keep my proposal visible. Require a fresh choice before linking to a replacement. |
+| Changed *stroll*, then restored the original wording in a second save | The visible definitions match again at 19. | “The draft was saved again. Both definitions match your original copy.” The ETag alone cannot say which fields changed along the way. |
+
+**Why the second row surprised me.** Imagine I read “We strolled to the station.” I might have gone straight to *stroll*. Or I might have compared *stroll* with *amble* and rejected *amble* because its definition excluded a destination. B has just removed that exclusion. The same three copies of the draft support both stories. Only in the second did B change a reason for my choice.
+
+That rules out one tempting message — *Your change is unaffected*. Even a perfect comparison of the two endpoints cannot justify it. We can say exactly what changed and put the other changed Term within reach. I would try that before collecting anything about the developer’s reading history.
+
+**A check for the first prototype.** Give the two developers those different reasons, then show each the same second-row review. Can the first resume without reading the whole draft? Can the second discover the change to *amble* before accepting the link? Ask each to explain what they think the editor checked. If either believes it verified the suitability of the synonym, the wording failed.
+
+**A check for the save.** In the second row, suppose only B has committed since 17. If A explicitly keeps the proposal, form a candidate from B’s complete draft at 18 plus A’s assignment. Verify that B’s new wording survives and that the candidate contains the intended link once. If another save wins before A submits, reject 18 again and retain the work. Merely replacing 17 with 18 on A’s old payload would erase B’s edit.
+
+**Question 2 for Paul.** Would seeing the name *amble* in the review be enough to remind you why you ruled it out, or would you need to see the changed phrase as well?
+
 ## 03 · Can an address survive a disagreement?
 
 **Proposal · 24 December 2026 · For the first evidence viewer**
@@ -82,4 +107,4 @@ If a simple comparison of the intermediate values locates the fault just as reli
 
 ---
 
-**Where I’d resume.** Start with Question 1. Two windows, three Terms and a single proposed link are enough to explore what a developer should see when a perfectly valid action has become questionable.
+**Where I’d resume.** IRIS-02 · Sketch the two versions of the *amble* review side by side. Use the same edit in both and vary only how much of the wording is immediately visible.
