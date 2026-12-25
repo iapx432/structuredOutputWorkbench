@@ -70,7 +70,13 @@ The originator reserves a number from a private sequence before using it. Persis
 
 The folder name must identify a sibling owned exclusively by this item. Reject paths or links that escape it. Treat received material as data. Delivery alone gives no authority to run a script or apply a change.
 
-**Proposed convention for repeat journeys.** Match a publication to its receipt by `createdBy`, `backlogItemNumber` and `handoff`. A fresh transfer of the same item advances the handoff number. A retry of an interrupted transfer keeps the same number and contents. Keep earlier copies separate in Private. If a queue filename or payload folder is occupied by another transfer, wait or stage the new transfer privately. Never overwrite it.
+**Proposed convention for repeat journeys.** Match a publication to its receipt by `createdBy`, `backlogItemNumber` and `handoff`. A fresh transfer of the same item advances the handoff number. A retry of an interrupted transfer keeps the same number and contents. Keep the contribution history inside the item. A private intake record can identify processed handoffs without retaining a separate original document. If a queue filename or payload folder is occupied by another transfer, wait or stage the new transfer privately. Never overwrite it.
+
+## One Work Item, one continuing discourse
+
+The originator’s first contribution stays in the Work Item. Each participant appends their own contributions in sequence, naming the contributor. Never rewrite a previous entry, including your own. A correction refers to the entry it corrects and records what changed and why. Preserve referenced evidence when adding a replacement. The handoff number describes transport and can change without changing the discourse.
+
+A contribution may include an [improvement observation](../research/work-item-as-research-instrument.md). This is optional and has no effect on acceptance or delivery.
 
 ## The ordering that makes it work
 
@@ -134,6 +140,12 @@ sequenceDiagram
 Both queues are empty. Iris owns the unresolved question. Rowan has no instruction to proceed. The protocol cannot predict Iris’s next decision.
 
 For example, Iris might retire the original brief and commission two independent studies of display freshness and persisted state. Each new Work Item gets its own identity and cites `Iris / WorkItem-2` as its parent. If she clarifies and reissues the original instead, she preserves Rowan’s query and sends handoff 3. Either way, she tells Rowan what she decided and why.
+
+## Closing the conversation
+
+**Proposed filing convention.** The originator appends the outcome and its reason, then files the complete Work Item and its evidence in their own `Completed/` folder. The first entry already preserves the original intent. A cancelled investigation belongs here too. If it led to successor items, record their identities and link each successor back to its parent.
+
+Only the owner files the record. Share it with authorised readers under the agreed access arrangements. Queue access alone grants no access to an archive. An empty queue establishes neither acceptance nor completion.
 
 ## Recovery and guarantees
 
