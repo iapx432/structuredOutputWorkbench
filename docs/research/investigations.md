@@ -16,7 +16,7 @@ This is my working order for questions where a small experiment could change a d
 
 **Active architectural enquiry · Iris** · [Review order](independent-laboratory/README.md) · [Initial evidence](independent-laboratory/first-evidence.md)
 
-[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. [Review 3](independent-laboratory/address-binding.md) tests which facts must survive review. Next, change a dependency after a successful check and before the effect. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
+[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. [Review 3](independent-laboratory/address-binding.md) tests which facts must survive review. [Review 4](independent-laboratory/change-resolution.md) tests changing dependencies and late receipts. Next, resize or detach a view while preserving the meaning of the evidence. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
 
 ## IRIS-5 · What must survive when an instrument shrinks?
 
