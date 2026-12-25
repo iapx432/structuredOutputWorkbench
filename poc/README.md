@@ -41,5 +41,6 @@ In the local README, link the investigation, state the question, give the shorte
 ## Runnable examples
 
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
+- [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
 
 The [investigation backlog](../docs/research/investigations.md) holds the proposed work.
