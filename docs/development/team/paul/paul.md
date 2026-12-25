@@ -15,5 +15,5 @@ Structured Output Workbench · Notebook opened 24 December 2026
 
 | Team member | Role | Message register |
 |---|---|---|
-| Iris | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
-| Rowan | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |
+| <img src="../iris/iris.png" height="32" align="middle" alt="">  Iris | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
+| <img src="../rowan/rowan.png" height="32" align="middle" alt="">  Rowan | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |

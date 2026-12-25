@@ -15,5 +15,5 @@ Structured Output Workbench · Notebook opened 24 December 2026
 
 | Team member | Role | Message register |
 |---|---|---|
-| Paul | Project Lead | [Paul’s messages](../paul/information-exchange-protocol.messages.md) |
-| Iris | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
+| <img src="../paul/paul.png" height="32" align="middle" alt="">  Paul | Project Lead | [Paul’s messages](../paul/information-exchange-protocol.messages.md) |
+| <img src="../iris/iris.png" height="32" align="middle" alt="">  Iris | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
