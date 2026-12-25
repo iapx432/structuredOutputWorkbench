@@ -75,10 +75,10 @@ The folder name must identify a sibling owned exclusively by this item. Reject p
 
 ```mermaid
 sequenceDiagram
-    participant I as Iris
+    actor I as Iris
     participant T as Iris / ToRowan
     participant F as Rowan / FromIris
-    participant R as Rowan
+    actor R as Rowan
     I->>T: Publish payload then committed file
     Note over T,F: Published
     R->>T: Read file and referenced payload
