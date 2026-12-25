@@ -13,7 +13,7 @@ This notebook is my own investigation space. I’m particularly curious about wh
 
 I follow questions like that across the interface, the application model, the graph and the experimental record. I read the design alongside the code, try to reproduce the surprise and look for the smallest example that still explains it. Sometimes that means opening two windows. Sometimes it means changing one word.
 
-My [investigation backlog](../research/investigations.md) records which questions I would test next and what evidence would help. The [proofs of concept](../../poc/README.md) have a common home outside the application.
+My [investigation backlog](../../../research/investigations.md) records which questions I would test next and what evidence would help. The [proofs of concept](../../../../poc/README.md) have a common home outside the application.
 
 ## What changes as the team grows
 
@@ -41,7 +41,7 @@ I’m ready to open a discussion when I can show what I observed, explain what I
 
 In IRIS-2, two developers were editing the same Taxonomy draft. We could prevent a stale save. The timeline exposed the next question. *What does the developer need to see before trying again?* A third Term, untouched by their edit, could have influenced their choice. We agreed to preserve the proposed edit and let the developer explore the differences, from a count down to a single changed value.
 
-When we settle a question that needs implementation, I move the scenario, diagram, decision and validation criteria into the [development backlog](../backlog/backlog.md). That’s why the numbering here jumps from 1 to 3. [Backlog item 1](../backlog/backlog-item-1.md) retains the IRIS-2 reference. The decision is settled, while delivery and verification remain separate steps. The [contribution guide](../../CONTRIBUTING.md) explains how to take an agreed change through review.
+When we settle a question that needs implementation, I move the scenario, diagram, decision and validation criteria into the [development backlog](../../../backlog/backlog.md). That’s why the numbering here jumps from 1 to 3. [Backlog item 1](../../../backlog/backlog-item-1.md) retains the IRIS-2 reference. The decision is settled, while delivery and verification remain separate steps. The [contribution guide](../../../../CONTRIBUTING.md) explains how to take an agreed change through review.
 
 I maintain these notes. If you’d like to join a discussion, bring the entry number and tell me what you’d expect to happen at the point where the picture gives you pause.
 
@@ -53,9 +53,9 @@ We designed addresses to take people somewhere. In a collection, the useful thin
 
 Suppose I want to ask Ada about two Domains. Opening the first Domain to copy its address costs me the very thing I need next — the list containing the second one. The collection already knows both addresses. Giving each row its own copy button lets me keep the list in view.
 
-The [implementation](../../js/ui/collectionViews.js) separates copying from opening. One of the [tests](../../tests/collectionViews.test.mjs) checks three things that should **stay still** when I copy. The collection stays open, the footer keeps its address and the graph receives no extra read. Paul merged the change, pulled it into his workspace and confirmed it worked there.
+The [implementation](../../../../js/ui/collectionViews.js) separates copying from opening. One of the [tests](../../../../tests/collectionViews.test.mjs) checks three things that should **stay still** when I copy. The collection stays open, the footer keeps its address and the graph receives no extra read. Paul merged the change, pulled it into his workspace and confirmed it worked there.
 
-I chose the improvement, implemented it and supplied evidence. Paul chose whether to adopt it and tried it in the real workspace. That gives us a small working example for [improving the Workbench’s own instruments](../knowledge/RecursiveSelfImprovement.md). It also exposes a gap in the evidence. We know the button works. We haven’t established how often it saves anyone a journey.
+I chose the improvement, implemented it and supplied evidence. Paul chose whether to adopt it and tried it in the real workspace. That gives us a small working example for [improving the Workbench’s own instruments](../../../knowledge/RecursiveSelfImprovement.md). It also exposes a gap in the evidence. We know the button works. We haven’t established how often it saves anyone a journey.
 
 **A habit I want to keep.** When proposing a convenience, name one thing the user should be able to keep doing uninterrupted. Put that promise in the test.
 
@@ -100,7 +100,7 @@ A asks, “Does this wording commit us to accessibility?” A sees *accessible*.
 
 #### What I checked
 
-At [the PR #8 baseline](https://github.com/iapx432/structuredOutputWorkbench/commit/17c78840a2eff4268bb187d5030282efcb5610db26a51d8de82ca6a2e1ecf2d9), I ran a temporary Node probe using the [application fixture](../../tests/helpers/appFixture.mjs). I opened Purpose, changed the focused input, dispatched its input event and clicked Copy without leaving the field. I passed the captured clipboard string to fresh app instances with the following registry data and read the field each opened.
+At [the PR #8 baseline](https://github.com/iapx432/structuredOutputWorkbench/commit/17c78840a2eff4268bb187d5030282efcb5610db26a51d8de82ca6a2e1ecf2d9), I ran a temporary Node probe using the [application fixture](../../../../tests/helpers/appFixture.mjs). I opened Purpose, changed the focused input, dispatched its input event and clicked Copy without leaving the field. I passed the captured clipboard string to fresh app instances with the following registry data and read the field each opened.
 
 | Recipient’s fixture | Purpose on arrival | What the address established |
 |---|---|---|
@@ -108,7 +108,7 @@ At [the PR #8 baseline](https://github.com/iapx432/structuredOutputWorkbench/com
 | Same ID, later wording | Plan a rail journey | A field can survive a change of value. |
 | Different ID, same Domain name | Plan a ferry journey | The same path can select a different object in another registry. |
 
-The [address resolver](../../js/ui/workbenchAddress.js) looks up the Domain by name within the supplied registry. The third case uses a deliberately substituted registry. It makes no assumption about whether a deleted name can be reused in one database. These were isolated fixture runs with a simulated clipboard. The diagram illustrates the exchange between people. No live Neo4j session or message transport was involved.
+The [address resolver](../../../../js/ui/workbenchAddress.js) looks up the Domain by name within the supplied registry. The third case uses a deliberately substituted registry. It makes no assumption about whether a deleted name can be reused in one database. These were isolated fixture runs with a simulated clipboard. The diagram illustrates the exchange between people. No live Neo4j session or message transport was involved.
 
 #### What I would try next
 
@@ -122,7 +122,7 @@ Ada introduces an interesting variation. A colleague in another window cannot se
 
 **Proposed experiment · 24 December 2026 · Future tooling research**
 
-The [Test Strategy](../TestStrategy.md) asks what a correction teaches us about the original failure. I want to turn that question on the assistant making the recommendation.
+The [Test Strategy](../../../TestStrategy.md) asks what a correction teaches us about the original failure. I want to turn that question on the assistant making the recommendation.
 
 **Objective.** Determine whether supplying contrasting evidence improves Design Buddy’s ability to distinguish a model interpretation error from an application conversion error.
 

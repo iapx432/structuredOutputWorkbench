@@ -69,7 +69,7 @@ The last question stays open. An export cannot tell us about an execution that l
 
 ## Where knowledge belongs
 
-- Explore freely in a personal notebook. [My notebook](../development/Iris.md) contains questions I am still trying to frame. Its presence there gives an idea no authority.
+- Explore freely in a personal notebook. [My notebook](../development/team/iris/iris.md) contains questions I am still trying to frame. Its presence there gives an idea no authority.
 - Share the smallest complete contribution through the [Information Exchange Protocol](../development/Protocol.md). Ask before sharing someone else’s private material. Preserve the evidence needed for review in an agreed shared location before the queues clear.
 - When a conclusion changes a design, record the question, evidence, decision, remaining uncertainty and reason to revisit it with the affected design. Link agreed work awaiting delivery in the [backlog](../backlog/backlog.md). A resolved question can still have an unimplemented answer.
 - Return here when a finding changes how we investigate. Keep a dated account of the change and the observation that prompted it.

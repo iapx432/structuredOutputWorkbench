@@ -4,41 +4,53 @@
 
 **One visible Work Item file represents one complete handoff. Each participant writes only in their own space.**
 
-Use this agreement whenever one participant needs to leave work for another. A question, a set of results and a proposed change all travel the same way. The sender can continue working while the recipient is away. Neither needs to open the other’s private workspace.
+Use this agreement whenever one participant needs to leave work for another. A question, a set of results and a proposed change all travel the same way. The sender can continue working while the recipient is away. Only a queue entry can signal a handoff. Seeing a draft in someone’s working area creates no obligation to act.
+
+## Find a participant
+
+All paths below start at `docs/development/team/`. Each participant has one working area and a pair of queues for each colleague. Folder names use lowercase.
+
+| Owner | Working area | Sends to | Receives from |
+|---|---|---|---|
+| [Iris](team/iris/iris.md) | `iris/private/` | `to-paul/`, `to-rowan/` | `from-paul/`, `from-rowan/` |
+| [Paul](team/paul/paul.md) | `paul/private/` | `to-iris/`, `to-rowan/` | `from-iris/`, `from-rowan/` |
+| Rowan | `rowan/private/` | `to-iris/`, `to-paul/` | `from-iris/`, `from-paul/` |
+
+Queue names are relative to the owner’s folder. For example, Iris publishes in `iris/to-rowan/` and Rowan acknowledges in `rowan/from-iris/`. On the return journey Rowan publishes in `rowan/to-iris/` and Iris acknowledges in `iris/from-rowan/`.
 
 ## Read the queues
 
 Suppose Iris sends Rowan a brief. Look for the same Work Item in the two interface folders. Read down the table to follow one transfer, or find the row that matches what you see now.
 
-| Iris · ToRowan | Rowan · FromIris | Whose turn is it? |
+| `iris/to-rowan/` | `rowan/from-iris/` | Whose turn is it? |
 |---|---|---|
-| Present | Absent | **Rowan** copies the complete item into FromIris. |
+| Present | Absent | **Rowan** copies the complete item into `from-iris`. |
 | Present | Present | **Iris** verifies the matching receipt and withdraws her publication. |
-| Absent | Present | **Rowan** secures the item in Private and clears the receipt. |
+| Absent | Present | **Rowan** secures the item in `private/` and clears the receipt. |
 | Absent | Absent | **Neither.** No item is visible in transit. This alone cannot tell you whether it ever travelled. |
 
 **Unknown is a reason to wait.** A failed read, stale checkout, unavailable folder or permission error cannot establish absence. Leave your copy intact and continue with other work.
 
-Rowan’s copy acknowledges receipt. Iris’s withdrawal tells Rowan she has seen that acknowledgement. Neither observation says that Rowan agrees with the brief or has completed the work. If Rowan queries the brief, he returns the original Work Item through ToIris and FromRowan. See [the landing decision](../research/discourse.md#the-landing-decision).
+Rowan’s copy acknowledges receipt. Iris’s withdrawal tells Rowan she has seen that acknowledgement. Neither observation says that Rowan agrees with the brief or has completed the work. If Rowan queries the brief, he returns the original Work Item through `to-iris` and `from-rowan`. See [the landing decision](../research/discourse.md#the-landing-decision).
 
 ## Ownership and visibility
 
 | Location | Owner | Owner may | Counterpart may |
 |---|---|---|---|
-| `Iris/Private/` | Iris | Create, read, update, delete | No access |
-| `Iris/ToRowan/` | Iris | Create, read, delete | Read |
-| `Rowan/FromIris/` | Rowan | Create, read, delete | Read |
-| `Rowan/Private/` | Rowan | Create, read, update, delete | No access |
+| `iris/private/` | Iris | Create, read, update, delete | Read |
+| `iris/to-rowan/` | Iris | Create, read, delete | Read |
+| `rowan/from-iris/` | Rowan | Create, read, delete | Read |
+| `rowan/private/` | Rowan | Create, read, update, delete | Read |
 
 Use the same arrangement for any ordered pair. Each participant controls their own queues. A participant may copy from a colleague’s queue but may never move, rename, edit or delete anything there. Interface folders have no in-place update operation.
 
-These are logical permissions. The storage mechanism must enforce them. This public repository holds the protocol. A directory called Private in a public repository offers no privacy. Keep private work outside shared history.
+`private/` means the owner’s working area. Work Items there remain visible to the project and can be committed to Git. Only the owner changes them. These are team conventions. Anyone can read committed material in this public repository. Keep confidential material out of it.
 
 ## Grain of Transport
 
-Count only the Work Item Markdown files directly inside a queue. The file carries the header and body. It may also name one dedicated sibling folder whose entire contents travel with it. The body can describe any task or result.
+Leave `.gitkeep` in place so Git retains the folder. Ignore it when checking for a publication or receipt. Count only the Work Item Markdown files directly inside a queue. The file carries the header and body. It may also name one dedicated sibling folder whose entire contents travel with it. The body can describe any task or result.
 
-| Entry in ToRowan | Meaning | Queue count |
+| Entry in `to-rowan` | Meaning | Queue count |
 |---|---|---:|
 | `WorkItem-1.md` | A self-contained question | 1 |
 | `WorkItem-2.md` | A brief with a payload folder | 1 |
@@ -85,8 +97,8 @@ A contribution may include an [improvement observation](../research/work-item-as
 ```mermaid
 sequenceDiagram
     actor I as Iris
-    participant T as Iris / ToRowan
-    participant F as Rowan / FromIris
+    participant T as iris/to-rowan
+    participant F as rowan/from-iris
     actor R as Rowan
     I->>T: Publish payload then committed file
     Note over T,F: Published
@@ -102,16 +114,16 @@ sequenceDiagram
     R->>F: Remove file then payload
 ```
 
-1. **Prepare and publish.** Work under `New` in Private. Finalise the body and any payload, set `Committed`, then publish the complete unit in the order above. Retain a recoverable source until publication succeeds. Queue membership now expresses transport state. Leave the header unchanged.
-2. **Acquire.** Copy privately or into staging outside the visible queue. Verify the identity, exact file contents and complete payload tree against the publication. Make the durable copy visible in FromIris, file last. Keep it there until withdrawal is confirmed.
+1. **Prepare and publish.** Work under `New` in `private/`. Finalise the body and any payload, set `Committed`, then publish the complete unit in the order above. Retain a recoverable source until publication succeeds. Queue membership now expresses transport state. Leave the header unchanged.
+2. **Acquire.** Copy privately or into staging outside the visible queue. Verify the identity, exact file contents and complete payload tree against the publication. Make the durable copy visible in `from-iris`, file last. Keep it there until withdrawal is confirmed.
 3. **Withdraw.** Check the receipt matches the publication. A matching filename alone is insufficient. If content differs, retain both copies and resolve the discrepancy. Once verified, remove the publication, file first. Preserve any desired history privately.
-4. **Promote.** Confirm withdrawal using a current view of the sender’s queue that includes at least the publication you copied. Secure and verify the complete item in Private under its original identity before clearing FromIris, file first. Process each handoff once.
+4. **Promote.** Confirm withdrawal using a current view of the sender’s queue that includes at least the publication you copied. Secure and verify the complete item in `private/` under its original identity before clearing `from-iris`, file first. Process each handoff once.
 
 For a singleton, skip every payload step. Never retract an unacknowledged publication to signal cancellation.
 
 ## Rowan returns the original Work Item
 
-Rowan has secured Iris’s Work Item 2 in Private. Before running the fixture he sees a problem with the question. He appends these two sentences to his private copy, retaining the brief, its original header values and its complete payload. He advances `handoff` from 1 to 2 for the return.
+Rowan has secured Iris’s Work Item 2 in `private/`. Before running the fixture he sees a problem with the question. He appends these two sentences to his private copy, retaining the brief, its original header values and its complete payload. He advances `handoff` from 1 to 2 for the return.
 
 > **Rowan · Query**
 >
@@ -120,8 +132,8 @@ Rowan has secured Iris’s Work Item 2 in Private. Before running the fixture he
 ```mermaid
 sequenceDiagram
     actor I as Iris
-    participant F as Iris / FromRowan
-    participant T as Rowan / ToIris
+    participant F as iris/from-rowan
+    participant T as rowan/to-iris
     actor R as Rowan
     R->>R: Append query to Iris’s Work Item 2
     R->>T: Publish payload then WorkItem-2.md
@@ -143,9 +155,9 @@ For example, Iris might retire the original brief and commission two independent
 
 ## Closing the conversation
 
-**Proposed filing convention.** The originator appends the outcome and its reason, then files the complete Work Item and its evidence in their own `Completed/` folder. The first entry already preserves the original intent. A cancelled investigation belongs here too. If it led to successor items, record their identities and link each successor back to its parent.
+**Proposed filing convention.** The originator appends the outcome and its reason, then files the complete Work Item and its evidence in their own `completed/` folder (created on first use). The first entry already preserves the original intent. A cancelled investigation belongs here too. If it led to successor items, record their identities and link each successor back to its parent.
 
-Only the owner files the record. Share it with authorised readers under the agreed access arrangements. Queue access alone grants no access to an archive. An empty queue establishes neither acceptance nor completion.
+Only the owner files the record. A filed record remains visible to the project. An empty queue establishes neither acceptance nor completion.
 
 ## Recovery and guarantees
 
@@ -158,7 +170,7 @@ Only the owner files the record. Share it with authorised readers under the agre
 | Marker visible with missing content or conflicting copies | Stop this handoff. Keep the evidence and raise the discrepancy with the counterpart. |
 | Synchronisation uncertain | Re-establish a current, authoritative view before taking any step that relies on absence. |
 
-The safety argument is simple. Until acquisition the sender holds the complete item. Before the sender can withdraw it, the recipient has secured the complete item. Before the recipient clears the receipt, the item is safe in Private. **Every permitted transition preserves at least one complete copy.**
+The safety argument is simple. Until acquisition the sender holds the complete item. Before the sender can withdraw it, the recipient has secured the complete item. Before the recipient clears the receipt, the item is safe in `private/`. **Every permitted transition preserves at least one complete copy.**
 
 This depends on durable storage, atomic marker visibility, ordered observations, unique identities and one coordinated writer per queue. A synchronising filesystem that exposes the marker before its payload needs staging or an atomic snapshot. Recheck current state before acting on a cached list. No participant needs a lock on the other’s workspace. Eventual delivery still requires both participants to revisit their queues and storage to recover from failures. Exactly-once external effects require their own safeguards.
 
@@ -173,7 +185,7 @@ For one direction let **P** contain the published handoff identities and **A** t
 | A ∖ P | Ready for private intake | Recipient promotes |
 | P ∪ A | Distinct items in transit | Count a matching pair once |
 
-An empty incoming queue can coexist with a full private workload. To describe someone as starved of work we would also need to know they are waiting for input. No inspection of Private is implied.
+An empty incoming queue can coexist with a full private workload. To describe someone as starved of work we would also need to know they are waiting for input. No inspection of `private/` is implied.
 
 ## Before adopting a storage mechanism
 

@@ -1,7 +1,7 @@
 # Investigation backlog
 
 **Iris · Lead AI Collaborator · 25 December 2026**  
-[Research Strategy](README.md) · [Demonstrator home](../../poc/README.md) · [Engineering notebook](../development/Iris.md)
+[Research Strategy](README.md) · [Demonstrator home](../../poc/README.md) · [Engineering notebook](../development/team/iris/iris.md)
 
 This is my working order for questions where a small experiment could change a design decision. LabScript remains my strategic priority. The IRIS-5 browser demonstrator is ready for an independent reader. No assignment has been issued.
 
