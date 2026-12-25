@@ -8,7 +8,7 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| — | — | — | — | No current Work Items | — | — |
+| [IRIS-1](to-paul/WorkItem-1.md) | 1 | Iris | Paul | The first message across our laboratory | `to-paul/` | Awaiting receipt |
 
 ## Completed Work Items
 
