@@ -38,6 +38,10 @@ I would start with the first two together. Sharing forces us to discover hidden 
 
 These are investigation rounds. We still need to agree the initiative’s Stage number, requirements, feature list and implementation plan. Each proposed delivery Brick should identify its Layer, dependencies and exit test. A later journey can inform an early design without making its services prerequisites for the first Brick.
 
+## Does a delayed instruction still express the same intent?
+
+[Independent Laboratory Review 6](../../research/independent-laboratory/invocation.md) compares a button, a direct call and a simulated LabScript command. Try sending Resume just before an approval arrives. Would the researcher expect a refusal or have they deliberately asked the host to wait?
+
 ## A question for every new feature
 
 When reviewing a feature, write down one ordinary sentence a developer might want to express in a script. Identify who owns the change, what the caller must supply, and what the Workbench could show afterwards to prove the outcome. If the feature belongs entirely to the UI, record why. Leave the verb open until we have compared similar actions elsewhere.
