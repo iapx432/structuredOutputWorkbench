@@ -38,4 +38,8 @@ Use a relative path so the project can also run beneath a hosting subdirectory. 
 
 In the local README, link the investigation, state the question, give the shortest reproduction steps and identify the evidence that would change the recommendation. Record the tested revision, browser, observations and remaining uncertainty when available.
 
-Add a link here when the first runnable example is available. The [investigation backlog](../docs/research/investigations.md) holds the proposed work.
+## Runnable examples
+
+- [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
+
+The [investigation backlog](../docs/research/investigations.md) holds the proposed work.
