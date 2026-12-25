@@ -15,3 +15,9 @@
 | Work Item | Handoff | From | To | Short description | Location | Outcome |
 |---|---:|---|---|---|---|---|
 | — | — | — | — | No completed Work Items | — | — |
+
+## Other message registers
+
+Check the sender’s register for **Iris** in the **To** column.
+
+[Paul’s register](../paul/information-exchange-protocol.messages.md) · [Rowan’s register](../rowan/information-exchange-protocol.messages.md)

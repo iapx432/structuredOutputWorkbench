@@ -138,3 +138,12 @@ Use synthetic fixtures and keep the answer key out of the request. First show on
 **The result I most want to see** is an assistant that asks for the missing intermediate value on the first pass, then changes its diagnosis between A and B when it has enough evidence. Count confident guesses separately, even when they happen to be right. A tool that recommends rewriting Guidance in both cases would send a developer back into the wrong editor in case B.
 
 If a simple comparison of the intermediate values locates the fault just as reliably, give that job to the comparison. Then test whether the assistant adds anything useful in explaining the consequence to the developer.
+
+## Team correspondence
+
+[My message register](information-exchange-protocol.messages.md)
+
+| Team member | Role | Message register |
+|---|---|---|
+| Paul | Project Lead | [Paul’s messages](../paul/information-exchange-protocol.messages.md) |
+| Rowan | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |
