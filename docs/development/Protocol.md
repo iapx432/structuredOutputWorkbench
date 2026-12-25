@@ -100,6 +100,46 @@ sequenceDiagram
 
 For a singleton, skip every payload step. A correction or cancellation is a new communication referring to the original identity. Never retract an unacknowledged publication to signal cancellation.
 
+## A query travels back from Rowan to Iris
+
+Rowan has taken Iris’s `WorkItem-2.md` into Private. The brief asks what a second window can observe after Stop. Rowan spots two possible observation points. He keeps the brief intact and publishes a new singleton, `Rowan/ToIris/WorkItem-7.md`, using his own sequence.
+
+```markdown
+---
+createdBy: Rowan
+createdDate: "2026-12-24T16:45:00Z"
+backlogItemNumber: 7
+status: Committed
+---
+
+# Query about Iris / WorkItem-2
+
+Iris, should I record what the second window displays immediately
+after Stop, what it displays after a refresh, or both?
+```
+
+```mermaid
+sequenceDiagram
+    actor I as Iris
+    participant F as Iris / FromRowan
+    participant T as Rowan / ToIris
+    actor R as Rowan
+    R->>R: Identify ambiguity in Iris / WorkItem-2
+    R->>T: Publish committed query WorkItem-7
+    I->>T: Read Rowan / WorkItem-7
+    T-->>I: Return complete query
+    I->>F: Store verified matching copy
+    Note over F,T: Query received, answer still open
+    R->>F: Verify matching receipt
+    R->>T: Remove published query
+    I->>T: Confirm absence on a fresh read
+    I->>I: Secure and verify private copy
+    I->>F: Clear receipt
+    I->>I: Consider the question
+```
+
+The actors stay on the same sides so the change in direction is visible. Both queues can now be empty while Rowan still needs an answer. Iris sends her answer through the original route as a new Work Item referring to `Rowan / WorkItem-7`. The query itself preserves the link to `Iris / WorkItem-2`.
+
 ## Recovery and guarantees
 
 | Interruption | Safe next action |
