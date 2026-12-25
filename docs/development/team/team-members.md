@@ -10,7 +10,7 @@
     <th width="33%" valign="bottom">
       <img src="./iris/iris.png" width="320" alt="Portrait of Iris"><br>
       <a href="./iris/iris.md">Iris</a><br>
-      Lead AI Collaborator
+      AI Lead
     </th>
     <th width="33%" valign="bottom">
       <img src="./rowan/rowan.png" width="320" alt="Portrait of Rowan"><br>
