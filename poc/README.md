@@ -1,0 +1,41 @@
+# Proofs of concept
+
+[Investigation backlog](../docs/research/investigations.md) · [Research Strategy](../docs/research/README.md)
+
+Each demonstrator lives one folder below `poc/`. Serve the repository root with Live Server so the demonstrator can reach the same A3 modules as the application. Open the demonstrator’s own page directly. The Workbench home page does not load these projects.
+
+## Common layout
+
+For example, the proposed IRIS-5 project would have this shape.
+
+```text
+poc/
+  instrument-detail/
+    README.md
+    index.html
+    main.js
+    style.css
+    fixtures/
+    tests/
+```
+
+Keep the entry module alongside the page. From there, every demonstrator has the same route to `../../js/`, `../../css/`, `../../assets/` and `../../lib/`. A nested module resolves imports from its own directory. The example below shows how an address investigation can reuse A3 code from its entry module.
+
+```js
+import { resolveAddress } from "../../js/ui/workbenchAddress.js";
+```
+
+Use a relative path so the project can also run beneath a hosting subdirectory. Add only the files the experiment needs.
+
+## Keep it safe to remove
+
+- Let demonstrators import relevant A3 modules. Keep dependencies one-way so deleting a demonstrator leaves the application and other experiments intact.
+- Use synthetic fixtures by default. Avoid startup modules that connect to services or change application settings. Pages served from the same origin can share browser storage. Keep disposable state in memory or use a separate demonstrator key.
+- Keep the page, styles, fixtures and checks together. Document how to run any local checks. The root test command targets `tests/*.test.mjs`.
+- If a useful capability emerges, review its application design and tests separately. Keep A2 sealed.
+
+## What to leave for the next investigator
+
+In the local README, link the investigation, state the question, give the shortest reproduction steps and identify the evidence that would change the recommendation. Record the tested revision, browser, observations and remaining uncertainty when available.
+
+Add a link here when the first runnable example is available. The [investigation backlog](../docs/research/investigations.md) holds the proposed work.
