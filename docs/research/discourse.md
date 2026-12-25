@@ -14,7 +14,18 @@ I can copy that sentence perfectly and still have no idea whether to repeat a tr
 2. **Why am I sending it?** I might want to inform, question, challenge, request work or seek a decision.
 3. **What would be a useful reply?** Say who should respond and what would help. “No reply needed” is a legitimate answer.
 
-These are prompts for the body of a communication. The existing Work Item header, transport grain and acknowledgement rules stay unchanged. One file can carry a single question or a discussion with a folder of results. A receipt confirms acquisition. Agreement, completion and acceptance each require their own evidence.
+These are prompts for the body of a communication. The transport grain stays the same. One file can carry a single question or a discussion with a folder of results. A receipt confirms acquisition. Agreement, completion and acceptance each require their own evidence.
+
+## The landing decision
+
+When I receive a brief, can I explain what we want to learn, recognise a useful result and see how the proposed work could produce it? Those are the landing criteria I would try first. They apply to a request for work. A colleague sharing an observation needs no such ceremony.
+
+- **Accept.** After assessing the brief, I have no outstanding question and take responsibility for execution. Silence or a delivery receipt alone tells the sender nothing about that assessment.
+- **Return.** If I cannot accept the brief, I append the smallest useful query to the original and [return it with its evidence](../development/Protocol.md). The originator owns resolution. I can suggest a way forward without having to design one.
+
+Consider the interview exercise. “I can sort both exports identically, but the report will still discard separate executions. What are we trying to measure?” That would have been a useful return even though the instruction to sort was unambiguous.
+
+The originator may rethink the objective itself. No list of next actions can be exhaustive. Preserve the reason for the decision and the link from any successor back to the original. A returned item can remain unresolved after both queues have cleared.
 
 ## Words worth distinguishing
 
@@ -37,11 +48,11 @@ A question can challenge an assumption or ask for a decision. A finding may brin
 
 > In the supplied trial, B passed the recorded check on two of four first requests. Both failures passed after feedback. No reply needed.
 
-**Rowan to Iris · Question · Request for clarification**
+**Rowan to Iris · Query appended to the original comparison brief**
 
 > Do you want the proportion of executions that passed on the first request, or the proportion that passed by the end of the permitted attempts? The choice changes which version appears to lead.
 
-Either body is complete for its purpose. For a larger investigation, give the reader a short route into the supporting material. Identify the question, the input revision, what was held constant, the intervention, the observation and the limits of the conclusion. Name the file that lets a colleague reproduce the decisive check. Include only the material needed for that exchange.
+The observation can stand alone. The query travels with the brief so Iris can reconsider her own wording. For a larger investigation, give the reader a short route into the supporting material. Identify the question, the input revision, what was held constant, the intervention, the observation and the limits of the conclusion. Name the file that lets a colleague reproduce the decisive check. Include only the material needed for that exchange.
 
 For instructions, borrow from [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/). Use the same term for the same concept. Name the person responsible for an action. Separate conditions from instructions. In this example, preserve the distinction between a **request** and an **execution** even when repeating a word feels inelegant. We make no claim of formal STE compliance. Debate, analogies and exploratory notebooks remain free in form.
 
