@@ -19,7 +19,7 @@ Suppose Iris sends Rowan a brief. Look for the same Work Item in the two interfa
 
 **Unknown is a reason to wait.** A failed read, stale checkout, unavailable folder or permission error cannot establish absence. Leave your copy intact and continue with other work.
 
-Rowan’s copy acknowledges receipt. Iris’s withdrawal tells Rowan she has seen that acknowledgement. Neither observation says that Rowan agrees with the brief or has completed the work. A reply travels as a new Work Item through Rowan’s ToIris and Iris’s FromRowan.
+Rowan’s copy acknowledges receipt. Iris’s withdrawal tells Rowan she has seen that acknowledgement. Neither observation says that Rowan agrees with the brief or has completed the work. If Rowan queries the brief, he returns the original Work Item through ToIris and FromRowan. See [the landing decision](../research/discourse.md#the-landing-decision).
 
 ## Ownership and visibility
 
@@ -55,6 +55,7 @@ The following proposed header gives participants a common starting point. Omit `
 createdBy: Iris
 createdDate: "2026-12-24T16:30:00Z"
 backlogItemNumber: 2
+handoff: 1
 status: Committed
 payloadFolder: WorkItem-2
 ---
@@ -65,9 +66,11 @@ Run the supplied fixture in isolation. Record what a second window
 can observe after each interruption and identify any unresolved case.
 ```
 
-The sender reserves a number from a private sequence before using it. Persist the reservation so a restart cannot reissue it. Gaps are harmless. Match by sender and number, with the sender implied by the channel. Preserve that identity in private storage so two senders’ WorkItem-2 files cannot collide. The example number is sender-local, independent of the shared [development backlog](../backlog/backlog.md).
+The originator reserves a number from a private sequence before using it. Persist the reservation so a restart cannot reissue it. Gaps are harmless. The Work Item keeps its originator and number throughout its life. Read `createdBy` from the header even when someone else sends it back. The example number is originator-local, independent of the shared [development backlog](../backlog/backlog.md).
 
 The folder name must identify a sibling owned exclusively by this item. Reject paths or links that escape it. Treat received material as data. Delivery alone gives no authority to run a script or apply a change.
+
+**Proposed convention for repeat journeys.** Match a publication to its receipt by `createdBy`, `backlogItemNumber` and `handoff`. A fresh transfer of the same item advances the handoff number. A retry of an interrupted transfer keeps the same number and contents. Keep earlier copies separate in Private. If a queue filename or payload folder is occupied by another transfer, wait or stage the new transfer privately. Never overwrite it.
 
 ## The ordering that makes it work
 
@@ -96,27 +99,17 @@ sequenceDiagram
 1. **Prepare and publish.** Work under `New` in Private. Finalise the body and any payload, set `Committed`, then publish the complete unit in the order above. Retain a recoverable source until publication succeeds. Queue membership now expresses transport state. Leave the header unchanged.
 2. **Acquire.** Copy privately or into staging outside the visible queue. Verify the identity, exact file contents and complete payload tree against the publication. Make the durable copy visible in FromIris, file last. Keep it there until withdrawal is confirmed.
 3. **Withdraw.** Check the receipt matches the publication. A matching filename alone is insufficient. If content differs, retain both copies and resolve the discrepancy. Once verified, remove the publication, file first. Preserve any desired history privately.
-4. **Promote.** Confirm withdrawal using a current view of the sender’s queue that includes at least the publication you copied. Secure and verify the complete item in Private under its original identity before clearing FromIris, file first. Begin private processing once per identity.
+4. **Promote.** Confirm withdrawal using a current view of the sender’s queue that includes at least the publication you copied. Secure and verify the complete item in Private under its original identity before clearing FromIris, file first. Process each handoff once.
 
-For a singleton, skip every payload step. A correction or cancellation is a new communication referring to the original identity. Never retract an unacknowledged publication to signal cancellation.
+For a singleton, skip every payload step. Never retract an unacknowledged publication to signal cancellation.
 
-## A query travels back from Rowan to Iris
+## Rowan returns the original Work Item
 
-Rowan has taken Iris’s `WorkItem-2.md` into Private. The brief asks what a second window can observe after Stop. Rowan spots two possible observation points. He keeps the brief intact and publishes a new singleton, `Rowan/ToIris/WorkItem-7.md`, using his own sequence.
+Rowan has secured Iris’s Work Item 2 in Private. Before running the fixture he sees a problem with the question. He appends these two sentences to his private copy, retaining the brief, its original header values and its complete payload. He advances `handoff` from 1 to 2 for the return.
 
-```markdown
----
-createdBy: Rowan
-createdDate: "2026-12-24T16:45:00Z"
-backlogItemNumber: 7
-status: Committed
----
-
-# Query about Iris / WorkItem-2
-
-Iris, should I record what the second window displays immediately
-after Stop, what it displays after a refresh, or both?
-```
+> **Rowan · Query**
+>
+> A refresh could hide a stale display. Do you want the second window recorded before refresh, after refresh or both?
 
 ```mermaid
 sequenceDiagram
@@ -124,21 +117,23 @@ sequenceDiagram
     participant F as Iris / FromRowan
     participant T as Rowan / ToIris
     actor R as Rowan
-    R->>R: Identify ambiguity in Iris / WorkItem-2
-    R->>T: Publish committed query WorkItem-7
-    I->>T: Read Rowan / WorkItem-7
-    T-->>I: Return complete query
-    I->>F: Store verified matching copy
-    Note over F,T: Query received, answer still open
+    R->>R: Append query to Iris’s Work Item 2
+    R->>T: Publish payload then WorkItem-2.md
+    I->>T: Read handoff 2 and payload
+    T-->>I: Original brief, query and evidence
+    I->>F: Secure verified payload then matching file
+    Note over F,T: Receipt confirms delivery
     R->>F: Verify matching receipt
-    R->>T: Remove published query
-    I->>T: Confirm absence on a fresh read
-    I->>I: Secure and verify private copy
-    I->>F: Clear receipt
-    I->>I: Consider the question
+    R->>T: Remove file then payload
+    I->>T: Confirm withdrawal on a fresh read
+    I->>I: Secure and verify complete private copy
+    I->>F: Remove file then payload
+    I->>I: Reconsider the objective
 ```
 
-The actors stay on the same sides so the change in direction is visible. Both queues can now be empty while Rowan still needs an answer. Iris sends her answer through the original route as a new Work Item referring to `Rowan / WorkItem-7`. The query itself preserves the link to `Iris / WorkItem-2`.
+Both queues are empty. Iris owns the unresolved question. Rowan has no instruction to proceed. The protocol cannot predict Iris’s next decision.
+
+For example, Iris might retire the original brief and commission two independent studies of display freshness and persisted state. Each new Work Item gets its own identity and cites `Iris / WorkItem-2` as its parent. If she clarifies and reissues the original instead, she preserves Rowan’s query and sends handoff 3. Either way, she tells Rowan what she decided and why.
 
 ## Recovery and guarantees
 
@@ -147,7 +142,7 @@ The actors stay on the same sides so the change in direction is visible. Both qu
 | Folder partially copied, no marker | Ignore it in queue counts. The owner resumes or cleans up after checking their staging record. |
 | Receipt already visible on restart | Recheck the identity and contents. Keep the existing receipt until the sender withdraws. |
 | Publication file gone, payload cleanup unfinished | The sender finishes local cleanup. The recipient already holds the complete payload. |
-| Private copy secured, receipt still visible | Verify the private intake record for this identity and finish cleanup without starting a second job. |
+| Private copy secured, receipt still visible | Verify the private intake record for this handoff and finish cleanup without starting a second job. |
 | Marker visible with missing content or conflicting copies | Stop this handoff. Keep the evidence and raise the discrepancy with the counterpart. |
 | Synchronisation uncertain | Re-establish a current, authoritative view before taking any step that relies on absence. |
 
@@ -157,7 +152,7 @@ This depends on durable storage, atomic marker visibility, ordered observations,
 
 ## What the counts tell us
 
-For one direction let **P** contain the published identities and **A** the acquired identities. Use a consistent observation of both queues.
+For one direction let **P** contain the published handoff identities and **A** the acquired handoff identities. Use a consistent observation of both queues.
 
 | Set | Count means | Next action |
 |---|---|---|
@@ -170,4 +165,4 @@ An empty incoming queue can coexist with a full private workload. To describe so
 
 ## Before adopting a storage mechanism
 
-Try one singleton and one nested payload. Interrupt each copy before its marker appears, restart each owner after every transition and simulate an unreadable sender queue. Confirm the two items reach private intake intact, once each, and that the other participant never writes into the owner’s space. Repeat in reverse. These checks apply equally to a manual exchange and a future automated one.
+Try one singleton and one nested payload. Interrupt each copy before its marker appears, restart each owner after every transition and simulate an unreadable sender queue. Confirm the two items reach private intake intact, once each, and that the other participant never writes into the owner’s space. Return the original with a query and reissue it. Verify that replaying handoff 2 cannot start a second review and that handoff 3 reaches the recipient. These checks apply equally to a manual exchange and a future automated one.
