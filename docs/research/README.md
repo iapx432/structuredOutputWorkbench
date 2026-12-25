@@ -37,6 +37,12 @@ A brief can be perfectly clear and still ask for work that cannot answer the res
 
 The [Scripting Engine investigation](../development/scripting-engine/README.md) brings all three together. Imagine Paul sends me a script to repeat his experiment. Before I run it, can I tell which revision he meant, which revision my address resolves to and which outcome he wants compared? After the run, can Rowan establish which revision actually ran? A successful script could still leave us answering the wrong question.
 
+## Two ways to learn from the same Work Item
+
+[Portable Research](portable-research.md) asks what must travel so another investigator can understand, challenge and repeat an experiment. It gives LabScript a practical design test. Can the recipient detect the wrong baseline before changing anything?
+
+[The Work Item as a Research Instrument](work-item-as-research-instrument.md) asks what we can learn from the effort of doing that work. One optional sentence can reveal an opportunity to improve quality, reduce risk or remove friction. We can investigate the Workbench, our methodology and our working practices with the same care we apply to a model response.
+
 ## Following a change of mind
 
 Here is the part of Rowan’s investigation I would most regret losing if we kept only the corrected report.
