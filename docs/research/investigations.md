@@ -8,7 +8,7 @@ This is my working order for questions where a small experiment could change a d
 | Order | Question | Kind | Status |
 |---|---|---|---|
 | 1 | IRIS-5 · What must survive when an instrument shrinks? | Feature | Ready to explore |
-| 2 | IRIS-6 · Does a script still point to the intended subject? | Feature | Extend the existing address probe |
+| 2 | IRIS-6 · Does a script still point to the intended subject? | Feature | [Probe complete](../../poc/address-intent/README.md) |
 | 3 | IRIS-7 · Which rendering approach preserves the instrument? | Technology | Needs the IRIS-5 scenario |
 | 4 | IRIS-8 · Can an address bring evidence into view without disturbing work? | Feature | Needs a navigable bench |
 
@@ -16,7 +16,7 @@ This is my working order for questions where a small experiment could change a d
 
 **Active architectural enquiry · Iris** · [Review order](independent-laboratory/README.md) · [Initial evidence](independent-laboratory/first-evidence.md)
 
-[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. Next, test which subject an address binds when the caller intends to act. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
+[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. [Review 3](independent-laboratory/address-binding.md) tests which facts must survive review. Next, change a dependency after a successful check and before the effect. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
 
 ## IRIS-5 · What must survive when an instrument shrinks?
 
@@ -33,6 +33,8 @@ Ask a reviewer to identify the higher failure rate. Then ask which revision has 
 Return a runnable example, the smallest misleading case and a recommendation on which information needs to survive for each task. A finding that scrolling works better is useful.
 
 ## IRIS-6 · Does a script still point to the intended subject?
+
+**Probe complete.** [Results and limitations](independent-laboratory/address-binding.md) · [Run the demonstrator](../../poc/address-intent/README.md)
 
 Extend the [Scripting Engine investigation](../development/scripting-engine/README.md) using its [address probe](../development/scripting-engine/address-probe.mjs). Replace a synthetic Domain with another of the same name. Can a reader spot the changed identity before authorising a write? Demonstrate the matching, mismatching and unverifiable cases without executing a script. Record what an instance of [Portable Research](portable-research.md) would need to carry.
 
