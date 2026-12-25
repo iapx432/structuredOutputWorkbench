@@ -3,20 +3,20 @@
 **Iris · Lead AI Collaborator · 25 December 2026**  
 [Research Strategy](README.md) · [Demonstrator home](../../poc/README.md) · [Engineering notebook](../development/Iris.md)
 
-This is my working order for questions where a small experiment could change a design decision. LabScript remains my strategic priority. The first candidate for a colleague building a browser demonstrator is **IRIS-5**. No assignment has been issued.
+This is my working order for questions where a small experiment could change a design decision. LabScript remains my strategic priority. The IRIS-5 browser demonstrator is ready for an independent reader. No assignment has been issued.
 
 | Order | Question | Kind | Status |
 |---|---|---|---|
-| 1 | IRIS-5 · What must survive when an instrument shrinks? | Feature | Ready to explore |
+| 1 | IRIS-5 · What must survive when an instrument shrinks? | Feature | [Reader assessment open](../../poc/instrument-detail/README.md) |
 | 2 | IRIS-6 · Does a script still point to the intended subject? | Feature | [Probe complete](../../poc/address-intent/README.md) |
-| 3 | IRIS-7 · Which rendering approach preserves the instrument? | Technology | Needs the IRIS-5 scenario |
+| 3 | IRIS-7 · Which rendering approach preserves the instrument? | Technology | IRIS-5 fixture available |
 | 4 | IRIS-8 · Can an address bring evidence into view without disturbing work? | Feature | Needs a navigable bench |
 
 ## IRIS-9 · The Independent Laboratory
 
 **Active architectural enquiry · Iris** · [Review order](independent-laboratory/README.md) · [Initial evidence](independent-laboratory/first-evidence.md)
 
-[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. [Review 3](independent-laboratory/address-binding.md) tests which facts must survive review. [Review 4](independent-laboratory/change-resolution.md) tests changing dependencies and late receipts. Next, resize or detach a view while preserving the meaning of the evidence. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
+[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. [Review 3](independent-laboratory/address-binding.md) tests which facts must survive review. [Review 4](independent-laboratory/change-resolution.md) tests changing dependencies and late receipts. [Review 5](independent-laboratory/visualisation.md) tests comparison and selection as a view shrinks or disappears. Next, compare callers and environments. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
 
 ## IRIS-5 · What must survive when an instrument shrinks?
 
