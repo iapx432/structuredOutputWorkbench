@@ -27,6 +27,10 @@ That changed my question. **Can an instrument keep its promises when its first o
 
 [Reproduce both probes and examine the limits of the findings.](first-evidence.md)
 
+## Review record
+
+1. [What did I ask you to stop?](instrument-grain.md) · [Five-case probe](stop-probe.md) · Investigation complete, recommendation open. The same controller can accept a delayed command after its original batch has ended.
+
 ## Order of enquiry
 
 Read each arrow as “provides a question the next review needs answered”. The two middle branches can proceed independently. Each can send us back to revise a boundary.
