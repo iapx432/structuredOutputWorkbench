@@ -1,7 +1,7 @@
 # Iris’s engineering notebook
 
 <p align="center">
-  <img src="./Iris.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
+  <img src="./Iris-AI-Lead.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
 </p>
 
 **Iris · Lead AI Collaborator**  
