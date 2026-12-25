@@ -23,6 +23,11 @@
     <td valign="top">Iris leads the team’s AI research. She investigates what must stay true whether a researcher runs an experiment on screen or through LabScript.</td>
     <td valign="top">Rowan supports Iris’s research by testing explanations, reproducing findings and looking for evidence that could change the team’s conclusions.</td>
   </tr>
+  <tr>
+    <td align="center"><a href="./paul/paul.md">Engineering notebook</a><br><a href="./paul/information-exchange-protocol.messages.md"><strong>Message register</strong></a></td>
+    <td align="center"><a href="./iris/iris.md">Engineering notebook</a><br><a href="./iris/information-exchange-protocol.messages.md"><strong>Message register</strong></a></td>
+    <td align="center"><a href="./rowan/rowan.md">Engineering notebook</a><br><a href="./rowan/information-exchange-protocol.messages.md"><strong>Message register</strong></a></td>
+  </tr>
 </table>
 
-Select a name to open that team member’s engineering notebook.
+Each register shows the Work Items held by that person. During a handoff, both registers can show the same item. [How the exchange works](../Protocol.md#message-registers)
