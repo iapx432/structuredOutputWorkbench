@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who may resume? · Independent Laboratory</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#edf1fa;background:#12151b}
+body{max-width:920px;margin:4vh auto;padding:0 20px}
+header,footer,small,dt{color:#aabbd0;font-size:14px}
+header{border-bottom:1px solid #394251;padding-bottom:16px}
+h1{font-size:clamp(25px,4vw,36px);margin:22px 0 0}
+p{margin:6px 0 20px}
+form,section{background:#1d232e;border:1px solid #394251;border-radius:10px;padding:18px}
+form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+label{display:grid;gap:5px;flex:1 1 290px;min-width:0}
+select,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #597194;background:#131920;color:inherit;min-width:0}
+button{background:#304e7c;cursor:pointer;padding-inline:22px}
+button:hover{background:#42649a}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+h2{font-size:18px;margin:0 0 12px}
+ol{padding-left:24px;margin-bottom:0}
+li::marker,header b{color:#9dc5ff}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:6px 4px;border-bottom:1px solid #394251}
+th{font-size:14px;color:#c0cada}
+tr.changed{color:#ffcd83}
+output{display:block;color:#9dc5ff;margin-top:12px}
+strong{color:#ffcd83}
+strong.ok{color:#8fdfb5}
+footer{margin-top:16px}
+@media(max-width:720px){main{grid-template-columns:1fr}section{padding:12px}}
+</style>
+<header><b>Independent Laboratory</b>　/　IRIS-9　·　Review 6</header>
+<h1>Who may resume Batch A?</h1>
+<p>Choose what happens between sending Resume and the host deciding. Each trial starts at pause 1.</p>
+<form>
+<label>Scenario<select id="scenario"></select></label>
+<button type="submit">Resume</button>
+</form>
+<output id="status" aria-live="polite">Ready to compare the button with two callers that need no view.</output>
+<main>
+<section><h2>What the host checked</h2><div id="facts">The decision belongs to a particular pause.</div></section>
+<section><h2>Event order</h2><ol id="trace"></ol></section>
+</main>
+<section>
+<h2>Did this request release the work?</h2>
+<table>
+<thead><tr><th>Caller</th><th>Host reply</th><th>Crossings</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<small>Each caller gets an independent copy of the same starting conditions. A crossing is observed by the waiting operation.</small>
+</section>
+<footer>Synthetic evidence · Simulated authority and LabScript · No model, graph or stored changes</footer>
+<script type="module">
+import { trial, script, scenarios } from "./laboratory.mjs";
+const find = id => document.getElementById(id);
+const select = find("scenario");
+for (const [id, label] of Object.entries(scenarios)) select.add(new Option(label, id));
+function reset() {
+    for (const id of ["trace", "facts", "results"]) find(id).replaceChildren();
+    find("status").textContent = "Ready · Press Resume to run the comparison.";
+}
+select.onchange = reset;
+document.querySelector("form").onsubmit = async event => {
+    event.preventDefault();
+    reset();
+    const key = select.value;
+    const button = trial(key);
+    const first = await button.deliver(button.issued);
+    const direct = trial(key);
+    const all = [first, await direct.deliver(direct.issued), await script(trial(key))];
+    const match = all.every(r => JSON.stringify(r) === JSON.stringify(first));
+    find("status").textContent = "Actor · " + first.actor + "   /   Control · " + first.holder + "   /   " +
+        (match ? "All three receipts agree" : "Receipts differ");
+    const facts = document.createElement("table");
+    facts.innerHTML = "<tr><th>Batch A</th><th>Sent</th><th>At check</th></tr>";
+    for (const field of ["pause", "grant", "decision"]) {
+        const row = facts.insertRow();
+        if (first.request[field] !== first.current[field]) row.className = "changed";
+        for (const value of [field, first.request[field], first.current[field]]) {
+            row.insertCell().textContent = value ?? "None";
+        }
+    }
+    find("facts").append(facts);
+    for (const event of first.events) {
+        const item = document.createElement("li");
+        item.textContent = event;
+        find("trace").append(item);
+    }
+    all.forEach((receipt, index) => {
+        const row = find("results").insertRow();
+        row.insertCell().textContent = ["Button", "Direct", "LabScript"][index];
+        const reply = document.createElement("strong");
+        reply.textContent = receipt.outcome;
+        if (receipt.crossed) reply.className = "ok";
+        row.insertCell().append(reply);
+        row.insertCell().textContent = receipt.crossed;
+    });
+};
+</script>
+</html>

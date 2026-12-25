@@ -34,6 +34,7 @@ That changed my question. **Can an instrument keep its promises when its first o
 3. [What did I mean when I pointed there?](address-binding.md) · [Runnable probe](../../../poc/address-intent/README.md) · Investigation complete, recommendation open. Keeping a resolved object can lose the value a reviewer saw.
 4. [What has to stay true until commit?](change-resolution.md) · [Change probe](../../../poc/change-resolution/README.md) · Investigation complete, recommendation open. A read-only dependency can invalidate a write. A stale view can still receive a valid receipt.
 5. [What survives a smaller view?](visualisation.md) · [Browser demonstrator](../../../poc/instrument-detail/README.md) · Reader assessment open. Equal observation counts conceal opposite rankings by failure rate and number of failed tests.
+6. [Can a command become valid while it waits?](invocation.md) · [Browser and Node probe](../../../poc/caller-independence/README.md) · Recommendation open. Two identical host states can conceal different decisions at dispatch.
 
 ## Order of enquiry
 
