@@ -1,0 +1,17 @@
+{
+  "objective": "Identify which outlier Unit Test revisions need investigation before we reuse this candidate.",
+  "question": "How many distinct outlier Unit Test revisions failed? Which ones?",
+  "conditions": {
+    "baseline": { "name": "journeyAssist / baseline / r2", "id": "exp-12/r2" },
+    "candidate": { "id": "exp-18/r1", "guidance": "Return the stated local time without conversion." },
+    "profile": "synthetic-local/r1",
+    "text": { "id": "text-5/r1", "value": "Arrive in Oxford at 17:00." },
+    "repeats": 3,
+    "group": "Outlier/r1",
+    "tests": [
+      { "id": "T1/r1", "property": "destination", "expected": "Oxford" },
+      { "id": "T2/r1", "property": "arrival", "expected": "17:00" },
+      { "id": "T3/r1", "property": "departure", "expected": null }
+    ]
+  }
+}

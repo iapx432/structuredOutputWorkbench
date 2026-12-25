@@ -41,6 +41,8 @@ A script is evidence of intent. The execution record establishes what ran. Even 
 
 ## First design test
 
+[Review 7 · Findings and counterexample](independent-laboratory/transfer.md) · [Run the browser and Node comparison](../../poc/portable-research/README.md)
+
 Give a second investigator a workspace containing a different revision with the same friendly name. Can they detect the substitution before creating anything? Then supply the intended revision. Can a third investigator use the returned evidence to distinguish a changed input from a different model response?
 
 The [Work Item as a Research Instrument](work-item-as-research-instrument.md) adds one more question. Where did either investigator have to reconstruct information the sender already knew?

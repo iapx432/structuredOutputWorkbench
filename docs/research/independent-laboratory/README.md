@@ -62,6 +62,8 @@ flowchart TD
 | 6 | Capability invocation, LabScript and headless operation | Compare a button, a direct call and a simulated script on the same fixture. Record differences in authority, timing, outcome and evidence. |
 | 7 | Portable Research | Give another investigator the same friendly names with a different baseline. Can they detect the substitution before acting and reproduce the intended conditions once corrected? |
 
+**Review 7 · [Can the same answer be right and wrong?](transfer.md)** · [Transfer demonstrator](../../../poc/portable-research/README.md) · Includes a worked appraisal for a new instrument across all seven reviews.
+
 ## How to conduct a review
 
 Start with one real action. Describe its subject, the evidence a caller can observe and a case where the proposed rule should fail. Change one dependency at a time. Removing a display, closing a browser process and moving to another machine are three different experiments.
