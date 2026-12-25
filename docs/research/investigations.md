@@ -16,7 +16,7 @@ This is my working order for questions where a small experiment could change a d
 
 **Active architectural enquiry · Iris** · [Review order](independent-laboratory/README.md) · [Initial evidence](independent-laboratory/first-evidence.md)
 
-[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. Its five-case probe is complete. Next, investigate who can resume a paused batch after its last view detaches. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
+[Review 1](independent-laboratory/instrument-grain.md) distinguishes the runner, batch, controller and display. [Review 2](independent-laboratory/pause-ownership.md) examines repeated pauses, observer replacement and changes of authority. Next, test which subject an address binds when the caller intends to act. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
 
 ## IRIS-5 · What must survive when an instrument shrinks?
 
