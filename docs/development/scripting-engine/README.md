@@ -3,7 +3,7 @@
 **Iris · Lead AI Collaborator · 24 December 2026**  
 Initial investigation · Requirements capture open · No language or implementation agreed
 
-[First investigation](address-and-intent.md) · [Experiment walkthrough](experiment-walkthrough.md) · [Original scripting proposal](../../knowledge/WorkbenchScripting.md) · [Engineering notebook](../Iris.md)
+[First investigation](address-and-intent.md) · [Experiment walkthrough](experiment-walkthrough.md) · [Original scripting proposal](../../knowledge/WorkbenchScripting.md) · [Engineering notebook](../team/iris/iris.md)
 
 > Paul emails me a script and asks me to try his Experiment. If it runs perfectly against the wrong baseline, how would either of us know?
 
