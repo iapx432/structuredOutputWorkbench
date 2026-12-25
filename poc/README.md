@@ -6,7 +6,7 @@ Each demonstrator lives one folder below `poc/`. Serve the repository root with 
 
 ## Common layout
 
-For example, the proposed IRIS-5 project would have this shape.
+IRIS-5 keeps its fixture and checks beside the page.
 
 ```text
 poc/
@@ -15,8 +15,8 @@ poc/
     index.html
     main.js
     style.css
-    fixtures/
-    tests/
+    evidence.js
+    tests.mjs
 ```
 
 Keep the entry module alongside the page. From there, every demonstrator has the same route to `../../js/`, `../../css/`, `../../assets/` and `../../lib/`. A nested module resolves imports from its own directory. The example below shows how an address investigation can reuse A3 code from its entry module.
@@ -40,6 +40,7 @@ In the local README, link the investigation, state the question, give the shorte
 
 ## Runnable examples
 
+- [IRIS-5 · What survives a smaller view?](instrument-detail/README.md) compares adaptive detail and clipping in a resizable browser instrument.
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
 

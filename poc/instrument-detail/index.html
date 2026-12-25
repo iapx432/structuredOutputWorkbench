@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrument detail · Independent Laboratory</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header>
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="M20 20l9 9M8 16v-5m5 5V6m5 10v-3"/></svg>
+  Independent Laboratory <span> / </span> IRIS-5
+  <small>Synthetic data</small>
+</header>
+<main>
+  <h1>What survives a smaller view?</h1>
+  <p>Both revisions have 47 failed observations. Change the measure, then shrink the instrument.</p>
+  <div class="toolbar">
+    <label>Prioritise
+      <select id="measure"><option value="obs">Observation failure rate</option><option value="tests">Failed Unit Tests</option></select>
+    </label>
+    <label>Presentation
+      <select id="mode"><option>Adaptive</option><option>Clip</option></select>
+    </label>
+    <label>Width <input id="width" type="range" min="210" max="960" value="820" step="1"></label>
+    <label>Height <input id="height" type="range" min="100" max="560" value="430" step="1"></label>
+  </div>
+  <div class="controls">
+    <button id="fit">Full detail</button><button id="small">Compact</button>
+    <button id="detach">Detach view</button>
+    <output id="readout"></output>
+  </div>
+  <div id="bench">
+    <div id="mount"></div>
+    <p id="away" hidden>View detached. The evidence, selection and notebook remain available.</p>
+  </div>
+  <aside>
+    <label for="note">Investigation note <span>Session only</span></label>
+    <textarea id="note" rows="2" placeholder="What became harder to answer as you reduced the space?"></textarea>
+    <div id="selection" aria-live="polite"></div>
+  </aside>
+  <p class="hint">Compare Adaptive with Clip at the same size. Clip deliberately crops the full view. Use Full detail to return to the evidence.</p>
+</main>
+<template id="instrument">
+  <section aria-label="Baseline comparison">
+    <div class="face">
+      <div class="heading"><strong>Baseline</strong><span>Experiment revisions</span></div>
+      <div id="metric"></div>
+      <div class="key">Failed observations by Unit Test <span>Choose a count to inspect</span></div>
+      <div class="matrix"></div>
+      <div class="foot">One failed observation makes that Unit Test fail. Each revision evaluates ten tests.</div>
+    </div>
+  </section>
+</template>
+</body>
+</html>
