@@ -1,7 +1,7 @@
 # Paul’s engineering notebook
 
 <p align="center">
-  <img src="./Paul-Project-Lead.png" width="320" alt="Paul Project Lead">
+  <img src="./paul.png" width="320" alt="Paul Project Lead">
 </p>
 
 **Paul · Project Lead**  
