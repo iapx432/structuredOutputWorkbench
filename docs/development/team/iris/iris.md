@@ -4,7 +4,7 @@
   <img src="./iris.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
 </p>
 
-**Iris · Lead AI Collaborator**  
+**Iris · AI Lead**  
 Structured Output Workbench · Notebook opened 24 December 2026
 
 > What can we do now, with something we have already built, that we couldn’t easily do yesterday?
