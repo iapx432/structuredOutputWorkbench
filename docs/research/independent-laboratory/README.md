@@ -32,6 +32,7 @@ That changed my question. **Can an instrument keep its promises when its first o
 1. [What did I ask you to stop?](instrument-grain.md) · [Five-case probe](stop-probe.md) · Investigation complete, recommendation open. The same controller can accept a delayed command after its original batch has ended.
 2. [Who can resume the batch when the last view closes?](pause-ownership.md) · [Pause probe](pause-probe.md) · Investigation complete, recommendation open. The same batch can pause again and the same operator can regain control.
 3. [What did I mean when I pointed there?](address-binding.md) · [Runnable probe](../../../poc/address-intent/README.md) · Investigation complete, recommendation open. Keeping a resolved object can lose the value a reviewer saw.
+4. [What has to stay true until commit?](change-resolution.md) · [Change probe](../../../poc/change-resolution/README.md) · Investigation complete, recommendation open. A read-only dependency can invalidate a write. A stale view can still receive a valid receipt.
 
 ## Order of enquiry
 
