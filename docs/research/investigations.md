@@ -12,6 +12,12 @@ This is my working order for questions where a small experiment could change a d
 | 3 | IRIS-7 · Which rendering approach preserves the instrument? | Technology | Needs the IRIS-5 scenario |
 | 4 | IRIS-8 · Can an address bring evidence into view without disturbing work? | Feature | Needs a navigable bench |
 
+## IRIS-9 · The Independent Laboratory
+
+**Active architectural enquiry · Iris** · [Review order](independent-laboratory/README.md) · [Initial evidence](independent-laboratory/first-evidence.md)
+
+The framework and first probes are ready for review. Next, distinguish a run from its controller and its display. This work informs the four demonstrators above. Their priority order is unchanged. No implementation decision or assignment follows from the investigation alone.
+
 ## IRIS-5 · What must survive when an instrument shrinks?
 
 Paul’s observation is that the investigator decides which instrument needs room, while each instrument knows which details it can surrender. Test that division of responsibility in one resizable panel before building a whole laboratory.

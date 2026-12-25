@@ -37,6 +37,10 @@ A brief can be perfectly clear and still ask for work that cannot answer the res
 
 The [Scripting Engine investigation](../development/scripting-engine/README.md) brings all three together. Imagine Paul sends me a script to repeat his experiment. Before I run it, can I tell which revision he meant, which revision my address resolves to and which outcome he wants compared? After the run, can Rowan establish which revision actually ran? A successful script could still leave us answering the wrong question.
 
+## The Independent Laboratory
+
+[IRIS-9 · Architectural reviews](independent-laboratory/README.md) asks what would survive if we removed the entire UI. The [first two probes](independent-laboratory/first-evidence.md) examine what an observer can safely infer from a successful operation.
+
 ## Two ways to learn from the same Work Item
 
 [Portable Research](portable-research.md) asks what must travel so another investigator can understand, challenge and repeat an experiment. It gives LabScript a practical design test. Can the recipient detect the wrong baseline before changing anything?
