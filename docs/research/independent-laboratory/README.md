@@ -30,6 +30,7 @@ That changed my question. **Can an instrument keep its promises when its first o
 ## Review record
 
 1. [What did I ask you to stop?](instrument-grain.md) · [Five-case probe](stop-probe.md) · Investigation complete, recommendation open. The same controller can accept a delayed command after its original batch has ended.
+2. [Who can resume the batch when the last view closes?](pause-ownership.md) · [Pause probe](pause-probe.md) · Investigation complete, recommendation open. The same batch can pause again and the same operator can regain control.
 
 ## Order of enquiry
 
