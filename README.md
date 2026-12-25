@@ -202,6 +202,7 @@ The following documents are owned by A3. They incorporate agreed design material
 | Document | Purpose |
 | --- | --- |
 | [Model specifications](docs/model/README.md) | Application objects, graph designs, their correspondence and worked examples. |
+| [Information Exchange Protocol](docs/development/Protocol.md) | How participants exchange Work Items and supporting files through independently owned queues. |
 | [Development techniques](docs/development/techniques.md) | Practical development notes, including lossless PNG to WebP conversion. |
 | [DesignNotes.md](docs/DesignNotes.md) | Architecture, A2 preservation boundary, administrative graph lifecycle, identity and ownership, and cross-cutting design decisions. |
 | [Recursive self-improvement](docs/knowledge/RecursiveSelfImprovement.md) | How could we tell whether the laboratory is getting better at improving its own instruments? |

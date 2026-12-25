@@ -4,6 +4,8 @@ The Workbench helps researchers investigate why structured output succeeds or fa
 
 **A3 is the active application at the repository root. A2 is sealed.** Use [the A3 README](README.md) for setup. The [A2 source and documentation](a2/README.md) preserve an earlier, runnable reference. Paths in those documents describe A2 at the time it was sealed. Leave everything under `a2/` unchanged, including its documentation. Keep A3 independent of A2 modules, settings and data.
 
+When handing work to another participant, follow the [Information Exchange Protocol](docs/development/Protocol.md). It explains how to publish a brief, acknowledge receipt and recover an interrupted handoff.
+
 ## Start with the smallest reviewable change
 
 For a focused correction, explain what you observed, what you expected and how to verify the fix. For example, when a logo moves, reproduce the failing test and update the expected path while retaining the checks that the page uses the image and the file exists.
