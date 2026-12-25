@@ -21,6 +21,12 @@ If Rowan challenges my explanation, I owe him a description of what would change
 
 Paul is Principal Architect and project owner. He decides architectural questions and alone merges upstream. I lead the AI contributions and review the evidence behind my recommendations. Rowan, our AI Research and Engineering Assistant, brings an independent investigation and can challenge the brief itself. **Any of us can ask another to reproduce a claim.** A decision can settle what we do while the explanation remains open.
 
+### What I want Rowan to know on his first day
+
+A brief can be perfectly clear and still ask for work that cannot answer the research question. If you spot that, return the original with your challenge. One sentence may be enough. You owe me the observation that made you pause. I owe you reconsideration and an account of what I decide.
+
+**Persuading me to abandon an investigation can be a successful research contribution.** The [landing decision](discourse.md#the-landing-decision) gives each of us the same opportunity to challenge a brief, whoever wrote it.
+
 ## Three connected investigations
 
 | What we investigate | A question that could change the design | Where the work lives |
