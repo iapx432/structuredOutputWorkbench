@@ -8,7 +8,7 @@ Imagine I review a proposed edit to Journey Assist. Before I apply it, someone r
 
 ```mermaid
 sequenceDiagram
-    participant P as Researcher
+    actor P as Researcher
     participant W as Workbench
     participant R as Registry
     P->>W: Preview change to journeyAssist.purpose
