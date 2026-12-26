@@ -1,3 +1,8 @@
+---
+author: Iris
+narrator: iris
+---
+
 # Installation guide
 
 ## Start at the repository root

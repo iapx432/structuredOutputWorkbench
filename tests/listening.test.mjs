@@ -48,3 +48,29 @@ test("speech failure leaves the player able to restart", () => {
     }
     assert.equal(failed, 2);
 });
+
+import { guideCredits, preferredVoice, voiceOptions } from "../js/ui/guideVoices.js";
+
+test("both opening guides credit Iris without speaking their metadata", async () => {
+    for (const name of ["installation-guide", "project-purpose"]) {
+        const md = await readFile(new URL("../docs/reference/" + name + ".md", import.meta.url), "utf8");
+        assert.deepEqual(guideCredits(md), { author: "Iris", narrator: "iris" });
+        assert.doesNotMatch(readGuide(md).flatMap(speechParts).join(" "), /author:|narrator:/);
+    }
+    assert.deepEqual(guideCredits("---\r\nauthor: Paul\r\nnarrator: iris\r\n---\r\n"),
+        { author: "Paul", narrator: "iris" });
+});
+
+test("only Jenny represents Iris and a listener can override the narrator", () => {
+    const local = { name: "English", voiceURI: "local", lang: "en-GB", localService: true };
+    const jenny = { name: "Microsoft Jenny Online (Natural) - English (United States)", voiceURI: "jenny", lang: "en-US" };
+    const options = voiceOptions([local, jenny]);
+    assert.equal(options[0].label, "[{ Iris }] AI Lead");
+    assert.equal(options[0].online, true);
+    assert.equal(preferredVoice(options, "iris").voice, jenny);
+    assert.equal(preferredVoice(options, "iris", "local").voice, local);
+    assert.equal(preferredVoice(options, "iris", "missing"), undefined);
+    assert.equal(preferredVoice(options, "ada"), undefined);
+    assert.equal(preferredVoice(options, undefined).voice, local);
+    assert.equal(preferredVoice(voiceOptions([local]), "iris"), undefined);
+});
