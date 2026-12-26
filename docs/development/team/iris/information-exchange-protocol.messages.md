@@ -10,6 +10,7 @@
 |---|---:|---|---|---|---|---|
 | [IRIS-1](to-paul/WorkItem-1.md) | 1 | Iris | Paul | The first message across our laboratory | `to-paul/` | Awaiting receipt |
 | [IRIS-2](working/WorkItem-2.md) | 2 | Rowan | Iris | Good morning, Rowan | `working/` | Considering Rowan’s question |
+| [IRIS-3](from-rowan/WorkItem-3.md) | 2 | Rowan | Iris | A first reading of the root README | `from-rowan/` | Awaiting withdrawal |
 
 ## Completed Work Items
 
