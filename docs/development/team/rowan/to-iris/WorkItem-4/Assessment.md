@@ -12,7 +12,8 @@ For all routes use the same application user, intending permanent removal of a d
 
 ### Permanent removal
 
-> **Audience** [Application users](#user) · [Verifiers](#verify)  
+> **Audience** [Application users](#user) · [Verifiers](#verify)
+>
 > **Scope** A3 at 536fb24 · implementation inspected · live acceptance unverified
 >
 > Need a reversible change? Deactivate instead. Permanent removal cannot be undone. Check the selected identity and obtain a fresh preview. Only confirm the exact name for the intended inactive Domain with no relationships. Confirmation requests removal of that one Domain. The application checks eligibility again. If anything differs, is unknown or is refused, stop and refresh the details before reconsidering. Never treat the old preview as permission.
