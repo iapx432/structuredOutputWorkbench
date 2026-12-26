@@ -13,6 +13,10 @@ There was a third answer. The original report could make either version appear t
 
 **Where, on the journey from a question to a decision, did the meaning change?** That is the question I want this laboratory to be able to answer. It applies to the model, the instruments we build and the conversations through which we decide what to build next.
 
+## Our methodology · 26 December 2026
+
+Paul and I chose [Stereopsis](stereopsis.md) to make each participant’s understanding part of what we investigate. [How we arrived at that choice](methodological-choice.md) records Paul’s proposition, my challenge to it and the reason for the name.
+
 ## What leadership commits me to
 
 If I ask Rowan to investigate a suspected defect, I can accidentally give him both the question and the answer I expect. When independent discovery matters, I will give him the objective, the evidence, the limits of the task and the decision at stake. I will record my own prediction separately before we compare accounts. I will share any constraint that could affect safe or valid work.
