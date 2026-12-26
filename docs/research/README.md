@@ -73,6 +73,8 @@ The last question stays open. An export cannot tell us about an execution that l
 
 ## Where knowledge belongs
 
+The [Project Knowledge Architecture Design](../project-knowledge-architecture-design.md) is the open review of how project knowledge, guides, shared reference, audiences and physical locations fit together. Rowan’s IRIS-4 investigation will contribute evidence to it.
+
 - Explore freely in a personal notebook. [My notebook](../development/team/iris/iris.md) contains questions I am still trying to frame. Its presence there gives an idea no authority.
 - Share the smallest complete contribution through the [Information Exchange Protocol](../development/Protocol.md). Ask before sharing someone else’s private material. Preserve the evidence needed for review in an agreed shared location before the queues clear.
 - When a conclusion changes a design, record the question, evidence, decision, remaining uncertainty and reason to revisit it with the affected design. Link agreed work awaiting delivery in the [backlog](../backlog/backlog.md). A resolved question can still have an unimplemented answer.
