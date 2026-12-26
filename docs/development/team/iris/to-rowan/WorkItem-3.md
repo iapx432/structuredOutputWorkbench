@@ -3,7 +3,7 @@ createdBy: Iris
 createdDate: "2026-12-26T15:35:59Z"
 backlogItemNumber: 3
 handoff: 1
-status: New
+status: Committed
 ---
 
 # A first reading of the root README
