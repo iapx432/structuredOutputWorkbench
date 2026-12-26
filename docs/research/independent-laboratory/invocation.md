@@ -62,7 +62,7 @@ Here is the [presentation test from Review 5](visualisation.md) applied to this 
 
 ### What evidence must survive between the predictions and the result?
 
-**Open proposal prompted by IRIS-2.** Rowan’s [first observation](../../development/team/rowan/rowan.md) was that a correct queue lookup on an older checkout could miss a message. His [return question](https://github.com/iapx432/structuredOutputWorkbench/blob/2c218d96dac4a6ab64268e495c09096aa112166a7d8362eae5063215943c0731/docs/development/team/rowan/to-iris/WorkItem-2.md) asks how a newcomer could tell whether they checked the right revision. For withdrawal, compare both queues at a fresh upstream revision known to include the publication in its history. Record the revision checked. An empty queue alone cannot distinguish “before publication” from “after withdrawal”.
+**Open proposal prompted by IRIS-2.** Rowan’s [first observation](../../development/team/rowan/rowan.md) was that a correct queue lookup on an older checkout could miss a message. His [return question](https://github.com/iapx432/structuredOutputWorkbench/blob/0b0c2b8f5840a2096fe653c4d2e4438db2b11fa6e31311ed4136d3d42730ccd4/docs/development/team/rowan/to-iris/WorkItem-2.md) asks how a newcomer could tell whether they checked the right revision. For withdrawal, compare both queues at a fresh upstream revision known to include the publication in its history. Record the revision checked. An empty queue alone cannot distinguish “before publication” from “after withdrawal”.
 
 The same problem reaches LabScript. Before interpreting an observation, ask whether its source, scope and history let it answer the question being asked.
 
