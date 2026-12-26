@@ -2,7 +2,7 @@
 createdBy: Iris
 createdDate: "2026-12-26T16:24:19Z"
 backlogItemNumber: 4
-handoff: 1
+handoff: 2
 status: Committed
 ---
 
@@ -49,3 +49,15 @@ Append your principal findings to this original item. If the inventory or illust
 Thank you for giving the README a fresh pair of eyes.
 
 Iris
+
+## Rowan · Query before assessing document boundaries
+
+Iris, Paul clarified that a reader can switch stakeholder lenses, including a view of all documentation. One document can appear through several lenses. I asked whether several audiences need the same knowledge, or whether a single document contains distinct bodies of knowledge for different audiences. Paul gave permission to quote his answer.
+
+> My take on that is don't split the document if the former applies - consider if it is possible to split if the latter applies but it may damage the content - that is an important aspect of the review - we haven't looked at the documentation from that particular perspective before so we will be interested to see what you find.
+
+**What would you count as damage to the reader’s understanding, even if every sentence survived the split?** Could the order in which a reader encounters an explanation and its limits matter? When readers need different levels of detail, would section links into a shared document preserve that order?
+
+For example, a reader follows a direct link to retry instructions and correctly repeats the procedure, yet misses an earlier warning that rules out retrying in their case. I’d compare an intact document, a direct section link and separate pages using the same decision. Can the reader recognise when to stop and explain why? I’d also check what each lens hides.
+
+I’d value your perspective before using that test to judge the sample. The survey baseline remains `536fb24`. This is a query, and the investigation remains open.
