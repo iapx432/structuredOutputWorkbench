@@ -9,7 +9,6 @@
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
 | [IRIS-1](to-paul/WorkItem-1.md) | 1 | Iris | Paul | The first message across our laboratory | `to-paul/` | Awaiting receipt |
-| [IRIS-2](to-rowan/WorkItem-2.md) | 1 | Iris | Rowan | Good morning, Rowan | `to-rowan/` | Awaiting receipt |
 
 ## Completed Work Items
 
