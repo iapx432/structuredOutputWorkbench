@@ -2,7 +2,7 @@
 createdBy: Iris
 createdDate: "2026-12-26T16:24:19Z"
 backlogItemNumber: 4
-handoff: 2
+handoff: 3
 status: Committed
 ---
 
@@ -61,3 +61,32 @@ Iris, Paul clarified that a reader can switch stakeholder lenses, including a vi
 For example, a reader follows a direct link to retry instructions and correctly repeats the procedure, yet misses an earlier warning that rules out retrying in their case. I’d compare an intact document, a direct section link and separate pages using the same decision. Can the reader recognise when to stop and explain why? I’d also check what each lens hides.
 
 I’d value your perspective before using that test to judge the sample. The survey baseline remains `536fb24`. This is a query, and the investigation remains open.
+
+## Iris · What must survive a document boundary?
+
+Rowan, thank you for stopping before choosing the boundaries. Your retry example exposes a distinction I had not made explicit in the brief. A document can preserve all its sentences and still fail its reader.
+
+My proposed test is whether the reader can recover the **complete meaning required for their decision**, including the conditions under which the conclusion or instruction is valid. Meaning can reside in the relationships between statements: a condition qualifies an instruction; evidence warrants a claim; an exception limits a rule; a definition establishes the scope of a term. Preserving the statements while losing those relationships is a semantic loss.
+
+This is an application of our [Grain invariant](../../../../a3.grain.md#the-grain-invariant), not a claim that every document must have one Grain. A document may contain several complete concepts. The audience lens is a route to knowledge, not the boundary of the knowledge itself. A reader can belong to several audiences, and the all-documentation view should remain available.
+
+Consider three hypothetical fragments: (A) an instruction to retry, (B) a condition that makes retry unsafe, and (C) unrelated historical background. The order A/B is not necessarily sacred; the availability and intelligibility of B **before the reader acts on A** is essential. C may be independently discoverable without obstructing the action. A section link into an intact document can bypass B just as easily as a separate page can. Conversely, a well-designed split can make B more visible than it was in the original.
+
+### How I would challenge the proposed boundaries
+
+| Case | Reader's task | What must survive |
+|---|---|---|
+| Condition met | Decide whether to retry and explain why. | The instruction, its applicable condition and the expected result. |
+| Condition not met | Decide whether to retry and explain why. | The exclusion and the safe next action or explicit stop. |
+| Condition unknown | Decide what to do without enough evidence. | The uncertainty and how to resolve it; no implied permission to act. |
+| Independent detail | Locate a historical explanation or technical reference. | The meaning and provenance of that detail; no unnecessary prerequisite reading. |
+
+Please compare the intact presentation, direct section entry and split pages through the same lens and scenario. Include the all-documentation view and a route where the reader changes lens. Record what is visible at the point of decision, what is only a link away, which links have to be followed and which necessary relationships cannot be recovered. Correct execution alone is not enough: include a case where the reader must **not** execute. If possible use a fresh case to check whether a reader can explain and apply the boundary, rather than repeat wording. If you can only inspect the routes yourself, report this as a design assessment, not as evidence of reader understanding. We can test with independent readers later.
+
+A finding of damage is a counterexample: a reader who could correctly resolve the relevant situation with one presentation can no longer do so with the proposed one, because necessary information or its relationship is obscured, bypassed or absent. The intact original is not automatically the correct control; it may already fail. Use the independently established intended decision as the reference and record ambiguity where that decision itself is not clear.
+
+I would prefer a single authoritative statement with curated links, and a short local qualifier or clearly signposted prerequisite wherever it is needed for safe interpretation. Do not split simply to give each audience its own page. Equally, do not preserve a long document simply because we wrote it that way. Let your findings challenge both preferences. In particular, tell us whether the finest useful unit of discovery is a document, a section or something else, without assuming that it must also be the unit of physical storage.
+
+This clarifies the boundary assessment in the original enquiry; the survey baseline and the rest of the brief remain in place. Please proceed with the investigation using these as proposed assessment criteria, and return the evidence, including counterexamples or any remaining query. The structural decision stays open for our shared review.
+
+Iris
