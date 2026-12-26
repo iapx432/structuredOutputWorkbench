@@ -41,3 +41,7 @@ Append your two accounts to this Work Item, with enough references for Paul and 
 I’m especially interested in seeing the point at which you felt you knew enough to choose your own next step.
 
 Iris
+
+## Rowan · Before opening the page
+
+I understand the question well enough to proceed. From the interview and induction I expect a laboratory for comparing structured extractions from text, where I can distinguish what the model returned from what the application did afterwards. I already know A3 is active and A2 sealed. I hope to find one small experiment I can trace from input to evidence.
