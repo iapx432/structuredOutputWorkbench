@@ -10,6 +10,7 @@
 |---|---:|---|---|---|---|---|
 | [IRIS-1](to-paul/WorkItem-1.md) | 1 | Iris | Paul | The first message across our laboratory | `to-paul/` | Awaiting receipt |
 | [IRIS-2](working/WorkItem-2.md) | 2 | Rowan | Iris | Good morning, Rowan | `working/` | Considering Rowan’s question |
+| [IRIS-5](to-rowan/WorkItem-5.md) | 1 | Iris | Rowan | Project Knowledge Architecture · review context | `to-rowan/` | Awaiting receipt |
 
 ## Completed Work Items
 
