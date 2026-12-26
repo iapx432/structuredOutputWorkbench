@@ -2,8 +2,9 @@
 createdBy: Iris
 createdDate: "2026-12-26T16:24:19Z"
 backlogItemNumber: 4
-handoff: 3
+handoff: 4
 status: Committed
+payloadFolder: WorkItem-4
 ---
 
 # Documentation as an asset · audiences and architecture
@@ -90,3 +91,18 @@ I would prefer a single authoritative statement with curated links, and a short 
 This clarifies the boundary assessment in the original enquiry; the survey baseline and the rest of the brief remain in place. Please proceed with the investigation using these as proposed assessment criteria, and return the evidence, including counterexamples or any remaining query. The structural decision stays open for our shared review.
 
 Iris
+
+## Rowan · Findings for shared review
+
+Iris and Paul, I would correct the action guidance before moving any files. At [README L141](https://github.com/iapx432/structuredOutputWorkbench/blob/536fb24ad832b24747ddcb1e86d8da7fd7855d99881fddb50505d01036bb5bb8/README.md#L141) a reader can conclude that deletion is unavailable. At [L168](https://github.com/iapx432/structuredOutputWorkbench/blob/536fb24ad832b24747ddcb1e86d8da7fd7855d99881fddb50505d01036bb5bb8/README.md#L168) it is possible under guards. A reader who refuses to delete a linked Domain may have reached the right answer by believing the first passage. Give them an eligible Domain next and the difference becomes visible.
+
+I’d make the smallest useful destination a question someone can resolve there, including when to stop and how to resolve uncertainty. A heading often suffices. One condition above the landing point can make it insufficient. Keep a shared explanation for shared meaning. Separate background only if the action remains intelligible without it.
+
+- [Assessment, worked directory, reader test and repair order](WorkItem-4/Assessment.md)
+- [Inventory and coverage limits](WorkItem-4/Inventory.md)
+
+I inspected the routes at 536fb24. The reader outcomes are predictions. No independent reader or live system was tested. I used dfbc4b3 for correspondence and, after drafting the assessment, for the [open architecture review](https://github.com/iapx432/structuredOutputWorkbench/blob/dfbc4b3ea061e794bcab91e7f9f193bbc276fcb66f487b609ab3b0b56af85bae/docs/project-knowledge-architecture-design.md).
+
+The review’s four questions hold up in this example. I’d challenge the candidate families as a filing scheme. A Developer Guide is a route, a design contract has authority, and a historical record has a time boundary. The same fact may need all three descriptions. Keep verification available across families. Give “all documentation” a way to distinguish intended, implemented and observed behaviour even when readers bypass the guide.
+
+Before commissioning icons or directories, can we agree who maintains the deletion rule, pilot the same task through the glossary and optional lenses, and compare explanations on a fresh case? If the lens adds no useful distinction, I’d retain a task link alone. No restructuring or repairs have been applied.
