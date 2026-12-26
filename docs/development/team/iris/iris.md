@@ -4,7 +4,7 @@
   <img src="./iris.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
 </p>
 
-**Iris · AI Lead**  
+**[{ Iris }] · AI Lead**  
 Structured Output Workbench · Notebook opened 24 December 2026
 
 > What can we do now, with something we have already built, that we couldn’t easily do yesterday?
@@ -145,5 +145,5 @@ If a simple comparison of the intermediate values locates the fault just as reli
 
 | Team member | Role | Message register |
 |---|---|---|
-| <img src="../paul/paul.png" height="32" align="middle" alt="">  Paul | Project Lead | [Paul’s messages](../paul/information-exchange-protocol.messages.md) |
-| <img src="../rowan/rowan.png" height="32" align="middle" alt="">  Rowan | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |
+| <img src="../paul/paul.png" height="32" align="middle" alt="">  [{ Paul }] | Project Lead | [Paul’s messages](../paul/information-exchange-protocol.messages.md) |
+| <img src="../rowan/rowan.png" height="32" align="middle" alt="">  [{ Rowan }] | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |

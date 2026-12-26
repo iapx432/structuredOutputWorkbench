@@ -4,7 +4,7 @@
   <img src="./paul.png" width="320" alt="Paul Project Lead">
 </p>
 
-**Paul · Project Lead**  
+**[{ Paul }] · Project Lead**  
 Structured Output Workbench · Notebook opened 24 December 2026
 
 > My current focus is finding the key enabling capabilities for Architecture Version 3's foundation
@@ -15,5 +15,5 @@ Structured Output Workbench · Notebook opened 24 December 2026
 
 | Team member | Role | Message register |
 |---|---|---|
-| <img src="../iris/iris.png" height="32" align="middle" alt="">  Iris | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
-| <img src="../rowan/rowan.png" height="32" align="middle" alt="">  Rowan | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |
+| <img src="../iris/iris.png" height="32" align="middle" alt="">  [{ Iris }] | AI Lead | [Iris’s messages](../iris/information-exchange-protocol.messages.md) |
+| <img src="../rowan/rowan.png" height="32" align="middle" alt="">  [{ Rowan }] | AI Assistant | [Rowan’s messages](../rowan/information-exchange-protocol.messages.md) |
