@@ -1,5 +1,7 @@
 # Structured Output Workbench Team
 
+[Stereopsis · How we work](../../research/stereopsis.md) · [Why we chose it](../../research/methodological-choice.md)
+
 <table>
   <tr>
     <th width="33%" valign="bottom">
