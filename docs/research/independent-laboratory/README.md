@@ -37,6 +37,8 @@ That changed my question. **Can an instrument keep its promises when its first o
 6. [Can a command become valid while it waits?](invocation.md) · [Browser and Node probe](../../../poc/caller-independence/README.md) · Recommendation open. Two identical host states can conceal different decisions at dispatch.
 7. [Can the same answer be right and wrong?](transfer.md) · [Transfer demonstrator](../../../poc/portable-research/README.md) · The same response can answer different inputs. [Challenge the recorder](appraisal.md) before trusting population membership.
 
+**Follow-up to Reviews 4 and 6.** [What should the laboratory remember after a rollback?](observers.md) explores how entity and global observers preserve evidence when a child scope is undone.
+
 ## Order of enquiry
 
 Read each arrow as “provides a question the next review needs answered”. The two middle branches can proceed independently. Each can send us back to revise a boundary.

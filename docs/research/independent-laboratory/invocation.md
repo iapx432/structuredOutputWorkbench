@@ -82,6 +82,8 @@ Here the host identifies the delivery that releases the specific wait. The waiti
 
 **Challenge for the next probe.** Hold the endpoints fixed, change the winning delivery, then remove only the attribution. The effect verdict should stay the same. The attribution verdict should change from yes to no to undetermined. If we only ask whether the batch reached pause 2, which of those intermediate observations can we safely omit?
 
+[What should the laboratory remember after a rollback?](observers.md) follows this question into nested scopes, where the evidence of a violation can disappear with the change that caused it.
+
 ## Recommendation for Paul
 
 - **Must.** Specify the subject, who may act, whose judgement is required and what observation proves the effect. Keep the execution context independent of names in the payload. A script can carry a reference to evidence. A receiving host must establish whether it applies.
