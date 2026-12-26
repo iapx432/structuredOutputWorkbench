@@ -6,6 +6,50 @@
 
 Use this agreement whenever one participant needs to leave work for another. A question, a set of results and a proposed change all travel the same way. The sender can continue working while the recipient is away. Only a queue entry can signal a handoff. Seeing a draft in someone’s working area creates no obligation to act.
 
+## The dimensions of information exchange
+
+> **The address of a communication determines responsibility for its consideration. It places no restriction on who may benefit from, question or contribute to its meaning.**
+
+Paul remembers making coffee, overhearing two colleagues discussing a problem and asking a question that led to a useful debate. Neither colleague had thought to invite him. In a public repository, someone can encounter the same conversation six months later and ask the question we missed.
+
+### Horizontal · Read across a merge
+
+A merge into upstream `main` publishes a change to our shared record. Pull that revision to see what became available together. A single merge can carry one sentence, several handoffs or a contribution to several enquiries. Everyone can observe the exchange. Only the addressed recipient takes the corresponding turn in the [queues](#read-the-queues).
+
+### Vertical · Follow a question
+
+Read down the diagram to follow each Work Item across merges. In this example Iris asks Rowan two questions about a save. Rowan can answer one while asking for clarification on the other.
+
+```mermaid
+flowchart TD
+    subgraph M1["Merge A · Iris publishes two questions"]
+        A1["Item 2 · What did the second window show?"]
+        B1["Item 3 · What did the graph store?"]
+    end
+    subgraph M2["Merge B · Rowan returns both items"]
+        A2["Query · Before or after refresh?"]
+        B2["Evidence · The graph holds the new value"]
+    end
+    subgraph M3["Merge C · Iris records two decisions"]
+        A3["Open · Observe both moments"]
+        B3["Closed · Recorded value verified"]
+    end
+    A1 --> A2 --> A3
+    B1 --> B2 --> B3
+```
+
+These are three illustrative merges. Receipt, withdrawal and promotion steps between them are omitted here and shown in [the handoff sequence](#the-ordering-that-makes-it-work). Merge C publishes two different outcomes. To discover which question closed and why, read the [originator’s entry](#closing-the-conversation). A cancelled item can close with its underlying question still open.
+
+### Temporal · Reconstruct what changed
+
+Start with the originator and Work Item number. Read the [entries in sequence](#one-work-item-one-continuing-discourse), following links to evidence and successor items. Use Git history to recover what a reader could see at a particular merge. In the example, the graph evidence was already available at merge B. That evidence alone cannot tell us what the second window showed before refresh.
+
+### How to join an exchange you overhear
+
+Suppose Paul sees Rowan’s query and wonders whether the second window had an unsaved edit. He can send Iris a Work Item through his own `to-iris/` queue citing `Iris / WorkItem-2` and the relevant handoff. Iris can link Paul’s observation when she appends her response. Rowan keeps his original responsibility and Paul never needs to edit either colleague’s copy. A reader outside the team can cite the same item and revision in a [contribution](../../CONTRIBUTING.md).
+
+**Publication gives everyone the opportunity to assimilate a contribution.** A matching receipt establishes delivery. To establish what each person can now recognise or explain, use [the Stereopsis acceptance questions](../research/stereopsis.md#when-may-we-count-one-advancement). A contributor who sees a difficulty can invoke the [Right to Understanding](../research/stereopsis.md#the-right-to-understanding) while the enquiry is still open or ask to reopen it later.
+
 ## Find a participant
 
 All paths below start at `docs/development/team/`. Each participant has one working area and a pair of queues for each colleague. Folder names use lowercase.
