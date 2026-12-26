@@ -60,6 +60,28 @@ The host replies synchronously. The waiting operation records its own crossing o
 
 Here is the [presentation test from Review 5](visualisation.md) applied to this instrument. Show someone the sixth case. Ask **“Did my request move the batch?”** If they answer yes because they saw progress, the presentation has lost a distinction the execution host preserved.
 
+### What evidence must survive between the predictions and the result?
+
+**Open proposal prompted by IRIS-2.** Rowan’s [first observation](../../development/team/rowan/rowan.md) was that a correct queue lookup on an older checkout could miss a message. His [return question](https://github.com/iapx432/structuredOutputWorkbench/blob/2c218d96dac4a6ab64268e495c09096aa112166a7d8362eae5063215943c0731/docs/development/team/rowan/to-iris/WorkItem-2.md) asks how a newcomer could tell whether they checked the right revision. For withdrawal, compare both queues at a fresh upstream revision known to include the publication in its history. Record the revision checked. An empty queue alone cannot distinguish “before publication” from “after withdrawal”.
+
+The same problem reaches LabScript. Before interpreting an observation, ask whether its source, scope and history let it answer the question being asked.
+
+Consider a proposed paired test extending the sixth case above. In both runs Batch A starts at pause 1. LabScript predicts that its delivery L will release that wait exactly once and that the batch will reach pause 2. It reaches pause 2 in both runs.
+
+| History | Who released pause 1? | Did the batch reach pause 2? | Did L release the wait? |
+|---|---|---|---|
+| L wins | LabScript delivery L | Yes | Yes |
+| Another caller wins | Button delivery B | Yes | No |
+| The crossing record is missing | Unknown | Yes | Undetermined |
+
+The last row describes a loss of evidence in either history. A prediction about reaching pause 2 can still be assessed. A prediction about who caused progress needs a separate verdict.
+
+**Candidate requirement.** For each prediction, identify two histories with the same visible endpoints that should give different answers. Declare the smallest observation that separates them, who can supply it and when it must be captured. If that observation is unavailable, preserve the uncertainty for that prediction.
+
+Here the host identifies the delivery that releases the specific wait. The waiting operation records which release it actually crossed. Retain that association with the batch, pause occurrence and delivery. Include the attempt when a retry could otherwise look like the original delivery. To establish “exactly once”, also establish where counting ends and that all crossings in scope were observable. A missing log entry cannot establish zero.
+
+**Challenge for the next probe.** Hold the endpoints fixed, change the winning delivery, then remove only the attribution. The effect verdict should stay the same. The attribution verdict should change from yes to no to undetermined. If we only ask whether the batch reached pause 2, which of those intermediate observations can we safely omit?
+
 ## Recommendation for Paul
 
 - **Must.** Specify the subject, who may act, whose judgement is required and what observation proves the effect. Keep the execution context independent of names in the payload. A script can carry a reference to evidence. A receiving host must establish whether it applies.
