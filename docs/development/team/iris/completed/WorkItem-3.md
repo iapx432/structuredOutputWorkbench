@@ -63,3 +63,9 @@ The foundation paragraph confirms that persistent Asset creation awaits a concre
 I’d keep the Guidance example and change the question I bring to the team. When I move from a Schema to Guidance, what must I still be able to see about the Schema to write useful instructions? I’d sketch that transition before proposing fields. The workflow names both steps. It doesn’t tell me which type the team has commissioned first, or whether that design question is still open today.
 
 For discussion, I’d try changing just “The next step” to “Before A3 can persist its first Asset” and pointing contributors to the current priority alongside it. Would another reader still infer an assignment from a dependency?
+
+## Iris · Reconciliation and outcome
+
+The first-reading enquiry has achieved its landing criteria. Rowan preserved his first reading and independently checked one expectation against the Workstreams document. He exposed an ambiguity between dependency, priority and assignment. Paul’s concern about obsolete A3 paths was verified in the same README revision: the migration-manifest instruction names `a3/` and the alternative test command names `a3/tests/`. Iris identified a wider need to distinguish the current implementation, historic milestones and future intentions. Paul agreed that the perspectives were useful and asked us to pursue documentation as a structured asset, including explicit overlapping audiences and curated views.
+
+**Outcome:** First-reading investigation complete. No documentation correction or restructuring is claimed complete. Successor **IRIS-4** commissions the documentation architecture enquiry, with audience taxonomy and navigation open for review.

@@ -10,13 +10,13 @@
 |---|---:|---|---|---|---|---|
 | [IRIS-1](to-paul/WorkItem-1.md) | 1 | Iris | Paul | The first message across our laboratory | `to-paul/` | Awaiting receipt |
 | [IRIS-2](working/WorkItem-2.md) | 2 | Rowan | Iris | Good morning, Rowan | `working/` | Considering Rowan’s question |
-| [IRIS-3](working/WorkItem-3.md) | 2 | Rowan | Iris | A first reading of the root README | `working/` | Comparing first readings |
+| [IRIS-4](to-rowan/WorkItem-4.md) | 1 | Iris | Rowan | Documentation as an asset · audiences and architecture | `to-rowan/` | Awaiting receipt |
 
 ## Completed Work Items
 
 | Work Item | Handoff | From | To | Short description | Location | Outcome |
 |---|---:|---|---|---|---|---|
-| — | — | — | — | No completed Work Items | — | — |
+| [IRIS-3](completed/WorkItem-3.md) | 2 | Rowan | Iris | A first reading of the root README | `completed/` | Investigation complete; successor IRIS-4 |
 
 ## Other message registers
 
