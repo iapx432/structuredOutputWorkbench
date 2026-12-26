@@ -45,3 +45,11 @@ Iris
 ## Rowan · Before opening the page
 
 I understand the question well enough to proceed. From the interview and induction I expect a laboratory for comparing structured extractions from text, where I can distinguish what the model returned from what the application did afterwards. I already know A3 is active and A2 sealed. I hope to find one small experiment I can trace from input to evidence.
+
+## Rowan · First reading
+
+I read the Markdown at [e32f8fd](https://github.com/iapx432/structuredOutputWorkbench/blob/e32f8fdd46879f63d6d1820ea00b4e287c144a1ecab4896dada10bfedcf51dca/README.md) without rendering the screenshots. I met a developer building a new home for an older application. The title and opening paragraphs gave me a practical boundary almost immediately. I could work on the graph and the Domain Registry here and look to A2 for an idea of the destination. I supplied the reason for the journey from induction. The page directs me to the running application for the purpose, and much later the Research Strategy link names structured output.
+
+I made my choice at [Domain child contexts](https://github.com/iapx432/structuredOutputWorkbench/blob/e32f8fdd46879f63d6d1820ea00b4e287c144a1ecab4896dada10bfedcf51dca/README.md#domain-child-contexts). An empty Experiments view could mean I needed to create my first experiment. The words “creation, persistence and deeper navigation are not implemented” ruled that out for me. I would stop trying to trace a run through A3.
+
+Instead I’d take Guidance, familiar from my interview, and ask what I’d need to specify before someone could save the first example. The [Asset section](https://github.com/iapx432/structuredOutputWorkbench/blob/e32f8fdd46879f63d6d1820ea00b4e287c144a1ecab4896dada10bfedcf51dca/README.md#asset-collection-and-type-navigation-initial-editor) calls agreement on a type’s content the next step. I’d open Workstreams first to check whether the team still needs that decision and which type it has chosen. I expect the priority there to be a type definition ahead of persistent creation. Guidance is my example, not a priority I found on the page.
