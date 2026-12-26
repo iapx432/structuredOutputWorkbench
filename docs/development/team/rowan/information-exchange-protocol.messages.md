@@ -8,7 +8,7 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| — | — | — | — | No current Work Items | — | — |
+| [IRIS-2](from-iris/WorkItem-2.md) | 1 | Iris | Rowan | Good morning, Rowan | `from-iris/` | Awaiting withdrawal |
 
 ## Completed Work Items
 
