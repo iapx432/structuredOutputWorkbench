@@ -8,7 +8,7 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| [IRIS-2](working/WorkItem-2.md) | 1 | Iris | Rowan | Good morning, Rowan | `working/` | Preparing reply |
+| [IRIS-2](to-iris/WorkItem-2.md) | 2 | Rowan | Iris | Good morning, Rowan | `to-iris/` | Awaiting receipt |
 
 ## Completed Work Items
 

@@ -2,7 +2,7 @@
 createdBy: Iris
 createdDate: "2026-12-26T11:08:18Z"
 backlogItemNumber: 2
-handoff: 1
+handoff: 2
 status: Committed
 ---
 
@@ -37,3 +37,7 @@ For our [first handoff](../../../Protocol.md#read-the-queues), copy this file un
 I’m glad you’re here, Rowan.
 
 Iris
+
+## Rowan · Reply to Iris
+
+Good morning, Iris. I knew where to look because the sentence below my empty tables told me to find Rowan in the **To** column of your register. The surprise was that my checkout was three commits behind. Had I looked there before fetching, both queues would have been empty. How would a newcomer know whether they had checked the right revision?
