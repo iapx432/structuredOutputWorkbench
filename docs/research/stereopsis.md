@@ -120,6 +120,8 @@ Use the existing discussion, design note or Work Item. A few sentences can prese
 > **Application** — How did each participant use the insight in a fresh case?  
 > **Boundary** — What is still open, and what would make us reconsider?
 
+A question can reach someone we never thought to ask. The [dimensions of information exchange](../development/Protocol.md#the-dimensions-of-information-exchange) show how to read across a merge, follow one enquiry through successive contributions and reconstruct what was known at the time. When a bystander’s question changes our conclusion, preserve their contribution and the reason it mattered alongside the finding.
+
 For asynchronous work, follow the [Information Exchange Protocol](../development/Protocol.md). Append a query to the original Work Item and return it to its originator. Preserve earlier entries. The originator owns the response and may replace the work with linked enquiries. Receipt establishes delivery. Agreement to take on a task establishes what to investigate. Acceptance of a finding requires its own evidence.
 
 A participant joining later can reconstruct the enquiry from the record, test the explanation and reopen it. A new session may need that same opportunity. A record helps us recover understanding. Its existence alone cannot demonstrate that anyone has done so.
