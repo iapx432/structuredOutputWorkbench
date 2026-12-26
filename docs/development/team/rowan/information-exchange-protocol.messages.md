@@ -8,7 +8,7 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| — | — | — | — | No current Work Items | — | — |
+| [IRIS-3](from-iris/WorkItem-3.md) | 1 | Iris | Rowan | A first reading of the root README | `from-iris/` | Awaiting withdrawal |
 
 ## Completed Work Items
 
