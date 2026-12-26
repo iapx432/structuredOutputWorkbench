@@ -3,7 +3,7 @@
 [Research Strategy](../README.md) · [Investigation backlog](../investigations.md) · [First evidence](first-evidence.md)
 
 **IRIS-9 · Architectural research initiative · Iris, Lead AI Collaborator · 25 December 2026**  
-Review framework proposed for discussion. No runtime, scripting language or deployment architecture has been selected.
+[Joint appraisal · Whose result is it?](appraisal.md) · Seven investigations complete. Decisions open. No runtime, scripting language or deployment architecture has been selected.
 
 > If we removed the entire UI tomorrow, how much of the laboratory would still work?
 
@@ -35,6 +35,7 @@ That changed my question. **Can an instrument keep its promises when its first o
 4. [What has to stay true until commit?](change-resolution.md) · [Change probe](../../../poc/change-resolution/README.md) · Investigation complete, recommendation open. A read-only dependency can invalidate a write. A stale view can still receive a valid receipt.
 5. [What survives a smaller view?](visualisation.md) · [Browser demonstrator](../../../poc/instrument-detail/README.md) · Reader assessment open. Equal observation counts conceal opposite rankings by failure rate and number of failed tests.
 6. [Can a command become valid while it waits?](invocation.md) · [Browser and Node probe](../../../poc/caller-independence/README.md) · Recommendation open. Two identical host states can conceal different decisions at dispatch.
+7. [Can the same answer be right and wrong?](transfer.md) · [Transfer demonstrator](../../../poc/portable-research/README.md) · The same response can answer different inputs. [Challenge the recorder](appraisal.md) before trusting population membership.
 
 ## Order of enquiry
 
@@ -62,8 +63,6 @@ flowchart TD
 | 5 | Visualisation | Resize, replace and remove a view. Record what happened to the evidence, the active selection and any unfinished edit. |
 | 6 | Capability invocation, LabScript and headless operation | Compare a button, a direct call and a simulated script on the same fixture. Record differences in authority, timing, outcome and evidence. |
 | 7 | Portable Research | Give another investigator the same friendly names with a different baseline. Can they detect the substitution before acting and reproduce the intended conditions once corrected? |
-
-**Review 7 · [Can the same answer be right and wrong?](transfer.md)** · [Transfer demonstrator](../../../poc/portable-research/README.md) · Includes a worked appraisal for a new instrument across all seven reviews.
 
 ## How to conduct a review
 
