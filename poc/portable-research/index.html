@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What travelled? · Independent Laboratory</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;color:#edf1fa;background:#12151b;--line:#394658;--blue:#a7c9ff}
+body{max-width:1040px;margin:28px auto;padding:0 18px}
+header,article{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--blue)}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;margin:24px 0 2px}
+p{margin:0 0 18px;color:#c1cbdb}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section{background:#1d232e;border:1px solid var(--line);border-radius:12px;padding:20px}
+label,small,footer{font-size:14px;color:#bbc9dc}
+label{font-weight:600}
+button,select{font:inherit;background:#121922;color:inherit;border:1px solid #586c89;border-radius:6px;padding:8px;cursor:pointer}
+select{width:100%;margin:8px 0 14px}
+button{background:#2a4162;font-size:14px}
+button:hover{background:#3c5980}
+article{margin:20px 0;align-items:center}
+div{overflow-wrap:anywhere}
+h2{font-size:18px;color:var(--blue);margin:10px 0}
+h3{font-size:14px;color:#afc1d8;margin:14px 0 5px}
+.warn{color:#ffcd83}
+.good{color:#95e3be}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 3px;text-align:left;border-bottom:1px solid var(--line)}
+summary,a{color:var(--blue);cursor:pointer}
+details,footer{margin-top:18px}
+pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:800px){main{grid-template-columns:1fr}section{padding:12px}table{font-size:13px}}
+</style>
+<header><b>Independent Laboratory　/　IRIS-9</b><small>Review 7 · Synthetic evidence</small></header>
+<h1>What travelled with the experiment?</h1>
+<p>How many distinct outlier Unit Test revisions failed? Which ones?</p>
+<details><summary>Inspect the sender’s request</summary><pre id="request"></pre></details>
+<article>
+<button id="match">Same name</button>
+<button id="count">Same count</button>
+<button id="output">Same responses</button>
+<small>Each choice runs a fresh local simulation.</small>
+</article>
+<main></main>
+<footer>Only matching conditions qualify for a verdict. Expand a receipt to inspect the actual inputs and observations. No model or database is contacted.</footer>
+<script type="module">
+import { cases, run } from "./exchange.mjs";
+const request = await (await fetch("./request.json")).json();
+const json = value => JSON.stringify(value, null, 2);
+document.querySelector("#request").textContent = json(request);
+function add(parent, tag, text, style = "") {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    el.className = style;
+    parent.append(el);
+    return el;
+}
+function table(parent, headings, rows) {
+    const el = add(parent, "table", "");
+    const head = el.createTHead().insertRow();
+    headings.forEach(h => add(head, "th", h));
+    for (const row of rows) {
+        const tr = (el.tBodies[0] || el.createTBody()).insertRow();
+        for (const value of row) tr.insertCell().textContent = value;
+    }
+}
+function panel(name) {
+    const root = add(document.querySelector("main"), "section", "");
+    const label = add(root, "label", name);
+    const choice = add(label, "select", "");
+    for (const [key, title] of Object.entries(cases)) choice.add(new Option(title, key));
+    const body = add(root, "div", "");
+    body.setAttribute("aria-live","polite");
+    function draw(key) {
+        choice.value = key;
+        body.replaceChildren();
+        const r = run(request, key);
+        add(body, "small", r.resolved.baseline.name);
+        add(body, "h2", r.status, r.result ? "good" : "warn");
+        if (!r.record) for (const delta of r.changes) {
+            add(body, "h3", delta.path + " · " + delta.reason);
+            add(body, "div", "Expected · " + delta.expected);
+            add(body, "div", (r.record ? "Consumed · " : "Resolved · ") + (delta.found ?? "Unknown"), "warn");
+        }
+        if (!r.record) {
+            add(body, "p", "No execution record created.");
+            return;
+        }
+        add(body, "h3", "Actual input");
+        add(body, "div", r.record.conditions.text.value, r.changes.length ? "warn" : "");
+        add(body, "small", "Requested · " + request.conditions.text.value);
+        add(body, "h3", "Returned observations");
+        table(body, ["Run","Destination","Arrival","Departure"], r.record.observations.map(o =>
+            [o.repeat, o.output.destination, o.output.arrival, Object.hasOwn(o.output,"departure") ? String(o.output.departure) : "Missing"]));
+        if (r.result) {
+            const { failed, evaluated, rows } = r.result;
+            add(body, "h2", failed + " of " + evaluated + " evaluated tests failed");
+            table(body, ["Test","Verdict","Failed runs","Missing"], rows.map(t =>
+                [t.id,t.verdict,t.failed.join(", ") || "—",t.missing.join(", ") || "—"]));
+        } else {
+            add(body, "h2", "Verdict withheld", "warn");
+            add(body, "div", "The response fits the altered input. It cannot answer the original question.");
+        }
+        const details = add(body,"details","");
+        add(details, "summary", "Inspect the receipt");
+        add(details, "pre", json(r.record));
+        const link = add(body,"a","Save receipt");
+        link.download = key + ".json";
+        link.href = "data:application/json;charset=utf-8," + encodeURIComponent(json(r.record));
+    }
+    choice.onchange = () => draw(choice.value);
+    return draw;
+}
+const left = panel("Trial A"), right = panel("Trial B");
+document.querySelector("#match").onclick = () => { left("substitute"); right("correct"); };
+document.querySelector("#count").onclick = () => { left("correct"); right("different"); };
+document.querySelector("#output").onclick = () => { left("variation"); right("drift"); };
+document.querySelector("#match").click();
+</script>
+</html>
