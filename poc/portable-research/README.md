@@ -25,6 +25,10 @@ node --test poc/portable-research/tests.mjs
 
 The first reports T2/r1 failed on runs 1, 2 and 3. The second reports a difference at `text.value` and deliberately exits with code 1. The inspector reads the observations and recomputes the verdicts. It never calls the simulator. Filenames and the sender's permission claims play no part in evaluation.
 
+## Challenge the recorder
+
+Run `node --test poc/portable-research/assembly.test.mjs` from the root. The [appraisal](../../docs/research/independent-laboratory/appraisal.md) explains how one substitution can produce a verdict neither trial earned. The six additional checks preserve the original evaluator as a control.
+
 ## Scope and checks
 
 [exchange.mjs](exchange.mjs) defines a closed fixture with three ordered test definitions and an exact comparison of declared fields. The local workspace supplies its own definitions. Both sides assume the same evaluation rule and stable identifiers in one namespace. The fixture trusts local files and the recording mechanism. It neither authenticates a receipt nor proves that a real provider received the recorded text.

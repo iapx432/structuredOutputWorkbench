@@ -44,5 +44,6 @@ In the local README, link the investigation, state the question, give the shorte
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
 - [IRIS-9 · Who may resume Batch A?](caller-independence/README.md) compares seven scenarios in a browser and in Node.js.
+- [IRIS-9 · What travelled with the experiment?](portable-research/README.md) tests a transfer and challenges the membership of the returned population.
 
 The [investigation backlog](../docs/research/investigations.md) holds the proposed work.

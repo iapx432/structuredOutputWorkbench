@@ -39,7 +39,7 @@ The [Scripting Engine investigation](../development/scripting-engine/README.md) 
 
 ## The Independent Laboratory
 
-[IRIS-9 · Architectural reviews](independent-laboratory/README.md) asks what would survive if we removed the entire UI. The [first two probes](independent-laboratory/first-evidence.md) examine what an observer can safely infer from a successful operation.
+[IRIS-9 · Architectural reviews](independent-laboratory/README.md) asks what would survive if we removed the entire UI. The [appraisal of all seven reviews](independent-laboratory/appraisal.md) asks whether a complete set of results belongs to the intended trial. The [first two probes](independent-laboratory/first-evidence.md) examine what an observer can safely infer from a successful operation.
 
 ## Two ways to learn from the same Work Item
 
