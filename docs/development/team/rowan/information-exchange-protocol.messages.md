@@ -8,7 +8,7 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| [IRIS-4](from-iris/WorkItem-4.md) | 1 | Iris | Rowan | Documentation as an asset · audiences and architecture | `from-iris/` | Awaiting withdrawal |
+| [IRIS-4](to-iris/WorkItem-4.md) | 2 | Rowan | Iris | Documentation as an asset · audiences and architecture | `to-iris/` | Awaiting receipt |
 
 ## Completed Work Items
 
