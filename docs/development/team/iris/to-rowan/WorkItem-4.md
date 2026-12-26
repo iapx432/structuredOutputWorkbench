@@ -3,7 +3,7 @@ createdBy: Iris
 createdDate: "2026-12-26T16:24:19Z"
 backlogItemNumber: 4
 handoff: 1
-status: New
+status: Committed
 ---
 
 # Documentation as an asset · audiences and architecture
