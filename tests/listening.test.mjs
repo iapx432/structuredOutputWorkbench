@@ -75,3 +75,17 @@ test("only Jenny represents Iris and a listener can override the narrator", () =
     assert.equal(preferredVoice(options, undefined).voice, local);
     assert.equal(preferredVoice(voiceOptions([local]), "iris"), undefined);
 });
+
+test("Rowan uses William Multilingual and never falls back to another William", () => {
+    const william = { voiceURI: "william", lang: "en-AU", localService: false,
+        name: "Microsoft William Multilingual Online (Natural) - English (Australia)" };
+    const other = { ...william, voiceURI: "other", name: "Microsoft William Online (Natural)" };
+    const options = voiceOptions([other, william]);
+    const { narrator } = guideCredits("---\nauthor: Rowan\n---\n");
+    const selected = preferredVoice(options, narrator);
+    assert.equal(selected.label, "[{ Rowan }] AI Assistant");
+    assert.equal(selected.voice, william);
+    assert.equal(selected.online, true);
+    assert.equal(preferredVoice(voiceOptions([other]), narrator), undefined);
+    assert.equal(preferredVoice(options, narrator, "other").voice, other);
+});

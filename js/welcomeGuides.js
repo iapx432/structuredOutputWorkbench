@@ -41,10 +41,21 @@ const stop = find(".listen-stop");
 const blocks = find(".listen-passages");
 let guide, index, voices = [], state = "Ready";
 
-const preferenceKey = "structuredOutputWorkbenchA3.guideVoice";
-let override;
-try { override = localStorage.getItem(preferenceKey); }
-catch { /* Keep preferences in memory when storage is unavailable. */ }
+// Keep the original preference for unattributed documents. A voice audition
+// there must not silently replace either notebook's narrator.
+const overrides = new Map();
+function preferenceKey() {
+    const base = "structuredOutputWorkbenchA3.guideVoice";
+    return guide?.narrator ? base + "." + guide.narrator : base;
+}
+function voiceOverride() {
+    const key = preferenceKey();
+    if (!overrides.has(key)) {
+        try { overrides.set(key, localStorage.getItem(key)); }
+        catch { /* Storage is optional. */ }
+    }
+    return overrides.get(key);
+}
 const approved = new Set();
 const selectedVoice = () => voices.find(o => o.voice.voiceURI === choices.value);
 
@@ -52,7 +63,7 @@ function refreshVoices() {
     // Never change the speaker partway through an utterance or Play all.
     if (state === "Playing" || state === "Paused") return;
     voices = voiceOptions(speaker ? synth.getVoices() : []);
-    const preferred = preferredVoice(voices, guide?.narrator, override);
+    const preferred = preferredVoice(voices, guide?.narrator, voiceOverride());
     choices.replaceChildren(...voices.map(({ label, voice }) => new Option(label, voice.voiceURI)));
     if (!preferred) choices.prepend(new Option("Choose a voice", ""));
     choices.value = preferred?.voice.voiceURI ?? "";
@@ -189,10 +200,12 @@ pause.onclick = () => {
 stop.onclick = () => { speaker.stop(); update("Stopped"); };
 find(".listen-close").onclick = () => { guide.button.focus(); close(); };
 choices.onchange = () => {
-    override = selectedVoice()?.narrator === guide.narrator && guide.narrator ? null : choices.value;
+    const key = preferenceKey();
+    const override = selectedVoice()?.narrator === guide.narrator && guide.narrator ? null : choices.value;
+    overrides.set(key, override);
     try {
-        if (override) localStorage.setItem(preferenceKey, override);
-        else localStorage.removeItem(preferenceKey);
+        if (override) localStorage.setItem(key, override);
+        else localStorage.removeItem(key);
     } catch { /* The current selection still works. */ }
     update("Ready");
 };
