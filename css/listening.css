@@ -51,6 +51,11 @@
 .listen-count { display: none; flex: 1; font-size: 12px; color: var(--accent); white-space: nowrap; }
 .listen-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .listen-passages { max-height: 76px; overflow: auto; }
+/* Four rows of 16px plus three 4px gaps. Keep full-size targets for touch. */
+@media (pointer: fine) {
+    .listen-passages { row-gap: 4px; }
+    .listen-passages .button { min-height: 16px; padding-block: 0; line-height: 1.15; }
+}
 .listen-content .listen-text {
     flex: 1 0 4em;
     white-space: pre-line;
