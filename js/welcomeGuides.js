@@ -75,7 +75,7 @@ function update(status) {
     toggle.setAttribute("aria-label", label);
     toggle.dataset.action = action;
     find(".listen-count").textContent = (index + 1) + " / " + guide.parts.length + " · " + state;
-    const note = option?.online ? "Online voice · Guide text may be sent to a speech service." : "";
+    const note = option?.online ? "Online voice · Document text may be sent to a speech service." : "";
     find(".listen-note").textContent = note;
     choices.title = option?.voice.name ?? "";
     const message = !voices.length ? "No English speech available. Read the transcript above."
@@ -88,7 +88,8 @@ function select(i, explicitRun = false) {
     speaker?.stop();
     index = i;
     const part = guide.parts[i];
-    find(".listen-title").textContent = guide.button.textContent + " · " + part.title;
+    find(".listen-title").textContent = guide.button.textContent === part.title
+        ? part.title : guide.button.textContent + " · " + part.title;
     const transcript = find(".listen-text");
     transcript.textContent = part.text;
     transcript.scrollTop = 0;
@@ -106,7 +107,7 @@ function select(i, explicitRun = false) {
     }, () => update("Speech interrupted. Try Run or choose another voice."));
 }
 
-function close() {
+export function close() {
     speaker?.stop();
     panel.hidden = true;
     if (guide) guide.button.removeAttribute("title");
@@ -152,7 +153,7 @@ toggle.onclick = () => {
     else run.click();
 };
 
-function open(next) {
+export function open(next) {
     if (guide?.button === next.button) {
         resizeToStep(3);
         return;
@@ -160,6 +161,7 @@ function open(next) {
     panel.style.width = panel.style.height = "";
     close();
     guide = next;
+    if (guide.confirmOnline) approved.clear();
     refreshVoices();
     if (guide.author) find(".listen-title").title = "Written by " + guide.author;
     else find(".listen-title").removeAttribute("title");
