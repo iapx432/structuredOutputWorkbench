@@ -9,7 +9,8 @@ export function guideCredits(markdown) {
 
 // Only bind identities for which the team has chosen a specific voice.
 const profiles = [
-    { id: "iris", label: "[{ Iris }] AI Lead", match: /^Microsoft Jenny Online \(Natural\)(?:$| - English\b)/i }
+    { id: "iris", label: "[{ Iris }] AI Lead", match: /^Microsoft Jenny Online \(Natural\)(?:$| - English\b)/i },
+    { id: "rowan", label: "[{ Rowan }] AI Assistant", match: /^Microsoft William Multilingual Online \(Natural\)(?:$| - English\b)/i }
 ];
 
 export function voiceOptions(voices) {

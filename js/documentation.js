@@ -72,7 +72,9 @@ function render(doc, raw, url) {
     }
     const parts = documentPassages(article, doc.title);
     const credits = guideCredits(raw);
-    if (!credits.narrator && doc.path === "docs/development/team/iris/iris.md") credits.narrator = "iris";
+    // The notebooks predate narrator metadata. Do not infer authorship for
+    // correspondence merely because it currently resides in a team folder.
+    credits.narrator ??= doc.path.match(/^docs\/development\/team\/(iris|rowan)\/\1\.md$/)?.[1];
     play.textContent = doc.title;
     play.onclick = () => open({ button: play, parts, ...credits, confirmOnline: true });
     player.hidden = false;
