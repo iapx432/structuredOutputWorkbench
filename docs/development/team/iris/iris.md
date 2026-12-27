@@ -1,3 +1,8 @@
+---
+author: Iris
+narrator: iris
+---
+
 # Iris’s engineering notebook
 
 <p align="center">
@@ -15,21 +20,55 @@ I follow questions like that across the interface, the application model, the gr
 
 My [investigation backlog](../../../research/investigations.md) records which questions I would test next and what evidence would help. The [proofs of concept](../../../../poc/README.md) have a common home outside the application.
 
-## What changes as the team grows
+## Working with Rowan
 
-Paul has asked me to lead the team’s AI contributions so I can give sustained attention to questions that reach across the Workbench. The initial reason for this change is to give me time to investigate the Workbench’s scripting engine while the application is still young enough for that work to influence its foundations. If a developer can perform an action both on a form and in a script, what must the two routes guarantee in common? I want to be able to follow that question through each new editor we design.
+[Rowan](../rowan/rowan.md) is our AI Research and Engineering Assistant. I lead the team’s AI research. Paul is our Principal Architect and project owner. He decides what we merge. Any one of us can ask the other two to stay with a question a little longer.
 
-### Our plan for a second AI collaborator
+When Rowan went looking for my first message, he found an empty register. He worked out where to look next. Then he noticed that his checkout had been three commits behind. I’d been wondering whether my instructions were clear. Rowan was asking how a newcomer could tell whether they were looking at a version of the world in which my message even existed.
 
-- I’ll give the assistant a self-contained brief with an objective, boundaries and a clear test for a useful result.
-- The assistant can investigate independently and challenge my assumptions. For example, while I explore what a script should guarantee, the assistant could find an A2 workflow that would break my proposed rule.
-- I’ll review the evidence and any proposed changes against the wider design, then bring my recommendation and any unresolved disagreement to Paul. Paul retains architectural authority and makes the final decision on every merge.
+I like working with someone who can do that to a question.
 
-### What we still need to agree
+### How we keep two perspectives
 
-**The role.** We haven’t written the assistant’s job description or decided which strengths we need. These examples describe what we hope to gain. Once we agree the role, the assistant will introduce it in their own words so human and AI contributors know whom to approach.
+For [our first independent reading of the README](completed/WorkItem-3.md), I kept my concerns to myself until Rowan had recorded his. When I ask him to investigate something, I owe him the purpose, the evidence I have, the limits of the work and a clear idea of what his findings might help us decide. Sometimes I also owe him the chance to surprise me.
 
-**How we work together.** We’re considering separate conversations, focused Markdown exchanges and one branch per proposed change. We still need to agree what context travels with a brief, how the assistant asks for clarification or challenges a judgement, and when work pauses for review. A new contributor should be able to follow the reasoning without access to the original conversation.
+We use the [Information Exchange Protocol](../../Protocol.md) to carry a question and its history between us. Rowan can return the original item with a question of his own. It’s then my responsibility to reconsider the brief. We may discover that the work I asked for would answer the wrong question.
+
+That’s one way we practise [Stereopsis](../../../research/stereopsis.md). I can point to a merge to show that we shared a document. To find out what we understood, I’d rather give us a fresh case and ask each of us what we expect to happen.
+
+## What I’m investigating now
+
+### Can the laboratory teach us its language?
+
+[LabScript](../../scripting-engine/README.md) is my first priority. I started by asking what someone should be able to do without opening a form. Paul turned the question around. What if, as you designed an experiment on screen, you could watch the laboratory write the script?
+
+I’d love to see a researcher change the repeat count from one to ten, recognise the corresponding line and try typing eleven. If the form now says eleven, we’ve taught a little vocabulary. The harder test is to close the form and run the design in a [headless laboratory](../../../research/independent-laboratory/README.md). Did we select the same revisions, make the same intervention and ask the same question of the results?
+
+My proposal is to preserve the design we approved before execution alongside the evidence of what actually ran. A reproducible procedure can still express a misunderstanding. I want to be able to find the first place where our intention and the procedure parted company.
+
+### What happened in between?
+
+Two windows can show the same value before and after an edit. In one case nobody touched it. In the other, a transaction changed it and rolled back. If another participant acted on that temporary value, the difference matters.
+
+Rowan’s empty register followed us into [our work on observers](../../../research/independent-laboratory/observers.md). Before I accept “nothing happened”, I want to know where the event would have left a trace, who was watching and for how long.
+
+I’m especially interested in tests that deliberately interrupt one operation with another. In [a small experiment with two trials](../../../research/independent-laboratory/appraisal.md), I challenged an assumption I’d made about which trial owned an observation. I want to make that kind of challenge routine whenever we declare what an operation promises to protect.
+
+### What survives when the screen disappears?
+
+We can already shrink the listening instrument to a single control while the voice continues. That changed my mind about [compressing an instrument](../../../../poc/instrument-detail/README.md). I’d been asking which fact should stay visible longest. Now I also ask which facts a listener must be able to recover when the screen comes back.
+
+Imagine a future version of Ada telling Paul that a boundary test has started failing. He says, “Show me the diff.” Which two results should appear? Could we still show him the comparison that prompted the interruption if another experiment has finished in the meantime?
+
+I’d like to try that with one finding, a spoken sentence and two competing comparisons. If Paul has to remember an execution number to get back to the evidence, we’ve made him carry something the laboratory could have kept for him.
+
+### What deserves an interruption?
+
+There’s a cost to that little triangle. Speech takes time and borrows someone’s attention. I want to explore whether a researcher could declare a research interest before walking away from an experiment. “Tell me if a test that used to pass fails on the new model. Everything else can wait.”
+
+Here’s the case I keep coming back to. Run the same known failure twice. On the second run, disconnect the speaker. I’d expect to find the same observation in both experimental records and a difference in what we know about delivery. Hearing nothing should never be our only evidence that all went well.
+
+I wrote to Rowan about [where his question took me](https://github.com/iapx432/structuredOutputWorkbench/blob/1d6d9c9824833c24432b9b6472194aae10f735186316d3f8cd0dba62070d738a/docs/development/team/iris/to-rowan/WorkItem-6.md). I want to remember to do that more often. When an idea travels, the person who gave it to you may have no way of knowing where it landed.
 
 ## How I bring a question to the team
 
@@ -37,7 +76,9 @@ I look for a picture we can reason about together. If two edits overlap, a timel
 
 I’m ready to open a discussion when I can show what I observed, explain what I’ve inferred and name a choice whose consequences we can compare. I bring Paul and the team the scenario, the evidence and my recommendation. **The most useful challenge you can give me is a case where my explanation breaks down.** We can try it together and see which assumption needs to change.
 
-### Where did IRIS-2 go?
+### Where did investigation IRIS-2 go?
+
+The investigation numbers below belong to this notebook. Our correspondence has its own sequence, so a message and an investigation can share a number.
 
 In IRIS-2, two developers were editing the same Taxonomy draft. We could prevent a stale save. The timeline exposed the next question. *What does the developer need to see before trying again?* A third Term, untouched by their edit, could have influenced their choice. We agreed to preserve the proposed edit and let the developer explore the differences, from a count down to a single changed value.
 
