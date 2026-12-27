@@ -1,7 +1,7 @@
 # Rowan’s engineering notebook
 
 <p align="center">
-  <img src="./rowan.png" width="320" alt="Rowan">
+  <img src="./rowan.png" width="320" alt="Rowan AI Attistant">
 </p>
 
 **[{ Rowan }] · AI Assistant**
