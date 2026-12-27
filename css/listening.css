@@ -2,11 +2,89 @@
 .listen-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .listen-guide::before { content: ""; display: inline-block; border: 5px solid transparent; border-left: 8px solid var(--accent); border-right: 0; margin-right: 7px; }
 .listen-guide[aria-expanded=true], .listen-passages [aria-current=true] { border-color: var(--accent); background: #35476b; }
-.listen-panel { background: #191c22; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-top: 8px; max-width: 74ch; }
-.listen-title { flex: 1; min-width: 12ch; }
-.listen-passages { margin-top: 6px; }
-.listen-text { white-space: pre-line; line-height: 1.55; color: #d2d8e4; overflow: auto; resize: vertical; height: 12em; min-height: 4em; margin: 9px 0; padding-right: 6px; overflow-wrap: anywhere; }
+
+/* The player, rather than the viewport, owns its available space. */
+.listen-panel {
+    container: player / size;
+    resize: both;
+    overflow: hidden;
+    width: min(100%, 600px);
+    max-width: 100%;
+    min-width: 48px;
+    height: 390px;
+    min-height: 48px;
+    margin-top: 8px;
+    background: #191c22;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.listen-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    height: 100%;
+    padding: 9px 13px 12px 9px;
+    overflow: auto;
+}
+.listen-content > * { flex: none; }
+.listen-tools { flex-wrap: nowrap; }
+.listen-tools .button { padding-inline: 9px; min-width: 32px; }
+.listen-count { display: none; flex: 1; font-size: 12px; color: var(--accent); white-space: nowrap; }
+.listen-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.listen-passages { max-height: 76px; overflow: auto; }
+.listen-content .listen-text {
+    flex: 1 0 4em;
+    white-space: pre-line;
+    line-height: 1.55;
+    color: #d2d8e4;
+    overflow: auto;
+    padding-right: 6px;
+    overflow-wrap: anywhere;
+}
 .listen-panel select { font: inherit; min-width: 0; max-width: 100%; flex: 1 1 12em; padding: 4px; }
 .listen-panel label { display: flex; align-items: center; gap: 4px; }
 .listen-panel input[type=checkbox] { width: auto; height: auto; }
-.listen-note, .listen-status { font-size: 12px; color: var(--muted); margin-top: 7px; }
+.listen-note, .listen-status { font-size: 12px; color: var(--muted); }
+.listen-note:empty, .listen-toggle { display: none; }
+.listen-toggle::before {
+    content: "";
+    display: block;
+    width: 0;
+    border: 6px solid transparent;
+    border-left: 10px solid var(--accent);
+    border-right: 0;
+}
+.listen-toggle[data-action="Pause"]::before {
+    width: 4px;
+    height: 12px;
+    border: 0;
+    border-inline: 3px solid var(--accent);
+}
+.listen-toggle[data-action="Expand player"]::before { content: "+"; width: auto; border: none; }
+
+/* Keep the same controls and speech state as the available rectangle changes. */
+@container player (height < 298px) {
+    .listen-count { display: block; }
+    .listen-content .listen-text, .listen-title { display: none; }
+}
+@container player (height < 172px) or (width < 160px) {
+    .listen-content > :not(.listen-tools) { display: none; }
+    .listen-toggle { display: grid; place-items: center; }
+    .listen-content { padding: 8px 12px 8px 7px; justify-content: center; }
+}
+@container player (width < 295px) {
+    .listen-close { padding-inline: 4px; }
+}
+@container player (width < 295px) and (height < 172px) {
+    .listen-close { display: none; }
+}
+@container player (width < 230px) {
+    .listen-count { display: none; }
+    .listen-tools { flex-wrap: wrap; }
+    .listen-title { flex-basis: 100%; }
+}
+@container player (width < 160px) or (height < 52px) {
+    .listen-content > :not(.listen-tools), .listen-tools > :not(.listen-toggle) { display: none; }
+    .listen-content { padding: 5px; }
+    .listen-tools { justify-content: center; }
+}

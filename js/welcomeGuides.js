@@ -8,13 +8,18 @@ const speaker = synth && window.SpeechSynthesisUtterance && Intl.Segmenter
 
 root.insertAdjacentHTML("beforeend", `
     <div class="listen-panel" hidden>
-        <div class="listen-row">
+      <div class="listen-content">
+        <div class="listen-row listen-tools">
+            <button class="button button-primary listen-toggle" type="button"></button>
             <strong class="listen-title"></strong>
+            <span class="listen-count"></span>
+            <button class="button listen-less" type="button" aria-label="Shrink player" title="Shrink player">−</button>
+            <button class="button listen-more" type="button" aria-label="Enlarge player" title="Enlarge player">+</button>
             <button class="button listen-close" type="button">Close</button>
         </div>
         <div class="listen-row listen-passages" role="group" aria-label="Passages"></div>
         <div class="listen-text" tabindex="0"></div>
-        <div class="listen-row">
+        <div class="listen-row listen-controls">
             <button class="button button-primary listen-run" type="button">Run</button>
             <button class="button listen-pause" type="button">Pause</button>
             <button class="button listen-stop" type="button">Stop</button>
@@ -23,10 +28,12 @@ root.insertAdjacentHTML("beforeend", `
         </div>
         <div class="listen-note"></div>
         <div class="listen-status" role="status"></div>
+      </div>
     </div>`);
 
 const find = selector => root.querySelector(selector);
 const panel = find(".listen-panel");
+const toggle = find(".listen-toggle");
 const choices = find("select");
 const run = find(".listen-run");
 const pause = find(".listen-pause");
@@ -61,6 +68,13 @@ function update(status) {
     choices.disabled = active || !voices.length;
     if (!guide) return;
     const option = selectedVoice();
+    const action = state === "Playing" ? "Pause" : state === "Paused" ? "Resume"
+        : !option || (option.online && !approved.has(choices.value)) ? "Expand player" : "Play";
+    const label = action + " · " + guide.button.textContent + " · Passage " + (index + 1);
+    toggle.title = label + " · Press + to expand";
+    toggle.setAttribute("aria-label", label);
+    toggle.dataset.action = action;
+    find(".listen-count").textContent = (index + 1) + " / " + guide.parts.length + " · " + state;
     const note = option?.online ? "Online voice · Guide text may be sent to a speech service." : "";
     find(".listen-note").textContent = note;
     choices.title = option?.voice.name ?? "";
@@ -95,18 +109,55 @@ function select(i, explicitRun = false) {
 function close() {
     speaker?.stop();
     panel.hidden = true;
+    if (guide) guide.button.removeAttribute("title");
     guide?.button.setAttribute("aria-expanded", "false");
     guide = null;
     update("Ready");
 }
 
+// Size changes only affect presentation. Leave the utterance and transcript intact.
+const sizes = [[48, 48], [300, 58], [470, 212]];
+function resizeToStep(step) {
+    const size = sizes[step];
+    panel.style.width = size ? size[0] + "px" : "";
+    panel.style.height = size ? size[1] + "px" : "";
+    (step < 2 ? toggle : find(".listen-less")).focus({ preventScroll: true });
+}
+
+function stepBy(delta) {
+    const { width, height } = panel.getBoundingClientRect();
+    const step = width < 162 || height < 54 ? 0 : height < 174 ? 1 : height < 300 ? 2 : 3;
+    resizeToStep(Math.max(0, Math.min(3, step + delta)));
+}
+
+find(".listen-less").onclick = () => stepBy(-1);
+find(".listen-more").onclick = () => stepBy(1);
+panel.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target === choices) return;
+    if (event.key === "+" || event.key === "-") {
+        event.preventDefault();
+        stepBy(event.key === "+" ? 1 : -1);
+    }
+});
+toggle.onclick = () => {
+    if (toggle.dataset.action === "Expand player") resizeToStep(3);
+    else if (state === "Playing" || state === "Paused") pause.click();
+    else run.click();
+};
+
 function open(next) {
+    if (guide?.button === next.button) {
+        resizeToStep(3);
+        return;
+    }
+    panel.style.width = panel.style.height = "";
     close();
     guide = next;
     refreshVoices();
     if (guide.author) find(".listen-title").title = "Written by " + guide.author;
     else find(".listen-title").removeAttribute("title");
     guide.button.setAttribute("aria-expanded", "true");
+    guide.button.title = "Restore full player";
     panel.hidden = false;
     blocks.replaceChildren(...guide.parts.map((part, i) => {
         const button = document.createElement("button");
