@@ -41,12 +41,12 @@ const stop = find(".listen-stop");
 const blocks = find(".listen-passages");
 let guide, index, voices = [], state = "Ready";
 
-// Keep the original preference for unattributed documents. A voice audition
-// there must not silently replace either notebook's narrator.
+// Give unattributed reading its own preference. The legacy shared key
+// can contain a voice auditioned before the notebooks had narrators.
 const overrides = new Map();
 function preferenceKey() {
     const base = "structuredOutputWorkbenchA3.guideVoice";
-    return guide?.narrator ? base + "." + guide.narrator : base;
+    return guide?.narrator ? base + "." + guide.narrator : base + ".unattributed";
 }
 function voiceOverride() {
     const key = preferenceKey();
@@ -201,7 +201,7 @@ stop.onclick = () => { speaker.stop(); update("Stopped"); };
 find(".listen-close").onclick = () => { guide.button.focus(); close(); };
 choices.onchange = () => {
     const key = preferenceKey();
-    const override = selectedVoice()?.narrator === guide.narrator && guide.narrator ? null : choices.value;
+    const override = selectedVoice()?.narrator === (guide.narrator ?? "iris") ? null : choices.value;
     overrides.set(key, override);
     try {
         if (override) localStorage.setItem(key, override);

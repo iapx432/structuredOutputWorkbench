@@ -9,6 +9,7 @@ export function guideCredits(markdown) {
 
 // Only bind identities for which the team has chosen a specific voice.
 const profiles = [
+    { id: "paul", label: "[{ Paul }] Project Lead", match: /^Microsoft Eric Online \(Natural\) - English \(United States\)$/i },
     { id: "iris", label: "[{ Iris }] AI Lead", match: /^Microsoft Jenny Online \(Natural\)(?:$| - English\b)/i },
     { id: "rowan", label: "[{ Rowan }] AI Assistant", match: /^Microsoft William Multilingual Online \(Natural\)(?:$| - English\b)/i }
 ];
@@ -29,5 +30,5 @@ export function voiceOptions(voices) {
 export function preferredVoice(options, narrator, override) {
     if (override) return options.find(o => o.voice.voiceURI === override);
     if (narrator) return options.find(o => o.narrator === narrator);
-    return options.find(o => !o.online);
+    return options.find(o => o.narrator === "iris") ?? options.find(o => !o.online);
 }
