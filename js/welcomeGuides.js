@@ -95,7 +95,25 @@ function update(status) {
     find(".listen-status").textContent = `Passage ${index + 1} of ${guide.parts.length} · ${message}`;
 }
 
-function select(i, explicitRun = false) {
+// Document links can open another tab. Only a listener's action takes
+// playback from another Workbench player. Never broadcast document text.
+const playback = window.BroadcastChannel
+    ? new BroadcastChannel("structuredOutputWorkbenchA3.playback") : null;
+let lastRequest = 0;
+function requestPlayback() {
+    lastRequest = performance.timeOrigin + performance.now();
+    playback?.postMessage(lastRequest);
+}
+playback?.addEventListener("message", ({ data }) => {
+    if (!Number.isFinite(data) || data < lastRequest) return;
+    if (state === "Playing" || state === "Paused") {
+        speaker.stop();
+        update("Stopped");
+    }
+});
+
+function select(i, { explicitRun = false, automatic = false } = {}) {
+    if (!automatic) requestPlayback();
     speaker?.stop();
     index = i;
     const part = guide.parts[i];
@@ -113,7 +131,7 @@ function select(i, explicitRun = false) {
     }
     update("Playing");
     speaker.play(part, option.voice, () => {
-        if (find("input").checked && i + 1 < guide.parts.length) select(i + 1);
+        if (find("input").checked && i + 1 < guide.parts.length) select(i + 1, { automatic: true });
         else update("Finished");
     }, () => update("Speech interrupted. Try Run or choose another voice."));
 }
@@ -194,10 +212,10 @@ export function open(next) {
     select(0);
 }
 
-run.onclick = () => select(index, true);
+run.onclick = () => select(index, { explicitRun: true });
 pause.onclick = () => {
     if (state === "Playing") { speaker.pause(); update("Paused"); }
-    else { speaker.resume(); update("Playing"); }
+    else { requestPlayback(); speaker.resume(); update("Playing"); }
 };
 stop.onclick = () => { speaker.stop(); update("Stopped"); };
 find(".listen-close").onclick = () => { guide.button.focus(); close(); };
