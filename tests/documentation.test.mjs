@@ -1,3 +1,4 @@
+import { searchKey } from "../js/ui/documentSearch.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -26,4 +27,13 @@ test("long clauses are split for speech without dropping words", () => {
     const parts = speechParts({ title: "Test", text });
     assert.ok(parts.every(s => s.length <= 190));
     assert.equal(parts.join(" "), "Test. " + text);
+});
+
+test("Rowan’s notebook is discoverable with either apostrophe or none", () => {
+    const path = "docs/development/team/rowan/rowan.md";
+    const doc = entries.find(entry => entry.path === path);
+    const key = searchKey(doc.title + " " + doc.path);
+    for (const query of ["Rowan's notebook", "Rowan’s notebook", "rowans notebook", "rowan.md"]) {
+        assert.ok(searchKey(query).split(" ").every(term => key.includes(term)), query);
+    }
 });

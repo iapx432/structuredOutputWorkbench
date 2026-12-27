@@ -1,3 +1,4 @@
+import { searchKey } from "./ui/documentSearch.js";
 import { open, close } from "./welcomeGuides.js";
 import { guideCredits } from "./ui/guideVoices.js";
 import { documentPassages } from "./ui/documentPassages.js";
@@ -23,7 +24,7 @@ function collection(path) {
 }
 
 function filter() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    const terms = searchKey(search.value).trim().split(/\s+/);
     let count = 0;
     for (const doc of catalogue.values()) {
         doc.row.hidden = Boolean(area.value && doc.group !== area.value) ||
@@ -114,7 +115,7 @@ async function select(doc, listen, navigate = true) {
 
 function add(doc) {
     doc.group = collection(doc.path);
-    doc.key = (doc.title + " " + doc.path).toLowerCase();
+    doc.key = searchKey(doc.title + " " + doc.path);
     doc.href = "?document=" + encodeURIComponent(doc.path);
     const row = doc.row = document.createElement("li");
     const button = document.createElement("button");
