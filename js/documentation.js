@@ -1,6 +1,6 @@
 import { searchKey } from "./ui/documentSearch.js";
 import { open, close } from "./welcomeGuides.js";
-import { guideCredits } from "./ui/guideVoices.js";
+import { contributorId, guideCredits } from "./ui/guideVoices.js";
 import { documentPassages, workItemOrigin } from "./ui/documentPassages.js";
 
 const find = selector => document.querySelector(selector);
@@ -80,8 +80,14 @@ function render(doc, raw, url) {
         });
         for (const image of fragment.querySelectorAll("img[src]")) {
             const target = new URL(image.getAttribute("src"), url);
-            if (target.origin === location.origin) image.src = target.href;
-            else image.replaceWith(image.alt);
+            if (target.origin !== location.origin) {
+                image.replaceWith(image.alt);
+                continue;
+            }
+            image.src = target.href;
+            const portrait = target.pathname.match(/\/docs\/development\/team\/([\w-]+)\/\1\.png$/);
+            const id = contributorId(portrait?.[1]);
+            if (id) image.dataset.contributor = id;
         }
         for (const link of fragment.querySelectorAll("a[href]")) {
             const target = new URL(link.getAttribute("href"), url);
@@ -107,9 +113,13 @@ function render(doc, raw, url) {
     const parts = documentPassages(article, doc.title, workItemOrigin(doc.path, raw));
     renderDiagrams();
     const credits = guideCredits(raw);
-    // The notebooks predate narrator metadata. Do not infer authorship for
-    // correspondence merely because it currently resides in a team folder.
-    credits.narrator ??= doc.path.match(/^docs\/development\/team\/(iris|rowan)\/\1\.md$/)?.[1];
+    // A personal notebook identifies its author even when it only names a
+    // narrator. The folder holding correspondence does not imply authorship.
+    const notebook = doc.path.match(/^docs\/development\/team\/(iris|rowan|paul)\/\1\.md$/)?.[1];
+    if (notebook) {
+        credits.author ??= notebook[0].toUpperCase() + notebook.slice(1);
+        credits.narrator ??= notebook;
+    }
     play.textContent = doc.title;
     play.onclick = () => open({ button: play, parts, ...credits, confirmOnline: true });
     player.hidden = false;

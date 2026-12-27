@@ -1,4 +1,4 @@
-import { guideCredits, preferredVoice, voiceOptions } from "./ui/guideVoices.js";
+import { contributorId, guideCredits, preferredVoice, voiceOptions } from "./ui/guideVoices.js";
 import { createSpeaker, readGuide } from "./ui/listening.js";
 
 const root = document.querySelector("#welcome-guides");
@@ -232,8 +232,11 @@ export function open(next) {
         button.type = "button";
         button.className = "button";
         button.textContent = i + 1;
-        button.title = part.contributor && !part.title.startsWith(part.contributor + " ")
-            ? part.contributor + " · " + part.title : part.title;
+        const author = part.contributor ?? guide.author;
+        const id = contributorId(author);
+        if (id) button.dataset.contributor = id;
+        button.title = author && !part.title.startsWith(author + " ")
+            ? author + " · " + part.title : part.title;
         button.setAttribute("aria-label", `Passage ${i + 1}. ${button.title}`);
         button.onclick = () => select(i);
         return button;

@@ -19,6 +19,24 @@
 .listen-guide::before { content: ""; display: inline-block; border: 5px solid transparent; border-left: 8px solid var(--accent); border-right: 0; margin-right: 7px; }
 .listen-guide[aria-expanded=true], .listen-passages [aria-current=true] { border-color: var(--accent); background: #35476b; }
 
+/* A voice override never changes the contributor's colour. */
+[data-contributor="iris"] { --contributor: #2A9D8F; }
+[data-contributor="rowan"] { --contributor: #C46A32; }
+[data-contributor="paul"] { --contributor: #808080; }
+
+.listen-passages .button[data-contributor] {
+    background: var(--contributor);
+    border-color: var(--contributor);
+    color: #07090b;
+}
+.listen-passages .button[data-contributor]:hover { border-color: white; }
+.listen-passages .button[data-contributor][aria-current=true] {
+    background: #181b20;
+    color: white;
+    border-color: white;
+    box-shadow: inset 4px 0 var(--contributor);
+}
+
 /* The player, rather than the viewport, owns its available space. */
 .listen-panel {
     container: player / size;
