@@ -72,7 +72,7 @@ test("only Jenny represents Iris and a listener can override the narrator", () =
     assert.equal(preferredVoice(options, "iris", "local").voice, local);
     assert.equal(preferredVoice(options, "iris", "missing"), undefined);
     assert.equal(preferredVoice(options, "ada"), undefined);
-    assert.equal(preferredVoice(options, undefined).voice, local);
+    assert.equal(preferredVoice(options, undefined).voice, jenny);
     assert.equal(preferredVoice(voiceOptions([local]), "iris"), undefined);
 });
 
@@ -88,4 +88,22 @@ test("Rowan uses William Multilingual and never falls back to another William", 
     assert.equal(selected.online, true);
     assert.equal(preferredVoice(voiceOptions([other]), narrator), undefined);
     assert.equal(preferredVoice(options, narrator, "other").voice, other);
+});
+
+test("Paul’s notebook selects Eric and uncredited text uses Iris without assigning authorship", async () => {
+    const md = await readFile(new URL("../docs/development/team/paul/paul.md", import.meta.url), "utf8");
+    const { narrator } = guideCredits(md);
+    assert.equal(narrator, "paul");
+    const options = voiceOptions(["William Multilingual", "Eric Multilingual", "Eric", "Jenny"].map(name => ({
+        name: `Microsoft ${name} Online (Natural) - English (United States)`,
+        lang: "en-US", voiceURI: name, localService: false
+    })));
+    assert.equal(preferredVoice(options, narrator).voice.voiceURI, "Eric");
+    assert.equal(preferredVoice(options, narrator).label, "[{ Paul }] Project Lead");
+    const plain = guideCredits("# Notes");
+    assert.deepEqual(plain, { author: undefined, narrator: undefined });
+    assert.equal(preferredVoice(options, plain.narrator).voice.voiceURI, "Jenny");
+    assert.equal(preferredVoice(options, "rowan").voice.voiceURI, "William Multilingual");
+    assert.equal(preferredVoice(options, undefined, "Eric").voice.voiceURI, "Eric");
+    assert.equal(preferredVoice(options.filter(o => o.voice.voiceURI !== "Eric"), narrator), undefined);
 });
