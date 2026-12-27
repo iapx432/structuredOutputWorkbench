@@ -2,6 +2,32 @@
 
 [Workbench Knowledge Backbone](WorkbenchKnowledgeBackbone.md) · [Test Strategy](../TestStrategy.md) · A3 design study · 22 December 2026
 
+## Grain Certification is a prerequisite for autonomous recursive self-improvement
+
+**Before one cycle can change how the next cycle investigates a problem, we must be able to show what each result means and what it entitles us to change.**
+
+Suppose we improve one Design Buddy and examine forty of its decisions. How many opportunities have we had to improve a Buddy? **One.** If we count forty, a method that asks for more tests can appear better supported without ever facing a second problem. Let that method design the next trial and it can repeat the mistake on a larger scale.
+
+That is how the laboratory could become progressively more confident in its own mistake.
+
+We call our proposed check **Grain Certification**. For each claim, declare [what counts as one](../a3.grain.md), what must stay together and what must remain distinguishable. Then give someone else the opportunity to break the claim. A useful test makes the wrong conclusion look convincing.
+
+| What we must establish | Antagonistic test | What the laboratory must do |
+|---|---|---|
+| Observation. Which attempt produced this result? | Deliver a successful retry before its initial failure. | Preserve both attempts and report a first-attempt failure. |
+| Evidence. How many independent opportunities support the claim? | Duplicate all forty decision records. | Detect the duplicates. The opportunity count must stay at one. |
+| Intervention. What actually changed? | Replace the target after preview with an identical-looking copy at the same address. | Detect the changed identity and stop the edit. |
+| Evaluation. Which cases count? | Drop the hardest case by timing it out. | Keep it in the planned population and report the missing verdict. |
+| Attribution. What could explain the gain? | Change the model and the Guidance together. | Record the joint result and withhold credit for either change alone. |
+| Regression. Which behaviours must survive? | Improve the total score while breaking one protected case. | Identify the lost behaviour and block promotion. |
+| Recursion. What may influence the next cycle? | Let a rejected candidate leave a revised scoring rule in a shared workspace. | Verify that the next trial uses the approved rule and flag the attempted carry-over. |
+
+**What earns a pass?** Record the claim, the exact revisions and scope tested, the challenges, the expected responses and the evidence of what happened. An independent reviewer must be able to reproduce the checks. A failed or unobserved check keeps automatic adoption on hold. Preserve the evidence so the team can investigate. If a dependency changes, reopen the checks that relied on it.
+
+Passing these checks qualifies the measurement process for that scope. Whether the method actually improves anything remains an open experimental question.
+
+## How would we recognise improvement?
+
 > If we gave yesterday's laboratory and today's laboratory the same faulty instrument, the same evidence and the same afternoon, which would leave us with the better instrument? How would we know?
 
 Imagine that the Design Buddy has just made a brilliant suggestion. We have spent several days trying to persuade a model to convert local time to UTC reliably. The Buddy asks why we are asking it to do the conversion at all.
@@ -166,3 +192,14 @@ Take one rejected Intervention from an authorised history. Give two reviewers th
 That exercise tests the value of the idea by hand. It also gives us a reference against which to judge any future automation.
 
 > If the laboratory could leave its successor just one thing, would we rather give it the correction that worked, or the question that helped us discover why?
+
+## Research behind Grain Certification
+
+These sources address different ways an improvement claim can fail. Grain Certification is our proposed Workbench requirement. We still have to test whether it catches the failures above.
+
+- [The Kimball Group · Grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/) explains why a record needs a declared meaning before we choose its measures. We apply that discipline separately to a decision, an attempt and an improvement opportunity.
+- [Lazic and colleagues · What exactly is ‘N’ in cell culture and animal experiments?](https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.2005282) (2018) distinguishes the unit that receives an intervention from the units we observe. That distinction explains why forty decisions can tell us a great deal about one Buddy yet so little about how reliably we can improve another.
+- [NIST and SEMATECH · A Glossary of Design of Experiments Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) explains confounding. If two factors always change together, the comparison cannot separate their effects.
+- [Ribeiro and colleagues · Beyond Accuracy](https://aclanthology.org/2020.acl-main.442/) (2020) shows how targeted behavioural tests expose failures that aggregate accuracy can conceal. This informs our attacks on protected behaviours.
+- [Blum and Hardt · The Ladder](https://proceedings.mlr.press/v37/blum15.html) (2015) examines how repeated feedback can lead participants to overfit a held-out examination. Even if the cases stay hidden, earlier scores can guide later proposals. We therefore need to trace what each cycle learned from the examination.
+- [Gao, Schulman and Hilton · Scaling Laws for Reward Model Overoptimization](https://proceedings.mlr.press/v202/gao23h.html) (2023) studies a synthetic setting in which optimising a proxy can worsen performance against a separate reference model. It gives us a reason to challenge the measure of success itself.
