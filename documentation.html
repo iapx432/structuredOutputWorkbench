@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Documentation · Structured Output Workbench</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/listening.css">
+    <link rel="stylesheet" href="./css/documentation.css">
+    <script defer src="./lib/marked/marked.umd.js"></script>
+    <script defer src="./lib/dompurify/purify.min.js"></script>
+    <script type="module" src="./js/documentation.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <a href="./index.html">Structured Output Workbench</a>
+        <h1>Documentation</h1>
+    </header>
+    <section class="directory" aria-label="Document catalogue">
+        <input type="search" id="search" placeholder="Find a title or path" aria-label="Find a title or path">
+        <select id="area" aria-label="Filter by collection"><option value="">All collections</option></select>
+        <p id="count" role="status">Loading catalogue…</p>
+        <ul id="documents"></ul>
+    </section>
+    <section class="reader" aria-label="Document reader">
+        <div id="welcome-guides" class="listening" hidden>
+            <div class="listen-row"><button type="button" id="play" class="button listen-guide"></button></div>
+        </div>
+        <p id="feedback" role="status"></p>
+        <article tabindex="-1" aria-label="Document text"></article>
+    </section>
+</main>
+</body>
+</html>

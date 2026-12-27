@@ -17,7 +17,14 @@ export function speechParts({ title, text }) {
     const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
     const parts = [];
     for (const { segment } of sentences.segment(heading + " " + text)) {
-        const sentence = segment.trim();
+        let sentence = segment.trim();
+        // Reference tables and licence clauses can run for hundreds of words.
+        while (sentence.length > 190) {
+            const space = sentence.lastIndexOf(" ", 190);
+            const cut = space > 0 ? space : 190;
+            parts.push(sentence.slice(0, cut));
+            sentence = sentence.slice(cut).trimStart();
+        }
         if (!sentence) continue;
         const last = parts.at(-1);
         if (last && last.length + sentence.length < 190) parts[parts.length - 1] += " " + sentence;

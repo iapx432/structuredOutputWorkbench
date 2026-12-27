@@ -12,6 +12,10 @@ Please note this project is not based on any elses concepts.
 
 ## User reference
 
+[All documentation](documentation.html) · With the repository root served locally, open **Documentation** in the header to search, read or listen before connecting. A2 entries are historical. The player reads prose and table rows and flags code and diagrams for visual inspection. Online voices can send text to a speech service.
+
+After staging additions, moves, title changes or deletions of Markdown, text or licence files, run `node scripts/documentationIndex.mjs` at the repository root and include the updated `documentation.json`. The static site loads this list and fetches individual documents on demand.
+
 [Workbench glossary](docs/reference/WorkbenchGlossary.md) · [Browse by task](docs/reference/WorkbenchGlossary.md#browse-by-task) · [A–Z index](docs/reference/WorkbenchGlossary.md#alphabetical-index)
 
 Look up a term, see where it matters and follow a worked example across the Workbench. The glossary distinguishes current screens from planned capabilities.

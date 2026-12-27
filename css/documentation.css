@@ -1,0 +1,29 @@
+main { max-width: 1440px; margin: auto; display: grid; grid-template-columns: minmax(300px, 34%) minmax(0, 1fr); gap: 16px 24px; font-size: 14px; }
+header { grid-column: 1 / -1; }
+h1 { font-size: 24px; margin: 8px 0 0; }
+.directory { position: sticky; top: 12px; align-self: start; display: flex; flex-direction: column; gap: 8px; max-height: calc(100dvh - 125px); }
+.directory :is(input, select) { font: inherit; padding: 9px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; color: inherit; }
+#count, #feedback { font-size: 13px; color: var(--muted); margin: 4px 0; }
+#documents { overflow: auto; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+#documents li { display: flex; gap: 10px; align-items: start; padding: 12px 6px; border-bottom: 1px solid var(--border); }
+#documents li.current { background: #29364e; }
+#documents a { text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+#documents a:hover { text-decoration: underline; }
+#documents small { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); }
+#documents button { color: var(--accent); width: 34px; flex: none; padding: 0; }
+.reader { min-width: 0; overflow-wrap: anywhere; }
+.listening { margin-top: 0; }
+#play { text-align: left; }
+article { line-height: 1.65; padding: 4px 0 40px; color: #d2d8e4; }
+article :is(h1,h2,h3) { line-height: 1.35; color: #f0f2f7; margin: 1em 0 .5em; }
+article h2 { font-size: 19px; }
+article img { max-width: 100%; height: auto; }
+article pre, article table { display: block; overflow: auto; background: var(--surface); padding: 10px; font-size: 13px; }
+article :is(th,td) { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; min-width: 9em; }
+article blockquote { margin-inline: 0; padding-left: 12px; border-left: 3px solid var(--accent); }
+article.plain { white-space: pre-wrap; }
+@media (max-width: 800px) {
+    main { grid-template-columns: minmax(0,1fr); }
+    .directory { position: static; max-height: 42dvh; }
+}
+#documents button::before { content: ""; display: inline-block; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor; vertical-align: middle; }

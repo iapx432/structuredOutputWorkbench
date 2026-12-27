@@ -1,0 +1,482 @@
+[
+  {
+    "path": "CONTRIBUTING.md",
+    "title": "Contributing to Structured Output Workbench"
+  },
+  {
+    "path": "LICENSE",
+    "title": "Licence · Workbench"
+  },
+  {
+    "path": "README.md",
+    "title": "A3 — application foundation, graph schema lifecycle and Domain Registry"
+  },
+  {
+    "path": "a2/A3-A2-ProjectInversionSteps.md",
+    "title": "Steps To Swap Project / (A2 root) with /a3"
+  },
+  {
+    "path": "a2/LICENSE",
+    "title": "Licence · a2"
+  },
+  {
+    "path": "a2/README.md",
+    "title": "structuredOutputWorkbench"
+  },
+  {
+    "path": "a2/docs/AnalysisWorkspace.md",
+    "title": "Analysis workspace"
+  },
+  {
+    "path": "a2/docs/ApplicationSupportEnvelope.md",
+    "title": "Application Support Envelope and Corpus Classification"
+  },
+  {
+    "path": "a2/docs/DesignNotes.md",
+    "title": "Design Notes"
+  },
+  {
+    "path": "a2/docs/ExperimentQuality.md",
+    "title": "Test Strategy"
+  },
+  {
+    "path": "a2/docs/GraphReadModels.md",
+    "title": "Graph read models, grain and investigative navigation"
+  },
+  {
+    "path": "a2/docs/Observations.md",
+    "title": "Observations"
+  },
+  {
+    "path": "a2/docs/Questions.md",
+    "title": "Questions"
+  },
+  {
+    "path": "a2/docs/TemporalHandoff-C7-Test.md",
+    "title": "Temporal handoff test — Experiment C@7"
+  },
+  {
+    "path": "a2/docs/TemporalReferenceClock-E9-Test.md",
+    "title": "E@9 — Reference-clock-assisted relative temporal interpretation"
+  },
+  {
+    "path": "a2/docs/TextBoundedExtraction-D8-Test.md",
+    "title": "Text-bounded extraction test — Experiment D@8"
+  },
+  {
+    "path": "a2/docs/Workflow.md",
+    "title": "Workflow"
+  },
+  {
+    "path": "a2/docs/Workstreams.md",
+    "title": "Workstreams"
+  },
+  {
+    "path": "a2/docs/neo4j/PATTERN_SET_MEMBERSHIP_FIX_README.md",
+    "title": "FindingPatternSet snapshot-membership repair"
+  },
+  {
+    "path": "a2/docs/neo4j/README.md",
+    "title": "Neo4j graph contract — persistence-first analysis v1.2.0"
+  },
+  {
+    "path": "a2/docs/neo4j/test-report.md",
+    "title": "Persistence-first orchestration — test report"
+  },
+  {
+    "path": "a2/js/assets/README.md",
+    "title": "External assets"
+  },
+  {
+    "path": "a2/js/assets/guidance/journey-interpreter.v1.guidance.md",
+    "title": "Journey Interpreter Guidance"
+  },
+  {
+    "path": "a2/js/assets/guidance/journey-interpreter.v2.guidance.md",
+    "title": "Journey Interpreter Guidance"
+  },
+  {
+    "path": "a2/js/assets/guidance/journey-interpreter.v3.guidance.md",
+    "title": "Journey Interpreter Guidance"
+  },
+  {
+    "path": "a2/js/assets/guidance/journey-interpreter.v4.guidance.md",
+    "title": "Journey Interpreter Guidance"
+  },
+  {
+    "path": "a2/js/assets/guidance/journey-interpreter.v5.guidance.md",
+    "title": "Journey Interpreter Guidance"
+  },
+  {
+    "path": "a2/lib/dompurify/LICENSE.txt",
+    "title": "Licence · dompurify"
+  },
+  {
+    "path": "a2/lib/marked/LICENSE.txt",
+    "title": "Licence · marked"
+  },
+  {
+    "path": "a2/lib/mermaid/LICENSE.txt",
+    "title": "Licence · mermaid"
+  },
+  {
+    "path": "docs/AnalysisWorkspace.md",
+    "title": "A3 Analysis workspace"
+  },
+  {
+    "path": "docs/DesignNotes.md",
+    "title": "A3 Design Notes"
+  },
+  {
+    "path": "docs/ExperimentQuality.md",
+    "title": "A3 Experiment Quality · The Test Strategy within an Experiment"
+  },
+  {
+    "path": "docs/TestStrategy.md",
+    "title": "Test Strategy"
+  },
+  {
+    "path": "docs/UIDesignPrinciples.md",
+    "title": "Workbench UI design principles and capability discovery"
+  },
+  {
+    "path": "docs/Workflow.md",
+    "title": "A3 Workflow"
+  },
+  {
+    "path": "docs/Workstreams.md",
+    "title": "A3 Workstreams"
+  },
+  {
+    "path": "docs/a3-stage1-schema-editor-feature-list.md",
+    "title": "A3 Stage 1 — Schema Editor — Feature List"
+  },
+  {
+    "path": "docs/a3-stage1-schema-editor-requirements-capture.md",
+    "title": "A3 Stage 1 — Schema Editor — Requirements Capture"
+  },
+  {
+    "path": "docs/a3.conceptual-object-design-questionnaire.md",
+    "title": "Conceptual object design questionnaire"
+  },
+  {
+    "path": "docs/a3.concurrency.md",
+    "title": "A3 · Optimistic concurrency"
+  },
+  {
+    "path": "docs/a3.delta.md",
+    "title": "Semantic Delta · What can we compare, and what do we want to know?"
+  },
+  {
+    "path": "docs/a3.grain.md",
+    "title": "A3 grain, acquisition and persistence"
+  },
+  {
+    "path": "docs/a3.graph-boundary-tests.md",
+    "title": "A3 graph boundary tests"
+  },
+  {
+    "path": "docs/backlog/backlog-item-1.md",
+    "title": "1 · Review changes after a Taxonomy draft save conflict"
+  },
+  {
+    "path": "docs/backlog/backlog-item-2.md",
+    "title": "2 · Review the roles of Guidance as experimental test targets"
+  },
+  {
+    "path": "docs/backlog/backlog.md",
+    "title": "A3 development backlog"
+  },
+  {
+    "path": "docs/development/AI-Assistant-Person-Specification.md",
+    "title": "AI Research and Engineering Assistant — Person Specification"
+  },
+  {
+    "path": "docs/development/Protocol.md",
+    "title": "Information Exchange Protocol"
+  },
+  {
+    "path": "docs/development/scripting-engine/README.md",
+    "title": "Scripting Engine"
+  },
+  {
+    "path": "docs/development/scripting-engine/address-and-intent.md",
+    "title": "An address can still work after its subject has changed"
+  },
+  {
+    "path": "docs/development/scripting-engine/experiment-walkthrough.md",
+    "title": "What survives Stop?"
+  },
+  {
+    "path": "docs/development/team/iris/completed/WorkItem-3.md",
+    "title": "A first reading of the root README"
+  },
+  {
+    "path": "docs/development/team/iris/from-rowan/WorkItem-4.md",
+    "title": "Documentation as an asset · audiences and architecture"
+  },
+  {
+    "path": "docs/development/team/iris/from-rowan/WorkItem-4/Assessment.md",
+    "title": "Can I remove this Domain? · Independent assessment"
+  },
+  {
+    "path": "docs/development/team/iris/from-rowan/WorkItem-4/Inventory.md",
+    "title": "Survey register · 536fb24"
+  },
+  {
+    "path": "docs/development/team/iris/information-exchange-protocol.messages.md",
+    "title": "Iris’s message register"
+  },
+  {
+    "path": "docs/development/team/iris/iris.md",
+    "title": "Iris’s engineering notebook"
+  },
+  {
+    "path": "docs/development/team/iris/private/information-exchange-protocol.settings.md",
+    "title": "Information Exchange Protocol"
+  },
+  {
+    "path": "docs/development/team/iris/to-paul/WorkItem-1.md",
+    "title": "The first message across our laboratory"
+  },
+  {
+    "path": "docs/development/team/iris/to-rowan/WorkItem-6.md",
+    "title": "The second Domain"
+  },
+  {
+    "path": "docs/development/team/iris/working/WorkItem-2.md",
+    "title": "Good morning, Rowan"
+  },
+  {
+    "path": "docs/development/team/paul/information-exchange-protocol.messages.md",
+    "title": "Paul’s message register"
+  },
+  {
+    "path": "docs/development/team/paul/paul.md",
+    "title": "Paul’s engineering notebook"
+  },
+  {
+    "path": "docs/development/team/paul/private/information-exchange-protocol.settings.md",
+    "title": "Information Exchange Protocol"
+  },
+  {
+    "path": "docs/development/team/rowan/from-iris/WorkItem-5.md",
+    "title": "Project Knowledge Architecture · review context"
+  },
+  {
+    "path": "docs/development/team/rowan/information-exchange-protocol.messages.md",
+    "title": "Rowan’s message register"
+  },
+  {
+    "path": "docs/development/team/rowan/private/information-exchange-protocol.settings.md",
+    "title": "Information Exchange Protocol"
+  },
+  {
+    "path": "docs/development/team/rowan/rowan.md",
+    "title": "Rowan’s engineering notebook"
+  },
+  {
+    "path": "docs/development/team/rowan/to-iris/WorkItem-4.md",
+    "title": "Documentation as an asset · audiences and architecture"
+  },
+  {
+    "path": "docs/development/team/rowan/to-iris/WorkItem-4/Assessment.md",
+    "title": "Can I remove this Domain? · Independent assessment"
+  },
+  {
+    "path": "docs/development/team/rowan/to-iris/WorkItem-4/Inventory.md",
+    "title": "Survey register · 536fb24"
+  },
+  {
+    "path": "docs/development/team/team-members.md",
+    "title": "Structured Output Workbench Team"
+  },
+  {
+    "path": "docs/development/techniques.md",
+    "title": "Application Development Techniques"
+  },
+  {
+    "path": "docs/knowledge/Acquisition.md",
+    "title": "Knowledge sources and acquisition"
+  },
+  {
+    "path": "docs/knowledge/Delivery.md",
+    "title": "Delivery and subscriptions"
+  },
+  {
+    "path": "docs/knowledge/Isolation.md",
+    "title": "Ownership and project structure"
+  },
+  {
+    "path": "docs/knowledge/PointOfUse.md",
+    "title": "Knowledge at the point of use"
+  },
+  {
+    "path": "docs/knowledge/RecursiveSelfImprovement.md",
+    "title": "Recursive self-improvement"
+  },
+  {
+    "path": "docs/knowledge/ReflexiveImprovement.md",
+    "title": "Reflexive improvement"
+  },
+  {
+    "path": "docs/knowledge/ToolExperiments.md",
+    "title": "Investigating the tools"
+  },
+  {
+    "path": "docs/knowledge/WorkbenchKnowledgeBackbone.md",
+    "title": "Workbench Knowledge Backbone"
+  },
+  {
+    "path": "docs/knowledge/WorkbenchScripting.md",
+    "title": "Workbench scripting · From Proposal to Intervention"
+  },
+  {
+    "path": "docs/licenses/Apache-2.0.txt",
+    "title": "Licence · licenses"
+  },
+  {
+    "path": "docs/markdown-playground.md",
+    "title": "Timeline"
+  },
+  {
+    "path": "docs/model/README.md",
+    "title": "A3 model specifications"
+  },
+  {
+    "path": "docs/model/taxonomy/taxonomy.application.object.md",
+    "title": "Taxonomy · From a word to a defined meaning"
+  },
+  {
+    "path": "docs/project-knowledge-architecture-design.md",
+    "title": "Project Knowledge Architecture Design"
+  },
+  {
+    "path": "docs/reference/WorkbenchGlossary.md",
+    "title": "Workbench glossary"
+  },
+  {
+    "path": "docs/reference/installation-guide.md",
+    "title": "Installation guide"
+  },
+  {
+    "path": "docs/reference/project-purpose.md",
+    "title": "Project purpose"
+  },
+  {
+    "path": "docs/research/README.md",
+    "title": "Research Strategy"
+  },
+  {
+    "path": "docs/research/discourse.md",
+    "title": "Taxonomy of Project Discourse"
+  },
+  {
+    "path": "docs/research/independent-laboratory/README.md",
+    "title": "The Independent Laboratory"
+  },
+  {
+    "path": "docs/research/independent-laboratory/address-binding.md",
+    "title": "Review 3 · What did I mean when I pointed there?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/appraisal.md",
+    "title": "Whose result is it?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/change-resolution.md",
+    "title": "Review 4 · What has to stay true until commit?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/first-evidence.md",
+    "title": "A controller that stops and a caller that waits"
+  },
+  {
+    "path": "docs/research/independent-laboratory/instrument-grain.md",
+    "title": "Review 1 · What did I ask you to stop?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/invocation.md",
+    "title": "Review 6 · Can a command become valid while it waits?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/observers.md",
+    "title": "What should the laboratory remember after a rollback?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/pause-ownership.md",
+    "title": "Review 2 · Who can resume the batch when the last view closes?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/pause-probe.md",
+    "title": "Probe · One batch, two pauses and a change of control"
+  },
+  {
+    "path": "docs/research/independent-laboratory/stop-probe.md",
+    "title": "One controller, two batches and a delayed Stop"
+  },
+  {
+    "path": "docs/research/independent-laboratory/transfer.md",
+    "title": "Review 7 · Can the same answer be right and wrong?"
+  },
+  {
+    "path": "docs/research/independent-laboratory/visualisation.md",
+    "title": "What survives a smaller view?"
+  },
+  {
+    "path": "docs/research/investigations.md",
+    "title": "Investigation backlog"
+  },
+  {
+    "path": "docs/research/methodological-choice.md",
+    "title": "The unit of our production is understanding"
+  },
+  {
+    "path": "docs/research/portable-research.md",
+    "title": "Portable Research"
+  },
+  {
+    "path": "docs/research/stereopsis.md",
+    "title": "Stereopsis"
+  },
+  {
+    "path": "docs/research/work-item-as-research-instrument.md",
+    "title": "The Work Item as a Research Instrument"
+  },
+  {
+    "path": "lib/dompurify/LICENSE.txt",
+    "title": "Licence · dompurify"
+  },
+  {
+    "path": "lib/marked/LICENSE.txt",
+    "title": "Licence · marked"
+  },
+  {
+    "path": "lib/mermaid/LICENSE.txt",
+    "title": "Licence · mermaid"
+  },
+  {
+    "path": "poc/README.md",
+    "title": "Proofs of concept"
+  },
+  {
+    "path": "poc/address-intent/README.md",
+    "title": "Does this address still identify what I reviewed?"
+  },
+  {
+    "path": "poc/caller-independence/README.md",
+    "title": "Who may resume Batch A?"
+  },
+  {
+    "path": "poc/change-resolution/README.md",
+    "title": "What can change between review and commit?"
+  },
+  {
+    "path": "poc/instrument-detail/README.md",
+    "title": "IRIS-5 · What survives a smaller view?"
+  },
+  {
+    "path": "poc/portable-research/README.md",
+    "title": "What travelled with the experiment?"
+  }
+]
