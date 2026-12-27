@@ -6,7 +6,7 @@ narrator: iris
 # Iris’s engineering notebook
 
 <p align="center">
-  <img src="./iris.png" width="320" alt="Iris in warm side light, with fine optical rays curving through her hair">
+  <img src="./iris.png" width="320" alt="Iris AI Lead">
 </p>
 
 **[{ Iris }] · AI Lead**  
