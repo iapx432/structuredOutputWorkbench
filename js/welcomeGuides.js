@@ -44,12 +44,15 @@ let guide, index, voices = [], state = "Ready";
 // Give unattributed reading its own preference. The legacy shared key
 // can contain a voice auditioned before the notebooks had narrators.
 const overrides = new Map();
-function preferenceKey() {
-    const base = "structuredOutputWorkbenchA3.guideVoice";
-    return guide?.narrator ? base + "." + guide.narrator : base + ".unattributed";
+function narratorFor(part) {
+    return part?.contributor?.toLowerCase() ?? guide?.narrator;
 }
-function voiceOverride() {
-    const key = preferenceKey();
+function preferenceKey(narrator) {
+    const base = "structuredOutputWorkbenchA3.guideVoice";
+    return narrator ? base + "." + narrator : base + ".unattributed";
+}
+function voiceOverride(narrator) {
+    const key = preferenceKey(narrator);
     if (!overrides.has(key)) {
         try { overrides.set(key, localStorage.getItem(key)); }
         catch { /* Storage is optional. */ }
@@ -63,11 +66,27 @@ function refreshVoices() {
     // Never change the speaker partway through an utterance or Play all.
     if (state === "Playing" || state === "Paused") return;
     voices = voiceOptions(speaker ? synth.getVoices() : []);
-    const preferred = preferredVoice(voices, guide?.narrator, voiceOverride());
+    selectVoice();
+    update(state);
+}
+
+function selectVoice() {
+    const narrator = narratorFor(guide?.parts[index]);
+    const preferred = preferredVoice(voices, narrator, voiceOverride(narrator));
     choices.replaceChildren(...voices.map(({ label, voice }) => new Option(label, voice.voiceURI)));
     if (!preferred) choices.prepend(new Option("Choose a voice", ""));
     choices.value = preferred?.voice.voiceURI ?? "";
-    update(state);
+}
+
+// With Play all, disclose the online voices before Run. Limit approval to
+// those voices for this document, starting at the selected passage.
+function onlineVoices() {
+    const option = selectedVoice();
+    if (!option?.online) return [];
+    if (!guide.parts[index]?.contributor || !find("input").checked) return [option];
+    const narrators = new Set(guide.parts.slice(index).map(narratorFor));
+    return Array.from(narrators, id => preferredVoice(voices, id, voiceOverride(id)))
+        .filter(v => v?.online);
 }
 
 function update(status) {
@@ -86,8 +105,10 @@ function update(status) {
     toggle.setAttribute("aria-label", label);
     toggle.dataset.action = action;
     find(".listen-count").textContent = (index + 1) + " / " + guide.parts.length + " · " + state;
-    const note = option?.online ? "Online voice · Document text may be sent to a speech service." : "";
-    find(".listen-note").textContent = note;
+    const online = onlineVoices();
+    find(".listen-note").textContent = online.length > 1
+        ? "Play all uses " + online.map(v => v.label).join(", ") + ". Document text may be sent to a speech service."
+        : option?.online ? "Online voice · Document text may be sent to a speech service." : "";
     choices.title = option?.voice.name ?? "";
     const message = !voices.length ? "No English speech available. Read the transcript above."
         : !choices.value ? "Preferred voice unavailable. Choose a voice and press Run."
@@ -117,6 +138,10 @@ function select(i, { explicitRun = false, automatic = false } = {}) {
     speaker?.stop();
     index = i;
     const part = guide.parts[i];
+    if (part.contributor) {
+        selectVoice();
+        find(".listen-title").title = "Written by " + part.contributor;
+    }
     find(".listen-title").textContent = guide.button.textContent === part.title
         ? part.title : guide.button.textContent + " · " + part.title;
     const transcript = find(".listen-text");
@@ -125,9 +150,11 @@ function select(i, { explicitRun = false, automatic = false } = {}) {
     Array.from(blocks.children).forEach((button, n) => button.setAttribute("aria-current", String(n === i)));
     if (!choices.value) return update("Ready");
     const option = selectedVoice();
+    if (explicitRun) {
+        for (const v of onlineVoices()) approved.add(v.voice.voiceURI);
+    }
     if (option.online && !approved.has(choices.value)) {
-        if (!explicitRun) return update("Press Run to use this online voice.");
-        approved.add(choices.value);
+        return update("Press Run to use online speech.");
     }
     update("Playing");
     speaker.play(part, option.voice, () => {
@@ -181,7 +208,7 @@ panel.addEventListener("keydown", event => {
 toggle.onclick = () => {
     if (toggle.dataset.action === "Expand player") resizeToStep(3);
     else if (state === "Playing" || state === "Paused") pause.click();
-    else run.click();
+    else select(index);
 };
 
 export function open(next) {
@@ -192,6 +219,7 @@ export function open(next) {
     panel.style.width = panel.style.height = "";
     close();
     guide = next;
+    index = 0;
     if (guide.confirmOnline) approved.clear();
     refreshVoices();
     if (guide.author) find(".listen-title").title = "Written by " + guide.author;
@@ -204,8 +232,9 @@ export function open(next) {
         button.type = "button";
         button.className = "button";
         button.textContent = i + 1;
-        button.title = part.title;
-        button.setAttribute("aria-label", `Passage ${i + 1}. ${part.title}`);
+        button.title = part.contributor && !part.title.startsWith(part.contributor + " ")
+            ? part.contributor + " · " + part.title : part.title;
+        button.setAttribute("aria-label", `Passage ${i + 1}. ${button.title}`);
         button.onclick = () => select(i);
         return button;
     }));
@@ -219,9 +248,11 @@ pause.onclick = () => {
 };
 stop.onclick = () => { speaker.stop(); update("Stopped"); };
 find(".listen-close").onclick = () => { guide.button.focus(); close(); };
+find("input").onchange = () => update(state);
 choices.onchange = () => {
-    const key = preferenceKey();
-    const override = selectedVoice()?.narrator === (guide.narrator ?? "iris") ? null : choices.value;
+    const narrator = narratorFor(guide.parts[index]);
+    const key = preferenceKey(narrator);
+    const override = selectedVoice()?.narrator === (narrator ?? "iris") ? null : choices.value;
     overrides.set(key, override);
     try {
         if (override) localStorage.setItem(key, override);

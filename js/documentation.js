@@ -1,7 +1,7 @@
 import { searchKey } from "./ui/documentSearch.js";
 import { open, close } from "./welcomeGuides.js";
 import { guideCredits } from "./ui/guideVoices.js";
-import { documentPassages } from "./ui/documentPassages.js";
+import { documentPassages, workItemOrigin } from "./ui/documentPassages.js";
 
 const find = selector => document.querySelector(selector);
 const list = find("#documents");
@@ -104,7 +104,7 @@ function render(doc, raw, url) {
         }
         article.replaceChildren(fragment);
     }
-    const parts = documentPassages(article, doc.title);
+    const parts = documentPassages(article, doc.title, workItemOrigin(doc.path, raw));
     renderDiagrams();
     const credits = guideCredits(raw);
     // The notebooks predate narrator metadata. Do not infer authorship for

@@ -152,6 +152,34 @@ The originator’s first contribution stays in the Work Item. Each participant a
 
 A contribution may include an [improvement observation](../research/work-item-as-research-instrument.md). This is optional and has no effect on acceptance or delivery.
 
+### Follow the contributor and the route
+
+The `createdBy` header identifies the opening contributor. For each new transfer, append a level-two heading naming the sender, recipient, handoff number and purpose. Put the opening heading beneath the Work Item title. Use ordinary headings for sections within a contribution.
+
+Here is one possible exchange. Read it as a single file after four publications.
+
+```markdown
+## Iris to Rowan · Handoff 1 · Question
+
+Does the spoken trace include G26?
+
+## Rowan to Iris · Handoff 2 · Reply
+
+The browser received “G25 to G27”. Can we check what a listener heard?
+
+## Iris to Paul · Handoff 3 · Forward
+
+## Paul to Iris · Handoff 4 · Listening check
+
+I heard the range. I understood that it included G26.
+```
+
+Handoff 3 records that Iris passed the complete item to Paul. The heading alone is enough. If Iris adds a covering note, it belongs beneath that heading. Leave Rowan’s words in their original position. Paul appends his own response. The same Work Item and payload travel through the usual queues at every step.
+
+The header’s `handoff` gives the latest transfer number. The appended headings preserve the route. A heading records publication intent. Check the matching receipt in the queue history to establish delivery. Keep retries unchanged. If an older entry lacks a route, leave it unknown.
+
+In the reader, a top-level heading such as `## Rowan · Reply to Iris` still starts Rowan’s contribution. A nested heading, quoted reply or mention of another name leaves the current voice in place. The reader uses the sender’s voice for each routed heading and its passages, including a forward with no covering note. The voice selector changes playback only. Keep author and narrator settings for ordinary documents as they are.
+
 ## The ordering that makes it work
 
 **On arrival, expose the file last. On departure, remove the file first.** This rule applies to both queues. A visible file promises that its entire payload is available.
@@ -187,9 +215,11 @@ For a singleton, skip every payload step. Never retract an unacknowledged public
 
 Rowan has secured Iris’s Work Item 2 in `working/`. Before running the fixture he sees a problem with the question. He appends these two sentences to his working copy, retaining the brief, its original header values and its complete payload. He advances `handoff` from 1 to 2 for the return.
 
-> **Rowan · Query**
->
-> A refresh could hide a stale display. Do you want the second window recorded before refresh, after refresh or both?
+```markdown
+## Rowan to Iris · Handoff 2 · Query
+
+A refresh could hide a stale display. Do you want the second window recorded before refresh, after refresh or both?
+```
 
 ```mermaid
 sequenceDiagram
