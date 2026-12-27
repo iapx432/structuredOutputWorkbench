@@ -6,7 +6,8 @@ import { createSpeaker, readGuide, speechParts } from "../js/ui/listening.js";
 test("the opening page offers both guides before connection, in short spoken passages", async () => {
     const root = new URL("../", import.meta.url);
     const html = await readFile(new URL("index.html", root), "utf8");
-    for (const name of ["installation-guide", "project-purpose"]) {
+    assert.ok(html.indexOf("project-purpose.md") < html.indexOf("installation-guide.md"));
+    for (const name of ["project-purpose", "installation-guide"]) {
         const path = "./docs/reference/" + name + ".md";
         assert.ok(html.split('id="connection-form"')[0].includes(path));
         const guide = readGuide(await readFile(new URL(path, root), "utf8"));

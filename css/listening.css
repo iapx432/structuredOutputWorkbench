@@ -1,4 +1,20 @@
-.listening { margin: 9px 0; font-size: 13px; }
+/* Reserve one control beside the guides so docking never adds a row. */
+.listening {
+    margin: 9px 0;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: minmax(0, max-content) 48px minmax(0, 1fr);
+    column-gap: 6px;
+    justify-content: start;
+    align-items: center;
+    container-type: inline-size;
+}
+.listening > .listen-row { flex-wrap: nowrap; align-items: stretch; }
+.listening > .listen-row > * { min-width: 0; overflow-wrap: anywhere; }
+@container (width < 355px) {
+    .listening > .listen-row .listen-guide { padding-inline: 3px; flex: 1; }
+    .listening > .listen-row .listen-guide::before { display: none; }
+}
 .listen-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .listen-guide::before { content: ""; display: inline-block; border: 5px solid transparent; border-left: 8px solid var(--accent); border-right: 0; margin-right: 7px; }
 .listen-guide[aria-expanded=true], .listen-passages [aria-current=true] { border-color: var(--accent); background: #35476b; }
@@ -12,12 +28,15 @@
     max-width: 100%;
     min-width: 48px;
     height: 390px;
-    min-height: 48px;
+    min-height: 32px;
+    grid-column: 1 / -1;
+    grid-row: 2;
     margin-top: 8px;
     background: #191c22;
     border: 1px solid var(--border);
     border-radius: 6px;
 }
+.listen-panel.listen-docked { grid-column: 2 / -1; grid-row: 1; margin: 0; }
 .listen-content {
     display: flex;
     flex-direction: column;
@@ -85,6 +104,7 @@
 }
 @container player (width < 160px) or (height < 52px) {
     .listen-content > :not(.listen-tools), .listen-tools > :not(.listen-toggle) { display: none; }
-    .listen-content { padding: 5px; }
+    .listen-content { padding: 0; }
+    .listen-tools .listen-toggle { min-height: 30px; padding-block: 0; }
     .listen-tools { justify-content: center; }
 }

@@ -116,7 +116,14 @@ function close() {
 }
 
 // Size changes only affect presentation. Leave the utterance and transcript intact.
-const sizes = [[48, 48], [300, 58], [470, 212]];
+// Dock only at the minimum size. Watch the panel itself so dragging and
+// keyboard resizing follow the same rule without moving the focused button.
+new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    panel.classList.toggle("listen-docked", width > 0 && width <= 46 && height <= 30);
+}).observe(panel);
+
+const sizes = [[48, 32], [300, 58], [470, 212]];
 function resizeToStep(step) {
     const size = sizes[step];
     panel.style.width = size ? size[0] + "px" : "";
