@@ -27,3 +27,7 @@ article.plain { white-space: pre-wrap; }
     .directory { position: static; max-height: 42dvh; }
 }
 #documents button::before { content: ""; display: inline-block; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor; vertical-align: middle; }
+
+article iframe { display: block; width: 100%; max-height: 75vh; border: 0; }
+article iframe + details { margin: .4em 0 1em; }
+article iframe + details summary { cursor: pointer; color: var(--accent); }

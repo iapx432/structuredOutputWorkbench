@@ -34,6 +34,39 @@ function filter() {
     find("#count").textContent = count ? `${count} of ${catalogue.size} documents` : "No matches. Try another title, path or collection.";
 }
 
+// Leave the original code readable until the local renderer succeeds.
+function renderDiagrams() {
+    article.querySelectorAll("pre > code.language-mermaid").forEach((code, index) => {
+        const source = code.parentElement;
+        const frame = document.createElement("iframe");
+        frame.title = "Diagram " + (index + 1);
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.src = "./diagram.html";
+        frame.height = "0";
+        frame.addEventListener("load", () => {
+            if (!frame.isConnected) return;
+            const { port1, port2 } = new MessageChannel();
+            port1.onmessage = ({ data: height }) => {
+                port1.close();
+                if (!frame.isConnected) return;
+                if (!Number.isSafeInteger(height) || height <= 20) {
+                    frame.remove();
+                    return;
+                }
+                frame.height = String(height);
+                const details = document.createElement("details");
+                const summary = document.createElement("summary");
+                summary.textContent = "Mermaid source";
+                source.replaceWith(details);
+                details.append(summary, source);
+            };
+            // A sandbox without allow-same-origin has an opaque origin.
+            frame.contentWindow.postMessage(code.textContent, "*", [port2]);
+        }, { once: true });
+        source.before(frame);
+    });
+}
+
 function render(doc, raw, url) {
     article.classList.toggle("plain", !doc.path.endsWith(".md"));
     if (article.classList.contains("plain")) {
@@ -72,6 +105,7 @@ function render(doc, raw, url) {
         article.replaceChildren(fragment);
     }
     const parts = documentPassages(article, doc.title);
+    renderDiagrams();
     const credits = guideCredits(raw);
     // The notebooks predate narrator metadata. Do not infer authorship for
     // correspondence merely because it currently resides in a team folder.
