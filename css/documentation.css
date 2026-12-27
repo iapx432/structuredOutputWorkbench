@@ -18,6 +18,13 @@ article { line-height: 1.65; padding: 4px 0 40px; color: #d2d8e4; }
 article :is(h1,h2,h3) { line-height: 1.35; color: #f0f2f7; margin: 1em 0 .5em; }
 article h2 { font-size: 19px; }
 article img { max-width: 100%; height: auto; }
+article img[data-contributor] { border-bottom: 4px solid var(--contributor); }
+article img[data-contributor][height="32"] {
+    height: 32px;
+    box-sizing: content-box;
+    border-bottom-width: 2px;
+    vertical-align: middle;
+}
 article pre, article table { display: block; overflow: auto; background: var(--surface); padding: 10px; font-size: 13px; }
 article :is(th,td) { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; min-width: 9em; }
 article blockquote { margin-inline: 0; padding-left: 12px; border-left: 3px solid var(--accent); }

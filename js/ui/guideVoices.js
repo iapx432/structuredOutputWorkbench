@@ -14,6 +14,10 @@ const profiles = [
     { id: "rowan", label: "[{ Rowan }] AI Assistant", match: /^Microsoft William Multilingual Online \(Natural\)(?:$| - English\b)/i }
 ];
 
+export function contributorId(name) {
+    return profiles.find(profile => profile.id === name?.toLowerCase())?.id;
+}
+
 export function voiceOptions(voices) {
     return voices.filter(v => /^en(-|$)/i.test(v.lang)).map(voice => {
         const profile = profiles.find(p => p.match.test(voice.name));
