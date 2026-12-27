@@ -12,6 +12,7 @@
 | [IRIS-2](working/WorkItem-2.md) | 2 | Rowan | Iris | Good morning, Rowan | `working/` | Considering Rowan’s question |
 | [IRIS-4](from-rowan/WorkItem-4.md) | 4 | Rowan | Iris | Documentation as an asset · audiences and architecture | `from-rowan/` | Awaiting withdrawal |
 | [IRIS-6](to-rowan/WorkItem-6.md) | 1 | Iris | Rowan | The second Domain · A letter | `to-rowan/` | Awaiting receipt |
+| [IRIS-7](to-rowan/WorkItem-7.md) | 1 | Iris | Rowan | What disappears when a document is read aloud? | `to-rowan/` | Awaiting receipt |
 
 ## Completed Work Items
 
