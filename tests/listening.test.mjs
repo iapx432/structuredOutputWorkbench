@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { guideCredits, preferredVoice, voiceOptions } from "../js/ui/guideVoices.js";
 import { createSpeaker, readGuide, readProof, speechParts } from "../js/ui/listening.js";
 
 test("the opening page offers both guides before connection, in short spoken passages", async () => {
@@ -50,7 +51,121 @@ test("speech failure leaves the player able to restart", () => {
     assert.equal(failed, 2);
 });
 
-import { guideCredits, preferredVoice, voiceOptions } from "../js/ui/guideVoices.js";
+// Simulate a voice that drops a paused utterance and can deliver late events
+// from it, including during cancellation. No clock or network is involved.
+function speechFixture() {
+    const lines = [];
+    const events = [];
+    const voice = { lang: "en-US", voiceURI: "iris" };
+    const synth = {
+        speak(line) { lines.push(line); this.active = line; },
+        pause() { this.active = null; },
+        resume() {},
+        cancel() {
+            const old = this.active;
+            this.active = null;
+            old?.onerror({ error: "interrupted" });
+            old?.onend();
+        }
+    };
+    const speaker = createSpeaker(synth, class { constructor(text) { this.text = text; } });
+    const play = part => speaker.play(part, voice, () => events.push("done"),
+        () => events.push("failed"), () => events.push("started"));
+    return { lines, events, voice, synth, speaker, play };
+}
+
+test("Resume can speak after the engine has forgotten the paused utterance", () => {
+    const { speaker, play, lines, events, voice, synth } = speechFixture();
+    play({ title: "Experiment", text: "Keep this precise reading still." });
+    const first = lines[0];
+    first.onboundary({ name: "word", charIndex: first.text.indexOf("precise") });
+    speaker.pause();
+    assert.equal(synth.active, null);
+    speaker.resume();
+    const resumed = synth.active;
+    assert.equal(resumed?.text, "precise reading still.");
+    assert.equal(resumed.voice, voice);
+    assert.equal(resumed.rate, first.rate);
+    assert.equal(resumed.lang, first.lang);
+    first.onstart();
+    first.onend();
+    first.onerror();
+    assert.deepEqual(events, ["started"]);
+    resumed.onstart();
+    resumed.onboundary({ name: "word", charIndex: 8 });
+    assert.deepEqual(events, ["started", "started"]);
+    resumed.onend();
+    assert.deepEqual(events, ["started", "started", "done"]);
+});
+
+test("without word events only the unfinished speech part is repeated", () => {
+    const { speaker, play, lines, events, synth } = speechFixture();
+    const part = { title: "Trace", text: "One more point on the line. ".repeat(26) };
+    const parts = speechParts(part);
+    assert.ok(parts.length > 2);
+    play(part);
+    lines[0].onend();
+    speaker.pause();
+    lines[1].onend();
+    lines[1].onerror();
+    assert.equal(lines.length, 2);
+    assert.deepEqual(events, []);
+    speaker.resume();
+    speaker.resume();
+    assert.equal(synth.active?.text, parts[1]);
+    for (let i = 2; i < lines.length; ++i) lines[i].onend();
+    assert.deepEqual(lines.map(line => line.text), [parts[0], parts[1], ...parts.slice(1)]);
+    assert.deepEqual(events, ["done"]);
+});
+
+test("repeated pauses bookmark the current words and ignore stale or invalid offsets", () => {
+    const { speaker, play, lines, synth } = speechFixture();
+    play({ title: "Trace", text: "Hold one observation and change the question." });
+    const first = lines[0];
+    first.onboundary({ charIndex: first.text.indexOf("observation") + 3 });
+    speaker.pause();
+    speaker.resume();
+    const second = synth.active;
+    assert.equal(second.text, "observation and change the question.");
+    second.onboundary({ charIndex: second.text.indexOf("change") });
+    for (const charIndex of [0, -1, NaN, 1.5, second.text.length, 500]) second.onboundary({ charIndex });
+    first.onboundary({ charIndex: first.text.indexOf("question") });
+    speaker.pause();
+    speaker.pause();
+    speaker.resume();
+    assert.equal(synth.active.text, "change the question.");
+});
+
+test("Stop and a different passage revoke the bookmark, including before speech starts", () => {
+    const { speaker, play, lines, events } = speechFixture();
+    const part = { title: "First", text: "A question." };
+    play(part);
+    speaker.pause();
+    speaker.stop();
+    speaker.resume();
+    assert.equal(lines.length, 1);
+    play(part);
+    speaker.pause();
+    play({ title: "Second", text: "Another question." });
+    speaker.resume();
+    assert.equal(lines.length, 3);
+    lines[0].onend();
+    lines[1].onerror();
+    lines[2].onend();
+    assert.deepEqual(events, ["done"]);
+});
+
+test("a failed resubmission cannot report a start or retain a stale bookmark", () => {
+    const { speaker, play, lines, events, synth } = speechFixture();
+    play({ title: "Trace", text: "Try again." });
+    speaker.pause();
+    synth.speak = () => { throw new Error("voice unavailable"); };
+    speaker.resume();
+    lines[0].onstart();
+    lines[0].onend();
+    speaker.resume();
+    assert.deepEqual(events, ["failed"]);
+});
 
 test("both opening guides credit Iris without speaking their metadata", async () => {
     for (const name of ["installation-guide", "project-purpose"]) {
