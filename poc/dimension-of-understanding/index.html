@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Dimension of Understanding · Structured Output Workbench</title>
+  <title>Dimension of Understanding · Linked trace</title>
   <link rel="stylesheet" href="../../css/listening.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="main.js"></script>
@@ -18,7 +18,7 @@
     <span>Proof of concept · Synthetic evidence</span>
   </header>
   <div class="heading">
-    <h1>Dimension of Understanding</h1>
+    <h1>Dimension of Understanding <span class="subtitle">· Trace</span></h1>
     <div class="audio">
       <button id="sound" aria-pressed="true" aria-label="Movement sounds">
         <svg aria-hidden="true" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -28,7 +28,7 @@
       <input type="range" id="volume" min="0" max="100" value="32" aria-label="Movement volume">
     </div>
   </div>
-  <p class="intro">Five revisions judge the same 84 daily batches. Use left and right to move through time. Use up and down to ask a different question about the same batch.</p>
+  <p class="intro">Use left and right to move through 84 batches. Up and down change the question above. Choose a separate measure below the line, then drag the line to explore both views together.</p>
 
   <section class="panel" aria-label="Explore the timeline">
     <div class="controls">
@@ -57,7 +57,18 @@
     <div id="plot" aria-label="Instrument revisions" role="group">
       <div class="axis-dates" aria-hidden="true"><span>6 Oct</span><span>27 Oct</span><span>17 Nov</span><span>8 Dec</span><span>28 Dec</span></div>
       <div id="tracks"></div>
+      <div id="tracePlot" tabindex="0" role="slider" aria-label="Select a batch on the numerical trace" aria-valuemin="1" aria-valuemax="84" aria-valuenow="44">
+       <svg id="traceGraph" aria-hidden="true"></svg>
+       <span id="traceTop" class="tick"></span><span id="traceMid" class="tick"></span><span id="traceBase" class="tick"></span>
+       <div id="traceValue"></div>
+      </div>
+
       <div id="cursor" aria-hidden="true"></div>
+    </div>
+    <div class="graphControls">
+      <label for="attribute">Line</label><select id="attribute"></select>
+      <span id="traceMobile"></span>
+      <span id="traceDetail"></span>
     </div>
     <section class="inspection" aria-label="Selection">
       <div class="selection"><strong id="selected"></strong><span id="scope"></span></div>
@@ -79,12 +90,19 @@
 
   <nav aria-label="Explore examples">
     <strong>Try a comparison</strong>
+    <button id="boundaryDemo">18 Nov · Same count?</button>
+    <button id="peakDemo">14 Nov · A peak</button>
+    <button id="retryDemo">5 Dec · Retry rhythm</button>
     <button id="contrast">22–23 Nov · A better result?</button>
     <button id="missing">24 Nov · A missing trace</button>
     <button id="agreement">10 Dec · Agreement</button>
   </nav>
+  <button type="button" id="lineListen" class="button listen-guide" aria-expanded="false">Listen to the line guide</button>
   <details class="notes">
     <summary>How to read this experiment</summary>
+    <p>Choose a numerical attribute below the line. The line follows the selected revision unless it shows a shared acquisition measure. Click or drag it to move through time. The two views share one time axis and retain independent questions. Alignment alone cannot establish a statistical or causal relationship.</p>
+    <p>Nearest verdict change is the smallest whole number of milliseconds, in either direction, that reverses at least one judged outcome using the revision’s rule. The graph plots the magnitude. The detail identifies the case and direction. The dashed 5 ms line corresponds to the sensitivity question. A single data point can represent several equally near cases.</p>
+    <p>Each line uses a fixed scale across revisions. A break means no usable value. Hollow points on the retry and clock traces mark partial evidence. Counts of recorded retries are lower bounds when flags are missing. Times captured can be zero when the register records arrivals but no times survive. The 250 ms line on time plots is a reference. Verdicts depend on each revision’s rounding and comparison rule.</p>
     <p>Each column is one daily batch. Select any segment to inspect a revision and day together, or select a row label to hold the day still. Tab between rows and press Enter to choose one. Home and End go to the first and last batches. Up and down cycle through the dimensions. The menus and volume slider keep their usual keyboard controls.</p>
     <p>Compare 22 and 23 November. Move right one day, then down twice. What happened to the two failures? Try 10 December and move down once. Would the two instruments know about this error without an independent clock?</p>
     <p>The recorder and independent clock are simulated. Each batch expects the same eight cases. A different case can arrive in a planned slot. A missing trace, an unsupported format and an excluded retry all have different meanings. Some days have no independent check. An unknown result never counts as agreement.</p>

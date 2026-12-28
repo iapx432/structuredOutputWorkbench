@@ -477,7 +477,7 @@
   },
   {
     "path": "poc/dimension-of-understanding/README.md",
-    "title": "Dimension of Understanding"
+    "title": "Dimension of Understanding · Trace"
   },
   {
     "path": "poc/instrument-detail/README.md",
@@ -488,7 +488,15 @@
     "title": "Instrument Reach"
   },
   {
+    "path": "poc/linked-signals/README.md",
+    "title": "Signals of Interest"
+  },
+  {
     "path": "poc/portable-research/README.md",
     "title": "What travelled with the experiment?"
+  },
+  {
+    "path": "poc/ways-of-seeing/README.md",
+    "title": "Ways of Seeing"
   }
 ]

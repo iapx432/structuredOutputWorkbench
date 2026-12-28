@@ -35,6 +35,8 @@ Use a relative path so the project can also run beneath a hosting subdirectory. 
 - Keep the page, styles, fixtures and checks together. Document how to run any local checks. The root test command targets `tests/*.test.mjs`.
 - If a useful capability emerges, review its application design and tests separately. Keep A2 sealed.
 
+The two time views share the synthetic fixture and browser navigation helpers in `poc/shared/`. Signals of Interest composes those views. Each view runs independently of the other and of the composition. If retiring either source, also retire its entry in the composition or remove the combined demonstration.
+
 ## What to leave for the next investigator
 
 In the local README, link the investigation, state the question, give the shortest reproduction steps and identify the evidence that would change the recommendation. Record the tested revision, browser, observations and remaining uncertainty when available.
@@ -42,7 +44,9 @@ In the local README, link the investigation, state the question, give the shorte
 ## Runnable examples
 
 - [Instrument Reach](instrument-reach/README.md) asks which historical trials can still challenge a proposed instrument revision during a recursive self-improvement review.
-- [Dimension of Understanding](dimension-of-understanding/README.md) keeps the same batch in view while eleven questions test an apparent improvement.
+- [Dimension of Understanding · Trace](dimension-of-understanding/README.md) holds one batch still while you change the question, numerical attribute and instrument revision.
+- [Ways of Seeing](ways-of-seeing/README.md) folds the same evidence into cycles to see whether a pattern follows a position or a case.
+- [Signals of Interest](linked-signals/README.md) brings observations from both views together. Select a signal to revisit the batch in both instruments.
 - [IRIS-5 · What survives a smaller view?](instrument-detail/README.md) compares adaptive detail and clipping in a resizable browser instrument.
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.

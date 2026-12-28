@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Signals of Interest · Structured Output Workbench</title>
+  <link rel="stylesheet" href="../../css/listening.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Structured Output Workbench <span>Proof of concept · Synthetic evidence</span></div>
+    <div class="heading">
+      <h1>Signals of Interest</h1>
+      <button class="listen-guide" id="listen" aria-expanded="false" aria-controls="welcome-guides">Listen</button>
+    </div>
+    <p>Choose a signal in the middle. Both views move to its batch. Explore either side freely, then select the signal again to return.</p>
+    <div id="welcome-guides"></div>
+  </header>
+  <div class="panes">
+    <section class="pane" id="left" aria-labelledby="trace-title">
+      <div class="bar"><h2 id="trace-title">Dimension of Understanding</h2>
+        <a id="trace-open" target="_blank" rel="noopener" aria-label="Open the current trace in a new tab">Open</a>
+      </div>
+      <iframe id="trace" data-panel title="Dimension of Understanding · Trace"></iframe>
+    </section>
+    <section class="pane centre" id="centre" aria-labelledby="signal-title">
+      <div class="bar"><h2 id="signal-title">Signals</h2><span id="count"></span></div>
+      <div class="selector">
+        <div class="controls">
+          <button id="previous" aria-label="Previous batch with signals">←</button>
+          <select id="batch" aria-label="Batch with signals"></select>
+          <button id="next" aria-label="Next batch with signals">→</button>
+        </div>
+        <div class="legend"><span>Trace</span><span>Cycles</span><span>84 batches</span></div>
+        <div id="distribution" aria-hidden="true"></div>
+        <div class="detail"><strong id="arrival" aria-live="polite"></strong><span id="sources"></span></div>
+        <div class="jump"><a href="#left">View trace ↓</a><a href="#right">View cycles ↓</a></div>
+      </div>
+      <div id="signals" role="group" aria-label="Observations for this batch"></div>
+      <div class="note">
+        <button id="restore" hidden>Return both views to this signal</button>
+        <p>Signals share a batch. They may concern different arrivals. Two views of one observation still count as one observation.</p>
+      </div>
+    </section>
+    <section class="pane" id="right" aria-labelledby="cycles-title">
+      <div class="bar"><h2 id="cycles-title">Ways of Seeing</h2>
+        <a id="cycles-open" target="_blank" rel="noopener" aria-label="Open the current cycle in a new tab">Open</a>
+      </div>
+      <iframe id="cycles" data-panel title="Ways of Seeing · Cycles"></iframe>
+    </section>
+  </div>
+  <details>
+    <summary>What raised these signals?</summary>
+    <p>Trace checks for changes in case identity, missing times, R5 exclusions, shared errors against a control, equal readings, a margin of at least 15 milliseconds in R4 and a time of 249 milliseconds just below R3’s limit.</p>
+    <p>Cycles looks at each position on each day of a nine-day cycle. At least four flags must be known and at least three quarters must be retries. Each known arrival in that group gets a signal, including exceptions. A case that appears just once among at least three retries gets a second look. Cycles also flags missing times for a case on the same day of an eleven-day cycle at least three times.</p>
+    <p>These rules illustrate questions we chose to ask. An empty column means none of these rules raised a signal. The bars count signals, including overlapping ones. Their height says nothing about severity or statistical significance.</p>
+  </details>
+</main>
+</body>
+</html>

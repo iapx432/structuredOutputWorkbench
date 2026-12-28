@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ways of seeing · What repeats?</title>
+<link rel="stylesheet" href="../../css/listening.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header><span>Structured Output Workbench</span><span>Proof of concept · Synthetic evidence</span></header>
+<main>
+<h1>Ways of Seeing</h1>
+<p class="intro">An astronomer can stack observations from successive cycles to see what lines up. Try that with the 42 batches that can record retries in <em>Dimension of Understanding</em>. What changes when you fold the days differently?</p>
+<section class="panel" aria-label="Interactive exploration of retry flags">
+<div class="row"><h2 id="total"></h2>
+<select id="feature" aria-label="What to count"></select></div>
+<div class="row"><span id="focus"></span>
+<div class="legend"><span><i class="yes"></i> <span id="yes">Retry</span></span><span><i></i> <span id="no">No retry</span></span><span><i class="gap"></i> Unknown</span></div></div>
+<div id="strip" class="strip" role="img" ></div>
+<div class="axis"><span id="start"></span><span>One batch per column</span><span>B84 · 28 Dec</span></div>
+<div class="top">
+<div class="buttons" id="periods" role="group" aria-label="Fold period">
+<button data-p="3">3 days</button><button data-p="7">7 days</button><button data-p="9">9 days</button>
+<select id="period" aria-label="Fold at any period from 1 to 14 days"></select>
+</div>
+<div class="buttons" id="unit" role="group" aria-label="Group by"><button data-u="slot">Position</button><button data-u="case">Case</button></div>
+</div>
+<p id="helpGrid" class="small">Columns group the same day in each cycle. Rows identify positions or cases. Each number counts matches. Select a cell to inspect its batches in the strip above.</p>
+<div id="grid" class="grid"></div>
+<div class="inspector" aria-live="polite"><b id="reading"></b><span id="trace"></span></div>
+<p id="summary" aria-live="polite"></p>
+<p class="small" id="help" style="margin-top:12px">Colour intensity shows the share of known observations that match. A dash means the case never occupied that group. A question mark means all its flags are unknown. White outlines mark the source batches. Amber identifies the individual batch in focus.</p>
+</section>
+<div class="listening" id="welcome-guides">
+  <div class="listen-row"><button type="button" class="button listen-guide" id="listen" aria-expanded="false">Listen to the note</button></div>
+</div>
+<details id="readingnote"><summary>What I noticed</summary>
+<p>Choose recorded retries and start with seven days. Every column has some retries. Now try three. All thirty six retries line up on the first day of the cycle. That tells me when to look. It tells me very little about who is affected.</p>
+<p>Try nine days and choose Position. On day one, positions two, five and eight light up. On day four, it’s one, four and seven. On day seven, it’s three and six. The positions with retries appear to rotate.</p>
+<p>Look at batch sixty one, on the fifth of December. Case J occupies the eighth position usually occupied by H. The retry follows the position. Switch from Position to Case and notice how the count of five splits into four and one.</p>
+<p>One substitution gives us a question. To challenge it, I’d swap the cases between positions on a fresh run while holding everything else I could steady. Would the pattern follow the case, its position, or neither?</p>
+<p>There’s a limit to this example. I could see the generator. It assigns retries using the day and the position. We’ve recovered a property of the apparatus. We’ve learned nothing about how real models retry.</p>
+</details>
+<details><summary>What was counted and what was missing</summary>
+<p>For retry patterns the strip starts at B43, the first batch whose format supports retry flags. The other counts start at B01. A time near the limit means a primary reading within five milliseconds of 250, inclusive. A clock mismatch requires both times. Missing primary times are counted against the independent arrival register.</p>
+<p>The first 42 batches have no retry field in their capture formats. I used B43 through B84, one daily batch of eight arrivals each. Of 336 flags, 36 are true, 289 false and 11 unknown. B50 lacks eight primary times. B60, B71 and B82 each lack one. Unknown flags stay outside the rate denominator. A missing case contributes no arrival.</p>
+<p>For retries, day one starts at B43. Fold the original day index modulo the selected period and group by position or case. For a three-day period, the counts are 36 of 111 known flags, zero of 103 and zero of 111. The final nine-day cycle contains only six days. The strip always stays in acquisition order and always shows positions.</p>
+<p>For the nine-day fold, inspect the exception in B49 by choosing position three or six on cycle day seven. Its contrast scenario explicitly sets all retry flags to false. B50 is different. The flag values there are unknown. The generator has special cases and this rhythm has exceptions.</p>
+<p>Several periods can reveal the same cadence. The frequencies explored here were chosen with knowledge of the generator. This is a worked example, with no estimate of statistical significance. Inspect the <a href="#" id="csv" download="retry-flags.csv">336 source records as a CSV</a>.</p>
+</details>
+<aside>
+<h2>Ways of seeing across fields</h2>
+<div class="notes">
+<section><h3>Look for a rhythm</h3><p>NASA’s timing guide shows how folding observations at different trial periods can reveal a recurring signal. Which clock might our evidence be keeping?</p><a href="https://imagine.gsfc.nasa.gov/science/toolbox/timing2.html">NASA Goddard · Epoch folding</a></section>
+<section><h3>Change the axes</h3><p>Gaia researchers plotted stellar height against vertical velocity and saw a spiral. Could two runs with the same score be moving in opposite directions?</p><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-hints-at-our-galaxy-s-turbulent-life">ESA · The Gaia phase spiral</a></section>
+<section><h3>Inspect what the filter rejected</h3><p>An MSN experiment lost highly engaged users to a bot filter. Repairing the analysis reversed the result. Can the change under test influence who gets counted?</p><a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/">Microsoft Research · Sample ratio mismatch</a></section>
+<section><h3>Look inside “other”</h3><p>Gravity Spy volunteers recognised a recurring shape among detector glitches. LIGO scientists independently identified the same class. Which unclassified traces belong together?</p><a href="https://eprints.gla.ac.uk/311527/2/311527.pdf#page=9">Gravity Spy · Crown and fast scattering</a></section>
+<section><h3>Ask where boundaries came from</h3><p>Nearly ten million marathon finishing times revealed bunching around round-number goals. Does a feature appear in raw timings or only after rounding and classification?</p><a href="https://www.nber.org/papers/w20343">Allen and colleagues · Marathon finishing times</a></section>
+<section><h3>Challenge the whole search</h3><p>ATLAS used simulated experiments to ask how often a broad search could find a surprising region by chance. What would our most striking picture look like if there were no effect?</p><a href="https://cds.cern.ch/record/2631806/files/1807.07447.pdf">ATLAS · A general search strategy</a></section>
+<section><h3>Search for shapes across pairs</h3><p>Scagnostics describes scatterplots by their geometry. When hundreds of variables can be paired, which plots contain unusual clusters, strands or outliers?</p><a href="https://www.tableau.com/research/publications/high-dimensional-visual-analytics-interactive-exploration-guided-pairwise-views-point">Wilkinson, Anand and Grossman · Pairwise views</a></section>
+<section><h3>Listen again to an archive</h3><p>A search using earthquake waveforms as templates brought small events into a much larger Southern California catalogue. Which weak traces could we recognise now that we have seen a stronger example?</p><a href="https://scedc.caltech.edu/eq-catalogs/qtm.html">Caltech · Quake Template Matching</a></section>
+</div></aside>
+</main>
+<footer>Prepared by Iris · 28 December 2026 · This demonstration shares the synthetic acquisitions used by Dimension of Understanding. No live Workbench records are included. The display runs locally. Speech depends on browser support.</footer>
+</body>
+</html>

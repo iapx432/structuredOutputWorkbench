@@ -1,10 +1,13 @@
+import { onView, reportView } from "../shared/view.js";
+import { measures } from "./measures.js";
+import { createTrace } from "./trace.js";
 import { open, close } from "../../js/welcomeGuides.js";
 import { batches, revisions, history, referenceRevision } from "./evidence.js";
 import { dimensions } from "./dimensions.js";
 import { createCues } from "./cues.js";
 
 const $ = id => document.getElementById(id);
-const view = { day: 48, dimension: 0, row: 1 };
+const view = { day: 43, dimension: 10, row: 1, attribute: 0 };
 const panel = $("plot");
 const volume = $("volume");
 const sound = $("sound");
@@ -98,6 +101,7 @@ function populateCases(r) {
     }));
 }
 
+const trace = createTrace(change, hideTip);
 function displaySelection() {
     hideTip();
     const { day, row, dimension } = view;
@@ -127,7 +131,11 @@ function displaySelection() {
         group.append(term, detail);
         return group;
     }));
-    $("announce").textContent = d.title + ". " + caption;
+    const line = trace.draw(view);
+    $("announce").textContent = d.title + ". " + caption + ". " + line;
+    reportView({
+        batch: batch.id, revision: reading.revision.id, dimension: d.id, attribute: measures[view.attribute].id
+    });
     populateCases(reading);
 }
 
@@ -150,14 +158,14 @@ function renderDimension() {
     displaySelection();
 }
 
-function change({ day = view.day, dimension = view.dimension, row = view.row }) {
+function change({ day = view.day, dimension = view.dimension, row = view.row, attribute = view.attribute }) {
     day = Math.max(0, Math.min(day, batches.length - 1));
     dimension = (dimension + dimensions.length) % dimensions.length;
     const changedDimension = dimension !== view.dimension;
     const moved = day !== view.day;
-    if (!changedDimension && !moved && row === view.row) return;
+    if (!changedDimension && !moved && row === view.row && attribute === view.attribute) return;
     if (changedDimension || moved) cues.play(changedDimension ? "dimension" : "time", level());
-    Object.assign(view, { day, dimension, row });
+    Object.assign(view, { day, dimension, row, attribute });
     if (changedDimension) {
         // Manual changes leave a narrated tour. A change of day keeps the same question.
         if ($("welcome-guides").contains(document.activeElement)) $("listen").focus({ preventScroll: true });
@@ -186,7 +194,46 @@ $("next").onclick = actions.ArrowRight;
 $("up").onclick = actions.ArrowUp;
 $("down").onclick = actions.ArrowDown;
 $("dimension").onchange = e => change({ dimension: e.target.selectedIndex });
-$("contrast").onclick = () => change({ row: 1, dimension: 0, day: 47 });
-$("missing").onclick = () => change({ row: 1, dimension: 3, day: 49 });
-$("agreement").onclick = () => change({ row: 1, dimension: 7, day: 65 });
-renderDimension();
+$("contrast").onclick = () => change({ row: 1, dimension: 0, day: 47, attribute: 1 });
+$("missing").onclick = () => change({ row: 1, dimension: 3, day: 49, attribute: 9 });
+$("agreement").onclick = () => change({ row: 1, dimension: 7, day: 65, attribute: 10 });
+$("boundaryDemo").onclick = () => change({ row: 1, dimension: 10, day: 43, attribute: 0 });
+$("peakDemo").onclick = () => change({ row: 1, dimension: 10, day: 39, attribute: 0 });
+$("retryDemo").onclick = () => change({ row: 0, dimension: 4, day: 60, attribute: 8 });
+
+const lineGuide = [
+    {
+        title: "Two questions, one instant",
+        text: "The rectangles and the line use the same dates. Choose the line independently. Drag across it to move the lens through both views. A break means the chosen value was unavailable."
+    },
+    {
+        title: "One sensitive verdict",
+        text: "Choose the eighteenth of November. Four revisions each have one sensitive verdict. Look below at the nearest verdict change. Revision four needs two more milliseconds. Revision three needs only one. Revision two changes a different case, two milliseconds in the opposite direction."
+    },
+    {
+        title: "A peak on the fourteenth of November",
+        text: "The tallest peak for revision four is thirty five milliseconds. At first the verdicts look reassuringly stable. Now choose time range. The value falls to zero. Each of the eight recorded times was exactly two hundred and sixteen milliseconds. What does that tell us about how thoroughly the boundary was tested?"
+    },
+    {
+        title: "Which clock is ticking?",
+        text: "Choose the retry example. Look at the peaks on the right. The empty stretch on the left tells us when the Workbench did not record retry flags. Only the points on the baseline tell us that no retries were recorded among the known flags."
+    }
+];
+
+$("lineListen").onclick = () => {
+    open({ button: $("lineListen"), author: "Iris", narrator: "iris", parts: lineGuide });
+    $("welcome-guides").scrollIntoView({ block: "nearest" });
+};
+
+onView(({ batch, revision, dimension, attribute }) => {
+    const choose = (items, id, fallback) => {
+        const index = items.findIndex(item => String(item.id) === String(id));
+        return index < 0 ? fallback : index;
+    };
+    close();
+    view.day = choose(batches, batch, 43);
+    view.row = choose(revisions, revision, 1);
+    view.dimension = choose(dimensions, dimension, 10);
+    view.attribute = choose(measures, attribute, 0);
+    renderDimension();
+});

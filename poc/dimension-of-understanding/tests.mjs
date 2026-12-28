@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { batches, history, judge, revisions } from "./evidence.js";
 import { dimensions } from "./dimensions.js";
+import { measures, readValue } from "./measures.js";
 import { waveform } from "./cues.js";
 import { speechParts } from "../../js/ui/listening.js";
 
@@ -97,4 +98,33 @@ test("tap and brush have different lengths with a bounded peak and soft edges", 
             assert.ok(Math.abs(samples[0]) < 0.001 && Math.abs(samples.at(-1)) < 0.001);
         }
     }
+});
+
+test("the numerical trace keeps one value and its basis for each batch, revision and attribute", () => {
+    assert.equal(new Set(measures.map(m => m.id)).size, 12);
+    const before = JSON.stringify(history);
+    for (const m of measures) {
+        for (const row of history) for (const reading of row) {
+            const [v, basis] = readValue(m, reading);
+            assert.ok(v === null || Number.isFinite(v), m.name);
+            assert.ok(basis && !/undefined|NaN/.test(basis));
+            if (m.shared) assert.deepEqual(readValue(m, reading), readValue(m, history[0][reading.batch.day]));
+            if (!m.shared && !reading.path) assert.equal(v, null);
+        }
+    }
+    assert.equal(JSON.stringify(history), before);
+});
+
+test("a stable boundary, a flat trace, missing data and zero are distinguishable", () => {
+    const read = (id, batch, rev = 4) => readValue(measures.find(m => m.id === id), history[5 - rev][batch - 1]);
+    assert.deepEqual([5, 4, 3, 2, 1].map(rev => read("margin", 44, rev)[0]), [2, 2, 1, 2, null]);
+    assert.match(read("margin", 44, 2)[1], /D −2 ms to pass/);
+    assert.deepEqual(["margin", "range", "mean"].map(id => read(id, 40)[0]), [35, 0, 216]);
+    assert.equal(read("range", 50)[0], null);
+    assert.equal(read("captured", 50)[0], 0);
+    assert.equal(read("retries", 42)[0], null);
+    assert.equal(read("retries", 49)[0], 0);
+    assert.equal(read("retries", 50)[0], null);
+    assert.equal(read("retries", 60)[2], true);
+    assert.equal(read("offset", 66)[0], -18);
 });
