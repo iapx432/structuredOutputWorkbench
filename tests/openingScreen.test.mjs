@@ -164,3 +164,24 @@ test("Connections is a Workbench-level header action, after Licences, not a Doma
     assert.equal(app.get("return-button").hidden, true);
     assert.equal(app.get("opening-screen").hidden, false);
 });
+
+test("the opening screen links to independent browser demos after the activity log", async () => {
+    const opening = html.match(/<main id="opening-screen"[\s\S]*?<\/main>/)[0];
+    assert.ok(opening.includes('href="#proofs-of-concept"'));
+    assert.ok(opening.indexOf('id="proofs-of-concept"') > opening.indexOf('id="activity-log"'));
+    const gallery = opening.slice(opening.indexOf('id="proofs-of-concept"'));
+    const demos = [...gallery.matchAll(/<a\b[^>]*href="\.\/poc\/([\w-]+)\/index\.html"[^>]*>[\s\S]*?<\/a>/g)];
+    assert.deepEqual(demos.map(([, name]) => name).sort(),
+        ["caller-independence", "instrument-detail", "instrument-reach", "portable-research"]);
+    for (const [link, name] of demos) {
+        if (name === "instrument-reach") assert.match(link, /recursive self-improvement \(RSI\)/i);
+        assert.match(link, /target="_blank"/);
+        assert.match(link, /rel="noopener"/);
+        const image = link.match(/<img [^>]*src="([^"]+)"/)[1];
+        const png = await readFile(new URL(image, root));
+        assert.equal(png.toString("ascii", 1, 4), "PNG");
+        assert.equal(png.readUInt32BE(16), png.readUInt32BE(20), name);
+        assert.ok((await readFile(new URL("poc/" + name + "/index.html", root), "utf8")).includes("<title>"));
+    }
+    assert.doesNotMatch(html, /<(?:script|iframe)\b[^>]*src="[^"]*poc\//);
+});

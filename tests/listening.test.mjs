@@ -107,3 +107,11 @@ test("Paul’s notebook selects Eric and uncredited text uses Iris without assig
     assert.equal(preferredVoice(options, undefined, "Eric").voice.voiceURI, "Eric");
     assert.equal(preferredVoice(options.filter(o => o.voice.voiceURI !== "Eric"), narrator), undefined);
 });
+
+test("Iris invites listeners to the gallery in the closing Project Purpose passage", async () => {
+    const text = await readFile(new URL("../docs/reference/project-purpose.md", import.meta.url), "utf8");
+    const closing = speechParts(readGuide(text).at(-1)).join(" ");
+    assert.match(closing, /Proofs of Concept/);
+    assert.match(closing, /Instrument Reach/);
+    assert.doesNotMatch(closing, /https?:|\.html/);
+});

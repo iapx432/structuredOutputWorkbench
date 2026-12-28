@@ -2,7 +2,7 @@
 
 [Investigation backlog](../docs/research/investigations.md) · [Research Strategy](../docs/research/README.md)
 
-Each demonstrator lives one folder below `poc/`. Serve the repository root with Live Server so the demonstrator can reach the same A3 modules as the application. Open the demonstrator’s own page directly. The Workbench home page does not load these projects.
+Each demonstrator lives one folder below `poc/`. Serve the repository root with Live Server so the demonstrator can reach the same A3 modules as the application. The **Proofs of Concept** gallery at the bottom of the [opening page](../index.html#proofs-of-concept) links to the browser demonstrations in new tabs. It displays square screenshots and leaves the code in each demonstration. The Node.js investigations below run from a terminal.
 
 ## Common layout
 
@@ -29,6 +29,7 @@ Use a relative path so the project can also run beneath a hosting subdirectory. 
 
 ## Keep it safe to remove
 
+- For a gallery entry, keep a square browser screenshot in the folder as `preview.png`. Update the opening page link and its check alongside any move or removal.
 - Let demonstrators import relevant A3 modules. Keep dependencies one-way so deleting a demonstrator leaves the application and other experiments intact.
 - Use synthetic fixtures by default. Avoid startup modules that connect to services or change application settings. Pages served from the same origin can share browser storage. Keep disposable state in memory or use a separate demonstrator key.
 - Keep the page, styles, fixtures and checks together. Document how to run any local checks. The root test command targets `tests/*.test.mjs`.
@@ -40,6 +41,7 @@ In the local README, link the investigation, state the question, give the shorte
 
 ## Runnable examples
 
+- [Instrument Reach](instrument-reach/README.md) asks which historical trials can still challenge a proposed instrument revision during a recursive self-improvement review.
 - [IRIS-5 · What survives a smaller view?](instrument-detail/README.md) compares adaptive detail and clipping in a resizable browser instrument.
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
