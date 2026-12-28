@@ -21,7 +21,7 @@ This is using a brillaint suggestion from instagram @kem_glitch:
 
 Kem's suggestion is to ask the model:
 
-`restate in your own words what you think the user's goals and are what problems they are trying to solve`
+`restate in your own words what you think the user's goals are and what problem they are trying to solve`
 
 Here's the response from ChatGPT: 6.3 Astra Extra High:
 
