@@ -4,7 +4,7 @@ import { batches, history, judge, revisions } from "./evidence.js";
 import { dimensions } from "./dimensions.js";
 import { measures, readValue } from "./measures.js";
 import { waveform } from "./cues.js";
-import { speechParts } from "../../js/ui/listening.js";
+import { speechParts } from "../../../js/ui/listening.js";
 
 const at = (title, day, revision = 4) => dimensions.find(d => d.title === title)
     .inspect(history[revisions.findIndex(r => r.id === revision)][day]);

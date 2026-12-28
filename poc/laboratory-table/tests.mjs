@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import "./trace/tests.mjs";
+import "./cycles/tests.mjs";
+import { defaults, follow, validate } from "./state.js";
 import { collect, link, perspectives } from "./signals.js";
-import { features, fold } from "../ways-of-seeing/fold.js";
-import { dimensions } from "../dimension-of-understanding/dimensions.js";
-import { measures } from "../dimension-of-understanding/measures.js";
-import { history } from "../dimension-of-understanding/evidence.js";
+import { features, fold } from "./cycles/fold.js";
+import { dimensions } from "./trace/dimensions.js";
+import { measures } from "./trace/measures.js";
+import { history } from "./trace/evidence.js";
 
 const groups = collect();
 const at = id => groups.find(g => g.batch.id === id);
@@ -21,7 +24,7 @@ test("each signal restores its source and a companion view of the same arrival",
             assert.deepEqual(pair[item.source], item.view);
             for (const [pane, view] of Object.entries(pair)) {
                 assert.equal(view.batch, batch.id);
-                const url = new URL(link(pane, view), "https://example.org/poc/linked-signals/");
+                const url = new URL(link(pane, view), "https://example.org/poc/laboratory-table/");
                 assert.deepEqual(url.searchParams, new URLSearchParams(view));
             }
             const t = pair.trace;
@@ -57,4 +60,33 @@ test("a known exception, missing observations and agreement in error stay distin
     assert.deepEqual(at("B50").items.map(s => s.id), ["loss"]);
     assert.deepEqual(at("B66").items.map(s => s.id), ["shared"]);
     assert.equal(at("B66").both, false);
+});
+
+test("a signal routes linked questions, leaves batch questions intact and cannot move a held view", () => {
+    const focus = { day: 60, slot: 8, signal: "identity-8" };
+    const original = { ...defaults, type: "trace", day: 2, slot: 1, signal: "" };
+    const trace = { ...original, mode: "Linked" };
+    const cycles = { ...original, type: "cycles", mode: "Linked" };
+    const batch = { ...original, mode: "Batch" };
+    const held = { ...original, mode: "Held" };
+    for (const w of [trace, cycles, batch, held]) follow(w, focus, true);
+    assert.equal(trace.revision, 4);
+    assert.equal(trace.dimension, "identity");
+    assert.equal(cycles.by, "case");
+    assert.deepEqual(batch, { ...original, ...focus, mode: "Batch" });
+    assert.deepEqual(held, { ...original, mode: "Held" });
+    follow(trace, { day: 61, slot: 8, signal: "" });
+    assert.deepEqual([trace.day, trace.slot, trace.dimension, trace.revision], [61, 8, "identity", 4]);
+});
+
+test("the complete layout must identify valid instruments and arrivals before replacing a table", () => {
+    const focus = { day: 60, slot: 8, signal: "cycle-8" };
+    const w = { ...defaults, ...focus, type: "trace", mode: "Batch", x: 1, y: 1, width: 400, height: 300, z: 1 };
+    const saved = { version: 1, fixture: "synthetic-84-2026", focus, size: [1200, 800], windows: [w] };
+    assert.deepEqual(validate(JSON.parse(JSON.stringify(saved))), saved);
+    for (const change of [{ slot: 7 }, { revision: 6 }, { mode: "Copy" }, { type: "other" }, { width: 0 }]) {
+        assert.throws(() => validate({ ...saved, windows: [w, { ...w, ...change }] }));
+    }
+    assert.throws(() => validate({ ...saved, focus: { ...focus, signal: "unknown" } }));
+    assert.throws(() => validate({ ...saved, fixture: "different-population" }));
 });

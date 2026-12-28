@@ -185,20 +185,3 @@ nav strong { margin-right: 6px; }
 
 .subtitle { color: var(--mint); }
 #lineListen { font-size: 13px; margin-top: 14px; }
-.embedded main { padding: 0; }
-.embedded :is(header, .heading, .intro, nav, .notes, #lineListen, #listen) { display: none; }
-.embedded .panel { --inset: 11px; padding-top: 10px; margin: 0; border: 0; }
-.embedded .controls { gap: 6px; }
-.embedded .axis { flex: 1 1 100%; }
-.embedded .buttons :is(select,strong) { flex: 1; }
-.embedded .buttons button { width: 35px; height: 31px; }
-.embedded #dimension { height: 31px; }
-.embedded #prompt { margin: 10px 0 6px; display: block; }
-.embedded h2 { font-size: 14px; }
-.embedded #plot { margin-top: 10px; }
-.embedded .strip { height: 15px; }
-.embedded #tracePlot { height: 90px; }
-.embedded .lane { padding-block: 3px 5px; row-gap: 2px; }
-.embedded .inspection { padding-block: 9px; }
-.embedded dl { margin-block: 8px; }
-.embedded .graphControls { padding-block: 6px; }

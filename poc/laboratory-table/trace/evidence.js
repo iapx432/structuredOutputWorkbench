@@ -1,5 +1,5 @@
-import { batches, limit } from "../shared/acquisition.js";
-export { batches, limit, plan } from "../shared/acquisition.js";
+import { batches, limit } from "../acquisition.js";
+export { batches, limit, plan } from "../acquisition.js";
 
 export const referenceRevision = 5;
 export const revisions = [

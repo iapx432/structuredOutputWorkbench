@@ -1,6 +1,6 @@
-import { batches } from "../shared/acquisition.js";
-import { traceSignals } from "../dimension-of-understanding/signals.js";
-import { cycleSignals } from "../ways-of-seeing/signals.js";
+import { batches } from "./acquisition.js";
+import { traceSignals } from "./trace/signals.js";
+import { cycleSignals } from "./cycles/signals.js";
 
 // Address the same recorded arrival from both sides. A shared batch is
 // context, not corroboration. Never infer a missing reading from its neighbour.
@@ -31,6 +31,6 @@ export function perspectives(group, item) {
 }
 
 export function link(pane, view) {
-    const folder = pane === "trace" ? "dimension-of-understanding" : "ways-of-seeing";
-    return "../" + folder + "/index.html?" + new URLSearchParams(view);
+    const folder = pane === "trace" ? "trace" : "cycles";
+    return "./" + folder + "/index.html?" + new URLSearchParams(view);
 }

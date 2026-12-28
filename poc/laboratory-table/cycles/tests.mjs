@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { features, fold } from "./fold.js";
-import { batches } from "../shared/acquisition.js";
+import { batches } from "../acquisition.js";
 
 test("changing period or grouping preserves all arrivals and the unknown flags", () => {
     const before = JSON.stringify(batches);

@@ -1,5 +1,4 @@
-import { open } from "../../js/welcomeGuides.js";
-import { onView, reportView } from "../shared/view.js";
+import { open } from "../../../js/welcomeGuides.js";
 import { features, fold } from "./fold.js";
 
 const $ = id => document.getElementById(id);
@@ -36,7 +35,6 @@ function inspect(cell, focus) {
         if (r.batch === batch) item.className = "chosen";
         return item;
     }));
-    reportView({ batch, feature: feature.id, period, by, key: cell.key });
 }
 
 function drawStrip(days, rows) {
@@ -144,9 +142,11 @@ $("listen").onclick = () => {
     $("welcome-guides").scrollIntoView({ block: "nearest" });
 };
 
-onView(state => {
+function restoreView(state) {
     period = Number.isInteger(+state.period) && state.period >= 1 && state.period <= 14 ? +state.period : 7;
     by = state.by === "case" ? "case" : "slot";
     feature = features.find(f => f.id === state.feature) ?? features[0];
     render(state.batch, String(state.key));
-});
+}
+
+restoreView(Object.fromEntries(new URLSearchParams(location.search)));

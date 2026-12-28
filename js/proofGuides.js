@@ -1,14 +1,26 @@
-import { readProof } from "./ui/listening.js";
+import { readGuide, readProof } from "./ui/listening.js";
 import { open } from "./welcomeGuides.js";
 
 // Narrate the gallery itself so editing a description updates its spoken version.
 const links = [...document.querySelectorAll(".proof-gallery a.proof")];
-const parts = links.map(link => readProof(
-    link.querySelector("h3").textContent,
-    [...link.querySelectorAll("p")].map(p => p.textContent)
-));
+const parts = [];
+// A proof can add a longer tour after its introduction. Keep the two visible
+// paragraphs and every subsequent starting point usable if a tour is missing.
+const entries = await Promise.all(links.map(async link => {
+    const intro = readProof(link.querySelector("h3").textContent,
+        [...link.querySelectorAll("p")].map(p => p.textContent));
+    if (link.dataset.tour) {
+        try {
+            const response = await fetch(link.dataset.tour);
+            if (response.ok) return [intro, ...readGuide(await response.text())];
+        } catch { /* The gallery description still stands on its own. */ }
+    }
+    return [intro];
+}));
 
-links.forEach((link, startIndex) => {
+links.forEach((link, i) => {
+    const startIndex = parts.length;
+    parts.push(...entries[i]);
     const row = document.createElement("div");
     row.className = "proof-entry";
     const host = document.createElement("div");

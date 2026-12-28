@@ -61,20 +61,6 @@ footer{border-top:1px solid var(--line);padding-top:15px;font-size:13px;color:va
 #listen { font-size: 14px; }
 #readingnote p { max-width: 86ch; }
 #insight { font-size: 14px; margin-top: 10px; }
-.embedded { padding: 0; }
-.embedded :is(header,h1,.intro,details,aside,footer,.listening,#help) { display: none; }
-.embedded .panel { padding: 11px; border-radius: 0; border: 0; }
-.embedded .grid { gap: 3px; margin: 9px 0 12px; }
-.embedded .cell { min-height: 25px; }
-.embedded .top { padding-top: 10px; gap: 8px; }
-.embedded .axis { margin-bottom: 9px; }
-.embedded h2 { font-size: 16px; }
-.embedded #summary { font-size: 13px; margin-top: 9px; }
-.embedded .day { grid-template-rows: repeat(8, 6px); }
-.embedded #strip { margin-top: 6px; }
-.embedded .row { gap: 6px; }
-.embedded .legend { gap: 9px; }
-.embedded #helpGrid { margin-top: 6px; }
 @media (max-width:370px) {
     .grid { gap: 1px; }
     .cell { font-size: 11px; }

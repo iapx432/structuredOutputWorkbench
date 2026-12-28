@@ -1,7 +1,6 @@
-import { onView, reportView } from "../shared/view.js";
 import { measures } from "./measures.js";
 import { createTrace } from "./trace.js";
-import { open, close } from "../../js/welcomeGuides.js";
+import { open, close } from "../../../js/welcomeGuides.js";
 import { batches, revisions, history, referenceRevision } from "./evidence.js";
 import { dimensions } from "./dimensions.js";
 import { createCues } from "./cues.js";
@@ -133,9 +132,6 @@ function displaySelection() {
     }));
     const line = trace.draw(view);
     $("announce").textContent = d.title + ". " + caption + ". " + line;
-    reportView({
-        batch: batch.id, revision: reading.revision.id, dimension: d.id, attribute: measures[view.attribute].id
-    });
     populateCases(reading);
 }
 
@@ -225,7 +221,7 @@ $("lineListen").onclick = () => {
     $("welcome-guides").scrollIntoView({ block: "nearest" });
 };
 
-onView(({ batch, revision, dimension, attribute }) => {
+function restoreView({ batch, revision, dimension, attribute }) {
     const choose = (items, id, fallback) => {
         const index = items.findIndex(item => String(item.id) === String(id));
         return index < 0 ? fallback : index;
@@ -236,4 +232,6 @@ onView(({ batch, revision, dimension, attribute }) => {
     view.dimension = choose(dimensions, dimension, 10);
     view.attribute = choose(measures, attribute, 0);
     renderDimension();
-});
+}
+
+restoreView(Object.fromEntries(new URLSearchParams(location.search)));

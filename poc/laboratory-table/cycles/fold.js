@@ -1,4 +1,4 @@
-import { batches, limit } from "../shared/acquisition.js";
+import { batches, limit } from "../acquisition.js";
 
 // A null observation never contributes to a denominator. An unsupported
 // format is outside the sequence. An unrecorded day still occupies its slot.
