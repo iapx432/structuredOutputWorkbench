@@ -11,6 +11,16 @@ export function readGuide(markdown) {
     });
 }
 
+// Keep the visible control names on screen and expand the symbols for speech.
+export function readProof(title, paragraphs) {
+    return {
+        title: title.trim(),
+        text: paragraphs.map(p => p.trim()).join("\n")
+            .replaceAll("Δ vs R5", "delta versus revision five")
+            .replace(/\bE2\b/g, "E two")
+    };
+}
+
 // An audible passage can span several short browser utterances.
 export function speechParts({ title, text }) {
     const heading = /[.?!]$/.test(title) ? title : title + ".";

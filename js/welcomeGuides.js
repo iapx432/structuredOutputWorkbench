@@ -31,8 +31,8 @@ root.insertAdjacentHTML("beforeend", `
       </div>
     </div>`);
 
-const find = selector => root.querySelector(selector);
-const panel = find(".listen-panel");
+const panel = root.querySelector(".listen-panel");
+const find = selector => panel.querySelector(selector);
 const toggle = find(".listen-toggle");
 const choices = find("select");
 const run = find(".listen-run");
@@ -138,6 +138,7 @@ function select(i, { explicitRun = false, automatic = false } = {}) {
     speaker?.stop();
     index = i;
     const part = guide.parts[i];
+    guide.onPassage?.(i);
     if (part.contributor) {
         selectVoice();
         find(".listen-title").title = "Written by " + part.contributor;
@@ -212,14 +213,17 @@ toggle.onclick = () => {
 };
 
 export function open(next) {
-    if (guide?.button === next.button) {
+    if (guide?.button === next.button && (next.startIndex === undefined || index === next.startIndex)) {
         resizeToStep(3);
         return;
     }
     panel.style.width = panel.style.height = "";
     close();
     guide = next;
-    index = 0;
+    // Keep one speaker and one set of controls, even for guides lower down the page.
+    const host = guide.host ?? root;
+    if (panel.parentElement !== host) host.append(panel);
+    index = guide.startIndex ?? 0;
     if (guide.confirmOnline) approved.clear();
     refreshVoices();
     if (guide.author) find(".listen-title").title = "Written by " + guide.author;
@@ -241,7 +245,7 @@ export function open(next) {
         button.onclick = () => select(i);
         return button;
     }));
-    select(0);
+    select(index);
 }
 
 run.onclick = () => select(index, { explicitRun: true });
