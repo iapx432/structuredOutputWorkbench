@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Instrument Reach · Structured Output Workbench</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<main>
+  <header class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M1.8 14v5M9 8v11M16 2v17M23 11v8M30 6v13M37 1v18"/></svg>Structured Output Workbench</div><span class="tag">Proof of concept · Synthetic evidence</span></header>
+  <div class="intro row">
+    <div><h1>Instrument Reach</h1><p>Which past opportunities can we still judge from the evidence that survives?</p></div>
+    <div class="group"><span class="muted">Simulated RSI review</span> <b>28 Dec 2026</b></div>
+  </div>
+  <p class="question">Imagine the laboratory proposes a change to its own timing instrument through recursive self-improvement (RSI). Before you approve revision 5, compare it with an earlier revision. What changes when both can read older trials?</p>
+  <section class="row controls" aria-label="Review settings">
+    <label class="group">Measure <select id="claim"><option value="total">Time to acceptance</option><option value="first">Time to first outcome</option></select></label>
+    <label class="group">Pair R5 with <select id="peer"><option value="4">R4 · incumbent</option><option value="3">R3</option><option value="2">R2</option><option value="1">R1</option></select></label>
+    <label class="switch"><input type="checkbox" id="bridge"><i aria-hidden="true"></i>Use verified E2 mapping for R5</label>
+  </section>
+  <section class="panel" aria-label="Acquisition history">
+    <div class="board">
+      <div class="row">
+        <div class="tabs" role="group" aria-label="Colour segments by"><button data-lens="reach">Reach</button><button data-lens="path">Evidence path</button><button data-lens="delta">Δ vs R5</button></div>
+        <span class="hint">84 daily opportunities · acquisition time → <b>Now</b></span>
+      </div>
+      <div id="legend" class="legend"></div>
+      <div id="eras" class="eras"></div>
+      <div id="plot"></div>
+    </div>
+    <div class="pair">
+      <div id="common"></div>
+      <div id="effect" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="panel inspect" aria-label="Selected opportunity">
+    <div class="row">
+      <div class="nav"><button id="prev" aria-label="Previous day">←</button><span id="which"></span><button id="next" aria-label="Next day">→</button></div>
+      <div class="tools"><button id="edge">Oldest pair</button><button id="gap">Capture gap</button><button id="diff">Next Δ</button></div>
+    </div>
+    <div id="detail" aria-live="polite"></div>
+  </section>
+  <details>
+    <summary>How to read the traces and challenge the comparison</summary>
+    <p>Each column represents one planned trial on its scheduled date. A separate register tells us it existed even when the recorder lost its events. Every row is a revision of the same timing instrument. Select a segment to inspect its evidence. Selecting a historical row also pairs that revision with R5. Use the arrow keys to move by one day and Home or End to jump to an edge.</p>
+    <p><b>Reach</b> means the revision can answer the selected question on that particular record through a supported path with sufficient evidence. An internal break matters even when an older case is accessible. Out of reach includes unsupported formats and missing prerequisites. A striped red gap is a known loss during capture. Gold stripes mean we have yet to check the path for that case.</p>
+    <p><b>Evidence path</b> separates direct readings from those made through a verified conversion. E1 stored total duration only. E2 stored dispatch and acceptance times. E3 and E4 both supply the first outcome time. They represent different event formats, so a revision may support one and need a mapping for the other. Each era spans 21 days. The E2 switch changes the paths available to R5. It cannot recover an intermediate event the recorder never observed.</p>
+    <p><b>Δ vs R5</b> compares R5 minus each historical reading, in milliseconds, on exactly the same opportunity. The R5 row shows the reference population. A positive or negative difference is a direction, without any judgement about improvement. The common row always shows joint reach, independent of the colour setting. Only trials where both revisions can answer the same question have a delta.</p>
+    <p><b>Simulation.</b> A request goes out each day. The first attempt may succeed or require a retry before acceptance. The reference clock starts at dispatch. R5 caps durations at 250 ms. R2 rounds down to tens of milliseconds. Other supported paths return the recorded duration. On 24 November the recorder lost the events. For R3 on 29 November and R2 on 15 December the replay checks are outstanding. This study models approved mappings and their limits. It does not run production instruments or authorise a release.</p>
+    <p><b>At the gate.</b> Keep every required case in the register, including the ones that cannot be compared. A release decision also needs the protected claims, the evidence requirements and independent checks. This display answers the narrower question of which comparisons we can make.</p>
+  </details>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

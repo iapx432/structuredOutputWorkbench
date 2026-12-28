@@ -162,6 +162,51 @@ summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accen
     .project-purpose-logo { animation: none; }
 }
 
+.purpose-heading, .proof-gallery header { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
+.purpose-heading a { font-size: 13px; }
+.panel.proof-gallery { min-width: 0; padding-bottom: 0; scroll-margin-top: 110px; }
+.proof-gallery header { padding: 4px 0 16px; }
+.proof-gallery header > div { flex: 1 1 420px; }
+.proof-gallery h2 { font-size: 18px; }
+.proof-author { display: flex; align-items: center; gap: 10px; font-size: 12px; text-decoration: none; }
+.proof-author img { object-fit: cover; border-bottom: 3px solid var(--contributor); border-radius: 4px; }
+.proof-author strong { display: block; color: #e8eaf0; font-size: 13px; margin-bottom: 4px; }
+.proof {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+}
+.proof img { grid-row: 1 / 4; border: 1px solid #48505e; border-radius: 6px; }
+.proof h3 { align-self: end; margin: 0; font-size: 16px; font-weight: 600; }
+.new-tab {
+    display: inline-block;
+    width: .6em;
+    height: .6em;
+    margin-left: .18em;
+    border-top: .1em solid;
+    border-right: .1em solid;
+    vertical-align: .1em;
+}
+.new-tab::before { content: ""; display: block; border-top: .1em solid; transform-origin: top right; transform: rotate(-45deg) scaleX(1.45); }
+.proof p { margin: 0; font-size: 14px; color: #d6dbe5; line-height: 1.5; text-wrap: pretty; }
+.proof p:last-child { align-self: start; color: var(--muted); font-size: 13px; }
+.proof strong { color: #d6dbe5; font-weight: 600; }
+.proof:is(:hover, :focus-visible) h3, .proof-author:is(:hover, :focus-visible) > span { text-decoration: underline; }
+.proof:is(:hover, :focus-visible) img { border-color: var(--accent); }
+
+@media (max-width: 640px) {
+    .panel.proof-gallery { scroll-margin-top: 160px; }
+    .proof { gap: 9px 14px; }
+    .proof img { grid-row: auto; width: 76px; height: 76px; }
+    .proof h3 { align-self: center; }
+    .proof p { grid-column: 1 / -1; }
+}
+
 /* The footer and clipboard share one logical address. */
 #address-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 #address-bar button { background: transparent; color: inherit; border: 0; cursor: pointer; padding: 0; }

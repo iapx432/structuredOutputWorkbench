@@ -480,6 +480,10 @@
     "title": "IRIS-5 · What survives a smaller view?"
   },
   {
+    "path": "poc/instrument-reach/README.md",
+    "title": "Instrument Reach"
+  },
+  {
     "path": "poc/portable-research/README.md",
     "title": "What travelled with the experiment?"
   }

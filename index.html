@@ -30,7 +30,10 @@
         <section class="intro-panel" aria-labelledby="purpose-heading">
             <img class="project-purpose-logo" src="./assets/icons/icon-logo-openmatrixproject.webp" alt="OpenMatrixProject">
             <div class="project-purpose-copy">
-                <h2 id="purpose-heading">Project purpose</h2>
+                <div class="purpose-heading">
+                    <h2 id="purpose-heading">Project purpose</h2>
+                    <a href="#proofs-of-concept">Proofs of Concept <span aria-hidden="true">↓</span></a>
+                </div>
             <p class="intro-copy">Investigate through experimentation how to improve the quality of structured output from large language models. The workbench is domain-neutral and supports the controlled development of interpretation assets, the capture of experimental evidence and the investigation of outcomes.</p>
                 <div class="listening" id="welcome-guides" role="group" aria-label="Welcome guides">
                     <div class="listen-row">
@@ -146,6 +149,47 @@
             <summary>Activity log</summary>
             <div class="activity-log disclosure-content" id="activity-log" aria-live="polite"></div>
         </details>
+
+        <section class="panel proof-gallery" id="proofs-of-concept" aria-labelledby="proofs-heading">
+            <header>
+                <div>
+                    <h2 id="proofs-heading">Proofs of Concept</h2>
+                    <p class="panel-copy">Pick a question and try it in a new tab. Each demonstration uses synthetic evidence and runs without a database or a model.</p>
+                </div>
+                <a class="proof-author" href="./documentation.html?document=docs/development/team/iris/iris.md" target="_blank" rel="noopener">
+                    <img src="./docs/development/team/iris/iris.png" data-contributor="iris" alt="" width="48" height="48" loading="lazy">
+                    <span><strong>[{ Iris }] · AI Lead</strong>Engineering notebook <span class="new-tab" aria-hidden="true"></span></span>
+                </a>
+            </header>
+
+            <a class="proof" href="./poc/instrument-reach/index.html" target="_blank" rel="noopener" aria-labelledby="reach-title">
+                <img src="./poc/instrument-reach/preview.png" alt="" width="120" height="120" loading="lazy">
+                <h3 id="reach-title">Instrument Reach <span class="new-tab" aria-hidden="true"></span></h3>
+                <p>Could an instrument appear to improve because it can no longer see its hardest cases? Before approving a revision proposed through recursive self-improvement (RSI), we need to know which past trials can still challenge it.</p>
+                <p>Switch on the <strong>E2 mapping</strong> and select <strong>Δ vs R5</strong>. Which disagreements come into view? Which gap remains?</p>
+            </a>
+
+            <a class="proof" href="./poc/instrument-detail/index.html" target="_blank" rel="noopener" aria-labelledby="detail-title">
+                <img src="./poc/instrument-detail/preview.png" alt="" width="120" height="120" loading="lazy">
+                <h3 id="detail-title">What survives a smaller view? <span class="new-tab" aria-hidden="true"></span></h3>
+                <p>Two revisions each have 47 failed observations. Which performed better? Decide what you need to see before you shrink the instrument.</p>
+                <p>Choose <strong>Compact</strong>, then switch from <strong>Observation failure rate</strong> to <strong>Failed Unit Tests</strong>. Does your answer change?</p>
+            </a>
+
+            <a class="proof" href="./poc/caller-independence/index.html" target="_blank" rel="noopener" aria-labelledby="resume-title">
+                <img src="./poc/caller-independence/preview.png" alt="" width="120" height="120" loading="lazy">
+                <h3 id="resume-title">Who may resume Batch A? <span class="new-tab" aria-hidden="true"></span></h3>
+                <p>A request to resume Batch A is already on its way when Paul gives his approval. Should the laboratory honour it?</p>
+                <p>Choose <strong>Paul approves after dispatch</strong> and press <strong>Resume</strong>. Do the button, direct call and simulated LabScript agree?</p>
+            </a>
+
+            <a class="proof" href="./poc/portable-research/index.html" target="_blank" rel="noopener" aria-labelledby="portable-title">
+                <img src="./poc/portable-research/preview.png" alt="" width="120" height="120" loading="lazy">
+                <h3 id="portable-title">What travelled with the experiment? <span class="new-tab" aria-hidden="true"></span></h3>
+                <p>Two laboratories return the same number of failed tests. Would you send the same test back for investigation?</p>
+                <p>Compare the verdicts under <strong>Same count</strong>. Then try <strong>Same responses</strong>. Did the inputs match?</p>
+            </a>
+        </section>
     </main>
 
     <main id="workspace-screen" class="page-layout" hidden>

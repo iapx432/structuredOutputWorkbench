@@ -30,3 +30,5 @@ A3 is the application at the root of this repository. We’re building the found
 A good first question for a journey planner is whether its job ends at understanding a request or extends to choosing a route. The answer changes what you would consider a mistake.
 
 When you’re ready, select Installation guide on this page. You can pause at any step. The earlier A2 application lives in its own folder and uses a separate database. Leave it intact as a reference.
+
+There’s something you can try before you install a thing. At the bottom of the opening page, under Proofs of Concept, you’ll find a few of the questions we’re exploring. I’d start with Instrument Reach. Suppose two instruments start agreeing more often. What if one of them has simply lost sight of the cases where they disagree? Try it for yourself. I’d love to know what you see.
