@@ -476,6 +476,10 @@
     "title": "What can change between review and commit?"
   },
   {
+    "path": "poc/dimension-of-understanding/README.md",
+    "title": "Dimension of Understanding"
+  },
+  {
     "path": "poc/instrument-detail/README.md",
     "title": "IRIS-5 · What survives a smaller view?"
   },

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createSpeaker, readGuide, speechParts } from "../js/ui/listening.js";
+import { createSpeaker, readGuide, readProof, speechParts } from "../js/ui/listening.js";
 
 test("the opening page offers both guides before connection, in short spoken passages", async () => {
     const root = new URL("../", import.meta.url);
@@ -114,4 +114,22 @@ test("Iris invites listeners to the gallery in the closing Project Purpose passa
     assert.match(closing, /Proofs of Concept/);
     assert.match(closing, /Instrument Reach/);
     assert.doesNotMatch(closing, /https?:|\.html/);
+});
+
+test("each gallery passage speaks its title and both paragraphs, including the delta control", async () => {
+    const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+    const links = [...html.matchAll(/<a class="proof"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.ok(links.length);
+    for (const [, body] of links) {
+        const text = body.replace(/<\/?(?:span|strong)\b[^>]*>/g, "");
+        const title = text.match(/<h3[^>]*>([^<]+)<\/h3>/)[1].trim();
+        const paragraphs = [...text.matchAll(/<p>([^<]+)<\/p>/g)].map(m => m[1]);
+        assert.equal(paragraphs.length, 2, title);
+        const spoken = speechParts(readProof(title, paragraphs)).join(" ");
+        assert.ok(spoken.startsWith(title));
+        assert.ok(spoken.includes(paragraphs[0]));
+        if (title === "Instrument Reach") {
+            assert.match(spoken, /E two mapping and select delta versus revision five/);
+        } else assert.ok(spoken.includes(paragraphs[1]));
+    }
 });

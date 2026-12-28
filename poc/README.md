@@ -2,7 +2,7 @@
 
 [Investigation backlog](../docs/research/investigations.md) · [Research Strategy](../docs/research/README.md)
 
-Each demonstrator lives one folder below `poc/`. Serve the repository root with Live Server so the demonstrator can reach the same A3 modules as the application. The **Proofs of Concept** gallery at the bottom of the [opening page](../index.html#proofs-of-concept) links to the browser demonstrations in new tabs. It displays square screenshots and leaves the code in each demonstration. The Node.js investigations below run from a terminal.
+Each demonstrator lives one folder below `poc/`. Serve the repository root with Live Server so the demonstrator can reach the same A3 modules as the application. The **Proofs of Concept** gallery at the bottom of the [opening page](../index.html#proofs-of-concept) links to the browser demonstrations in new tabs. Choose **Listen** beside a description to hear it. **Play all** continues through the remaining descriptions. Each entry uses a square screenshot and keeps its code in the demonstration. The Node.js investigations below run from a terminal.
 
 ## Common layout
 
@@ -42,6 +42,7 @@ In the local README, link the investigation, state the question, give the shorte
 ## Runnable examples
 
 - [Instrument Reach](instrument-reach/README.md) asks which historical trials can still challenge a proposed instrument revision during a recursive self-improvement review.
+- [Dimension of Understanding](dimension-of-understanding/README.md) keeps the same batch in view while eleven questions test an apparent improvement.
 - [IRIS-5 · What survives a smaller view?](instrument-detail/README.md) compares adaptive detail and clipping in a resizable browser instrument.
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
