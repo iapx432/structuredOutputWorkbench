@@ -35,14 +35,16 @@ Use a relative path so the project can also run beneath a hosting subdirectory. 
 - Keep the page, styles, fixtures and checks together. Document how to run any local checks. The root test command targets `tests/*.test.mjs`.
 - If a useful capability emerges, review its application design and tests separately. Keep A2 sealed.
 
+The [Laboratory Table](laboratory-table/README.md) keeps its four instruments, synthetic arrivals and [spoken tour](laboratory-table/tour.md) together. The two detailed views open from the table. The gallery and the table both read the same tour.
+
 ## What to leave for the next investigator
 
 In the local README, link the investigation, state the question, give the shortest reproduction steps and identify the evidence that would change the recommendation. Record the tested revision, browser, observations and remaining uncertainty when available.
 
 ## Runnable examples
 
+- [Laboratory Table](laboratory-table/README.md) links Dimension of Understanding, Signals of Interest, Ways of Seeing and the arrival inspector. Choose which instruments follow a selection and which hold a reading for comparison.
 - [Instrument Reach](instrument-reach/README.md) asks which historical trials can still challenge a proposed instrument revision during a recursive self-improvement review.
-- [Dimension of Understanding](dimension-of-understanding/README.md) keeps the same batch in view while eleven questions test an apparent improvement.
 - [IRIS-5 · What survives a smaller view?](instrument-detail/README.md) compares adaptive detail and clipping in a resizable browser instrument.
 - [IRIS-6 · Does this address still identify what I reviewed?](address-intent/README.md) uses Node.js and synthetic data to test reviewed instructions.
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.

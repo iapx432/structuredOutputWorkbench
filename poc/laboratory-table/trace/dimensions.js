@@ -25,6 +25,7 @@ function unavailable(r) {
 
 export const dimensions = [
     {
+        id: "result",
         title: "Reported result",
         question: "How many of the cases judged by each revision passed the timing test?",
         description: "On the twenty second of November, revision four passed six cases out of eight. The next day it passed all eight. What would convince you that something improved?",
@@ -37,6 +38,7 @@ export const dimensions = [
         )
     },
     {
+        id: "size",
         title: "Population size",
         question: "How many of the eight registered arrivals reached a verdict?",
         description: "I’d check the denominator first. On both days, revision four judged eight cases. Is that enough to tell us we repeated the same test?",
@@ -46,6 +48,7 @@ export const dimensions = [
             [["Registered", r.rows.length], ["Recorded", r.captured.length], ["Judged", r.judged.length]])
     },
     {
+        id: "identity",
         title: "Population identity",
         question: "Did we judge the cases we intended to test, even when the numbers match?",
         description: "The two cases that failed, G and H, disappeared. Two different cases took their places. We still don’t know whether either failure was fixed.",
@@ -60,6 +63,7 @@ export const dimensions = [
         }
     },
     {
+        id: "adequacy",
         title: "Evidence adequacy",
         question: "Did the recorder preserve a time for every arrival in the register?",
         description: "A separate register tells us a request arrived. On the twenty fourth of November, what can that register still tell us when the recorder loses its trace?",
@@ -71,6 +75,7 @@ export const dimensions = [
              ["Independent times", ratio(r.rows.filter(a => a.control !== null).length, n)]])
     },
     {
+        id: "eligibility",
         title: "Eligibility",
         question: "Which captured cases did the instrument exclude before judging the result?",
         description: "A time can be on record and still be excluded from the result. Compare revisions five and four on a day when someone had to try again.",
@@ -80,6 +85,7 @@ export const dimensions = [
              ["Excluded", ids(r.excluded)]])
     },
     {
+        id: "reach",
         title: "Instrument reach",
         question: "Which revisions can read this evidence directly or through a verified mapping?",
         description: "An earlier instrument may need help to read a newer format. Which parts of this history could still challenge a change?",
@@ -89,6 +95,7 @@ export const dimensions = [
              ["Readable times", ratio(r.captured.length, n)]])
     },
     {
+        id: "build",
         title: "Workbench version",
         question: "Which Workbench build acquired this batch, and which format did it write?",
         description: "The same Workbench collected the evidence for every row. If a change affects them all at once, I’d want to know what changed at acquisition.",
@@ -99,6 +106,7 @@ export const dimensions = [
             [["Acquisition build", r.batch.version], ["Format", r.batch.format], ["Recorded", ratio(r.captured.length, n)]])
     },
     {
+        id: "difference",
         title: "Differential behaviour",
         question: "Where did an earlier revision disagree with R5 about the same case?",
         description: "I’d compare the verdicts one case at a time. Where they agree, could both instruments still be wrong?",
@@ -116,6 +124,7 @@ export const dimensions = [
         }
     },
     {
+        id: "shared-error",
         title: "Common-mode error",
         question: "Where do R5 and an earlier revision agree, yet both contradict the independent clock?",
         description: "On the tenth of December, both revisions passed case H at two hundred and forty five milliseconds. The independent clock recorded two hundred and sixty three. That crosses the limit of two hundred and fifty.",
@@ -133,6 +142,7 @@ export const dimensions = [
         }
     },
     {
+        id: "fidelity",
         title: "Evidence fidelity",
         question: "How far was the recorded time from the independent clock on the same arrival?",
         description: "On the tenth of December the recorder was eighteen milliseconds low on all eight cases. Only one verdict changed. Which count would you use to describe the problem?",
@@ -149,6 +159,7 @@ export const dimensions = [
         }
     },
     {
+        id: "boundary",
         title: "Boundary sensitivity",
         question: "Which verdicts would change if a recorded time moved by five milliseconds?",
         description: "Move each time five milliseconds in either direction. The original evidence stays intact. Which decisions depend on that last little bit of precision?",

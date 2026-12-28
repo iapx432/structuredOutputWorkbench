@@ -133,3 +133,21 @@ test("each gallery passage speaks its title and both paragraphs, including the d
         } else assert.ok(spoken.includes(paragraphs[1]));
     }
 });
+
+test("the first gallery entry and the table share one continuous Iris tour with selectable passages", async () => {
+    const root = new URL("../", import.meta.url);
+    const home = await readFile(new URL("index.html", root), "utf8");
+    const table = new URL("poc/laboratory-table/index.html", root);
+    const html = await readFile(table, "utf8");
+    const tour = new URL(home.match(/<a class="proof"[^>]*data-tour="([^"]+)"/)[1], root);
+    assert.equal(tour.href, new URL(html.match(/<a href="([^"]+)">Listen<\/a>/)[1], table).href);
+    const markdown = await readFile(tour, "utf8");
+    assert.match(markdown, /^narrator: iris$/m);
+    const parts = readGuide(markdown);
+    assert.equal(parts.length, 13);
+    const utterances = parts.flatMap(speechParts);
+    assert.ok(utterances.every(line => line.length <= 190));
+    const speech = utterances.join(" ");
+    assert.match(speech, /batch sixty one.*How does this look from over there\?/);
+    assert.match(speech, /The experimenter is the choreographer.*stillness is part of the choreography\.$/);
+});

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="dark">
+        <title>The laboratory table · Structured Output Workbench</title>
+        <link rel="stylesheet" href="../../css/listening.css">
+        <link rel="stylesheet" href="style.css">
+        <script type="module" src="main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <div class="crumb">
+                    <svg width="28" height="28" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 10 16 3l14 7-14 7z M2 16l14 7 14-7 M2 22l14 7 14-7"></path>
+                    </svg>
+                    <span>Structured Output Workbench</span>
+                    <i>›</i>
+                    <h1>Laboratory Table</h1>
+                    <em>Synthetic evidence</em>
+                </div>
+                <nav>
+                    <div id="welcome-guides">
+                        <a href="tour.md">Listen</a>
+                    </div>
+                    <button id="guide" title="How to use the table">Guide</button>
+                    <button id="layout" aria-haspopup="true">Layout <span>⌄</span>
+                    </button>
+                    <button id="add" aria-haspopup="true">
+                        <b>＋</b> Instrument</button>
+                </nav>
+            </header>
+            <section class="focus" aria-label="Shared selection">
+                <div class="pair">
+                    <button data-step="-1" aria-label="Previous batch">←</button>
+                    <select id="batch" aria-label="Shared batch"></select>
+                    <button data-step="1" aria-label="Next batch">→</button>
+                </div>
+                <div class="timeline">
+                    <div id="rail" role="slider" tabindex="0" aria-label="Batch in acquisition order" aria-valuemin="1" aria-valuemax="84"></div>
+                    <div class="ticks">
+                        <span>6 Oct</span>
+                        <span>Signals by batch</span>
+                        <span>28 Dec</span>
+                    </div>
+                </div>
+                <select id="position" aria-label="Position within shared batch"></select>
+            </section>
+            <section id="surface" aria-label="Instrument table">
+                <div id="empty" hidden>
+                    <h2>What would you like to look at?</h2>
+                    <button id="first">＋ Add an instrument</button>
+                </div>
+            </section>
+            <footer>
+                <span id="foot"></span>
+                <span id="hint">Drag a title to move · Resize from the corner · Double-click a title to expand</span>
+            </footer>
+            <div id="menu" hidden></div>
+            <dialog aria-labelledby="intro">
+                <div class="guidehead">
+                    <h2 id="intro">A place to put the question</h2>
+                    <button id="dismiss">Done</button>
+                </div>
+                <p class="invitation">The experimenter is the choreographer. The experiment is the music. The instruments are the dancers.</p>
+                <p>How does this look from over there? <button id="narrate" class="listen-guide">Listen to Iris</button>
+                </p>
+                <p>Start at B61. Choose <strong>Same slot, different case</strong> in Signals. Watch what changes on the left and right. Then make a copy of one view with the overlapping squares in its title bar.</p>
+                <dl>
+                    <dt>Linked</dt>
+                    <dd>Move together. Selecting a signal also sets the questions in Trace and Ways of Seeing.</dd>
+                    <dt>Batch</dt>
+                    <dd>Follow the shared batch and position. Keep this instrument’s own question, measure and revision or its cycle settings. Moving to another batch keeps the position, whose occupant can change.</dd>
+                    <dt>Held</dt>
+                    <dd>Explore independently. Changes stay in this window. Rejoin to pick up the current selection.</dd>
+                </dl>
+                <p>Change the batch with the left and right arrows. Drag the strip above the table or the numerical trace. The strip counts trace signals in green and cycle signals in amber. On the line, hollow points indicate partial coverage and a break indicates an unavailable value. In a trace, use up and down to change the question. In Ways of Seeing, select a cell and follow a particular arrival.</p>
+                <p>Move and resize instruments with the mouse or touch. For keyboard control, focus a title or a resize corner and use the arrows. Hold Shift for a larger step. Press Escape to leave an expanded view.</p>
+                <p>Layout lets you save an arrangement as a small local file. It contains view settings and positions. All 84 batches are synthetic and remain unchanged. Nothing is saved automatically.</p>
+                <details>
+                    <summary>What raises a signal?</summary>
+                    <p>Trace flags replacements, missing times, exclusions, shared errors against a control, a time of 249 milliseconds, identical readings and a margin of at least 15 milliseconds for revision four.</p>
+                    <p>Ways of Seeing looks for positions with at least four known flags and at least 75 percent retries on a given day in a nine-day cycle. It includes exceptions. It also notices unique cases among at least three such retries and three or more missing times for a case on the same day of an eleven-day cycle.</p>
+                    <p>The rules were chosen with knowledge of this example. Counts describe how often rules fire. The same evidence can raise several signals.</p>
+                </details>
+            </dialog>
+            <input id="reader" type="file" accept=".json,application/json" hidden>
+        </main>
+    </body>
+</html>

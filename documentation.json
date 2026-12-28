@@ -476,16 +476,28 @@
     "title": "What can change between review and commit?"
   },
   {
-    "path": "poc/dimension-of-understanding/README.md",
-    "title": "Dimension of Understanding"
-  },
-  {
     "path": "poc/instrument-detail/README.md",
     "title": "IRIS-5 · What survives a smaller view?"
   },
   {
     "path": "poc/instrument-reach/README.md",
     "title": "Instrument Reach"
+  },
+  {
+    "path": "poc/laboratory-table/README.md",
+    "title": "Laboratory Table"
+  },
+  {
+    "path": "poc/laboratory-table/cycles/README.md",
+    "title": "Ways of Seeing"
+  },
+  {
+    "path": "poc/laboratory-table/tour.md",
+    "title": "The laboratory table · A spoken exploration"
+  },
+  {
+    "path": "poc/laboratory-table/trace/README.md",
+    "title": "Dimension of Understanding · Trace"
   },
   {
     "path": "poc/portable-research/README.md",
