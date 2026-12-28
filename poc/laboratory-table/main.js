@@ -1,4 +1,5 @@
 import "../../js/welcomeGuides.js";
+import { createNarrator } from "./narrator.js";
 import { batches } from "./acquisition.js";
 import { dimensions } from "./trace/dimensions.js";
 import { groups, groupAt, labels, modes, defaults, clamp, follow, settings, validate } from "./state.js";
@@ -10,6 +11,8 @@ const paths = {
     cycles: "M4 4h5v5H4z M15 4h5v5h-5z M4 15h5v5H4z M15 15h5v5h-5z",
     signals: "M3 19v-5 M8 19V5 M13 19V9 M18 19V3",
     record: "M16.5 10A6.5 6.5 0 1 1 3.5 10A6.5 6.5 0 1 1 16.5 10 M15 15l6 6",
+    narrator: "M4 10v4 M8 6v12 M12 3v18 M16 7v10 M20 10v4",
+    restore: "M8 8h13v13H8z M3 16V3h13",
     copy: "M9 9h12v12H9z M15 6V3H3v12h3",
     expand: "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
     close: "M5 5l14 14M19 5 5 19",
@@ -73,17 +76,19 @@ $("rail").innerHTML = batches.map(b => {
 
 function front(w) {
     if (expanded && expanded !== w) return;
-    for (const a of table) a.el.classList.toggle("activeWin", a === w);
+    for (const a of [...table, narrator]) a.el.classList.toggle("activeWin", a === w);
     w.z = ++top;
     w.el.style.zIndex = w.z;
 }
 const minimum = () => Math.min(250, desk.clientWidth - 16);
+const minimumHeight = w => w === narrator ? 58 : 140;
 
 function place(w, p = w) {
     w.width = clamp(p.width, minimum(), desk.clientWidth - 10);
-    w.height = clamp(p.height, 140, Math.max(350, desk.clientHeight - 10));
+    w.height = clamp(p.height, minimumHeight(w), Math.max(350, desk.clientHeight - 10));
     w.x = clamp(p.x, 4, desk.clientWidth - w.width - 4);
     w.y = clamp(p.y, 4, desk.clientHeight - w.height - 4);
+    if (w === narrator) narrator.remember();
     Object.assign(w.el.style, {
         left: w.x + "px",
         top: w.y + "px",
@@ -94,6 +99,7 @@ function place(w, p = w) {
 
 function expand(w) {
     if (expanded) expanded.el.classList.remove("full");
+    if (expanded === narrator || w === narrator) narrator.maximise(w === narrator && w !== expanded);
     if (w === expanded) {
         expanded = null;
         return;
@@ -104,6 +110,45 @@ function expand(w) {
         w.el.classList.add("full");
     }
 }
+
+// The reader and the evidence instruments share window gestures, not selections.
+function windowControls(w) {
+    const { el } = w;
+    el.onpointerdown = e => {
+        front(w);
+        start(e, w);
+    };
+    el.onfocusin = () => front(w);
+    el.ondblclick = e => {
+        if (e.target.closest(".title")) expand(w);
+    };
+    el.onkeydown = e => {
+        const a = e.target.dataset.action;
+        if (a === "move" || a === "size") {
+            if (e.key === "Enter" && a === "move") {
+                e.preventDefault();
+                expand(w);
+                return;
+            }
+            const d = {
+                ArrowRight: [1, 0],
+                ArrowLeft: [-1, 0],
+                ArrowUp: [0, -1],
+                ArrowDown: [0, 1]
+            }[e.key];
+            if (d && !expanded) {
+                e.preventDefault();
+                e.stopPropagation();
+                const by = e.shiftKey ? 40 : 8;
+                adjust(w, w, a, d[0] * by, d[1] * by);
+            }
+        }
+    };
+}
+
+const narrator = createNarrator({
+    desk, icon, button, front, place, expand, windowControls
+});
 
 function add(type, copy, mode) {
     const w = {
@@ -128,20 +173,13 @@ function add(type, copy, mode) {
     if (copy) Object.assign(w, settings(copy), {
         mode: mode || copy.mode
     });else follow(w, focus, true);
-    el.onpointerdown = e => {
-        front(w);
-        start(e, w);
-    };
+    windowControls(w);
     el.onpointermove = e => {
         const line = e.target.closest(".line");
         if (!line || dragging) return;
         const r = line.getBoundingClientRect(),
             k = clamp(Math.floor((e.clientX - r.left) * 84 / r.width), 0, 83);
         line.title = lineTooltip(w, k);
-    };
-    el.onfocusin = () => front(w);
-    el.ondblclick = e => {
-        if (e.target.closest(".title")) expand(w);
     };
     el.onchange = e => {
         const key = e.target.dataset.set;
@@ -154,28 +192,6 @@ function add(type, copy, mode) {
         render(w);
     };
     el.onclick = e => act(w, e);
-    el.onkeydown = e => {
-        const a = e.target.dataset.action;
-        if (a === "move" || a === "size") {
-            if (e.key === "Enter" && a === "move") {
-                e.preventDefault();
-                expand(w);
-                return;
-            }
-            const d = {
-                ArrowRight: [1, 0],
-                ArrowLeft: [-1, 0],
-                ArrowUp: [0, -1],
-                ArrowDown: [0, 1]
-            }[e.key];
-            if (d && !expanded) {
-                e.preventDefault();
-                e.stopPropagation();
-                const by = e.shiftKey ? 40 : 8;
-                adjust(w, w, a, d[0] * by, d[1] * by);
-            }
-        }
-    };
     place(w, {
         x: 20 + n * 24,
         y: 20 + n * 27,
@@ -241,12 +257,12 @@ function act(w, e) {
 }
 
 function adjust(w, p, action, dx, dy) {
-    automatic = false;
+    if (w !== narrator) automatic = false;
     if (action === "size") place(w, {
         x: p.x,
         y: p.y,
         width: clamp(p.width + dx, minimum(), desk.clientWidth - p.x - 4),
-        height: clamp(p.height + dy, 140, desk.clientHeight - p.y - 4)
+        height: clamp(p.height + dy, minimumHeight(w), desk.clientHeight - p.y - 4)
     });else place(w, {
         ...p,
         x: p.x + dx,
@@ -373,6 +389,7 @@ function save() {
         version: 1,
         fixture: "synthetic-84-2026",
         focus,
+        narrator: narrator.bounds(),
         size: [desk.clientWidth, desk.clientHeight],
         windows: table.map(w => ({
             ...settings(w),
@@ -407,19 +424,22 @@ function load(snapshot) {
         signal: base.signal
     };
     desk.style.minHeight = Math.min(15000, Math.max(620, size[1])) + "px";
+    const sx = desk.clientWidth / size[0];
+    const sy = desk.clientHeight / size[1];
+    const scaled = entry => ({
+        x: entry.x * sx,
+        y: entry.y * sy,
+        width: entry.width * sx,
+        height: entry.height * sy
+    });
+    if (snapshot.narrator) narrator.restore(scaled(snapshot.narrator));
     for (const entry of [...list].sort((a, b) => a.z - b.z)) {
         const w = add(entry.type, entry);
         follow(w, focus);
         render(w);
-        const sx = desk.clientWidth / size[0],
-            sy = desk.clientHeight / size[1];
-        place(w, {
-            x: entry.x * sx,
-            y: entry.y * sy,
-            width: entry.width * sx,
-            height: entry.height * sy
-        });
+        place(w, scaled(entry));
     }
+    if (narrator.el.parentElement === desk) front(narrator);
     status();
 }
 $("reader").onchange = async e => {
@@ -486,7 +506,7 @@ document.addEventListener("keydown", e => {
         if (expanded) expand(null);
         return;
     }
-    if (e.defaultPrevented || e.target.closest("dialog,input,select,#menu,#welcome-guides") || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (expanded === narrator || e.defaultPrevented || e.target.closest("dialog,input,select,#menu,#welcome-guides,.listen-panel") || e.ctrlKey || e.altKey || e.metaKey) return;
     const w = expanded || table.find(w => w.el.contains(e.target));
     if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
         e.preventDefault();
@@ -511,5 +531,6 @@ window.addEventListener("resize", () => {
         arrange();
         if (windowInFocus) expand(windowInFocus);
     } else table.forEach(w => place(w));
+    narrator.fit();
 });
 preset();

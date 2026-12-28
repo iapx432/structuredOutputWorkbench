@@ -1,0 +1,131 @@
+#welcome-guides { display: contents; }
+#welcome-guides .listen-panel { flex: none; resize: none; }
+/* Keep the toolbar at its normal height while the docked player expands. */
+#welcome-guides .listen-panel:not(.listen-docked) { position: absolute; visibility: hidden; }
+#welcome-guides .resize { display: none; }
+.invitation { border-left: 3px solid var(--mint); padding-left: 12px; color: #edf6ff; }
+#narrate { margin-left: 4px; }
+
+@media (max-width:655px) {
+    nav { gap: 4px; flex-wrap: wrap; }
+    nav .listen-guide::before { margin-right: 3px; }
+}
+
+.listen-panel.win {
+    container: player / size;
+    margin: 0;
+    resize: none;
+    width: min(620px, 100% - 10px);
+    height: 420px;
+}
+.listen-panel.win[hidden] { display: none; }
+.listen-panel.win .listen-content { padding: 0; gap: 0; }
+.listen-panel.win .listen-content > :not(.head) { margin: 8px 14px 0; }
+.listen-panel.win .listen-content .listen-status { margin-bottom: 12px; padding-right: 16px; }
+.listen-panel.win .head { position: sticky; top: 0; z-index: 1; }
+.listen-panel.win .head .title { min-width: 0; }
+.listen-panel.win .listen-title { text-overflow: ellipsis; overflow: hidden; }
+.listen-panel.win .head .button { min-height: 30px; padding: 5px; }
+.listen-panel.win .listen-toggle { place-items: center; }
+.listen-panel.win .head .listen-count { color: var(--muted); }
+.listen-panel.win .listen-text { padding-block: 5px; font-size: 15px; scrollbar-width: thin; }
+.listen-panel.win .listen-controls { margin-top: 12px; }
+.listen-panel.win .listen-controls select { padding: 5px; }
+.listen-panel.win .listen-run { color: var(--mint); border-color: #477d78; }
+.listen-panel.win .listen-passages .button { min-width: 31px; min-height: 26px; }
+.listen-panel.win .listen-passages .button:hover { background: #6ce0c9; color: #091e21; }
+
+@container player (width < 360px) {
+    .listen-panel.win .grip, .listen-panel.win .title svg { display: none; }
+    .listen-panel.win .head { gap: 0; padding-inline: 4px; }
+    .listen-panel.win .head .button { min-width: 26px; padding: 3px; }
+    .listen-panel.win .head .listen-count { font-size: 11px; }
+}
+@container player (height < 172px) {
+    .listen-panel.win .listen-content > .head { border: 0; }
+    .listen-panel.win .head .listen-close { display: block; }
+}
+
+/* Use the available width to expose the names behind the passage numbers. */
+.listen-panel.full .listen-less, .listen-panel.full .listen-more { display: none; }
+.listen-panel.full .title { cursor: pointer; }
+.listen-panel.full .listen-passages .button { min-width: 34px; min-height: 32px; }
+.listen-panel.full .listen-text {
+    font-size: clamp(17px, 1.55vw, 23px);
+    line-height: 1.65;
+    padding-inline: max(0px, (100% - 63ch) / 2);
+}
+@container player (width >= 770px) and (height >= 420px) {
+    .listen-panel.full .listen-content {
+        display: grid;
+        grid-template-columns: clamp(280px, 30%, 400px) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+        column-gap: 12px;
+    }
+    .listen-panel.full .head { grid-column: 1 / -1; padding: 8px 14px; }
+    .listen-panel.full .head .title { font-size: 17px; }
+    .listen-panel.full .listen-content .listen-passages {
+        grid-row: 2 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        max-height: none;
+        margin: 0;
+        padding: 16px 12px;
+        background: #121c26;
+        border-right: 1px solid var(--edge);
+        scrollbar-width: thin;
+    }
+    .listen-panel.full .listen-content .listen-text {
+        min-height: 0;
+        margin: 0;
+        padding-block: 22px;
+        padding-inline: max(16px, (100% - 63ch) / 2);
+    }
+    .listen-panel.full .listen-controls { border-top: 1px solid var(--edge); padding-top: 14px; }
+}
+
+@container player (height >= 420px) {
+    .listen-panel.full .listen-passages .button[data-chapter] {
+        flex: none;
+        display: grid;
+        grid-template-columns: 2ch 1fr;
+        align-items: baseline;
+        gap: 12px;
+        text-align: right;
+        padding: 9px 12px;
+        font: 14px/1.4 var(--mono);
+        background: transparent;
+        color: var(--mint);
+        border: 1px solid transparent;
+    }
+    .listen-panel.full .listen-passages .button[data-chapter]::after {
+        content: attr(data-chapter);
+        text-align: left;
+        font-family: system-ui, sans-serif;
+        color: #d9e6f1;
+    }
+    .listen-panel.full .listen-passages .button[data-chapter]:hover { background: #213140; }
+    .listen-panel.full .listen-passages .button[aria-current=true] {
+        background: #163937;
+        border-color: #437c75;
+        font-weight: 650;
+    }
+}
+
+@container player (width < 770px) and (height >= 420px) {
+    .listen-panel.full .listen-content .listen-passages {
+        display: grid;
+        gap: 2px;
+        max-height: clamp(64px, 20cqh, 150px);
+        scrollbar-width: thin;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--edge);
+    }
+    .listen-panel.full .listen-passages .button[data-chapter] {
+        padding: 5px 8px;
+        gap: 8px;
+        font-size: 13px;
+    }
+}

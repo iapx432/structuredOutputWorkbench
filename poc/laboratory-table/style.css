@@ -13,6 +13,7 @@
     --mono: ui-monospace,Consolas,monospace;
     font-variant-numeric: tabular-nums;
 }
+body:has(.win.full) { overflow: hidden; }
 body,h1,h2,h3,p { margin: 0; }
 main { display: flex; flex-direction: column; min-height: 100dvh; }
 button,select,a {
@@ -441,24 +442,3 @@ body.moving { user-select: none; }
 }
 .line small { padding: 0 2px; background: #14212cc9; pointer-events: none; }
 .line:focus-visible { outline-offset: 1px; }
-
-/* Keep the shared reader available during exploration, including in the smallest size. */
-#welcome-guides { display: contents; }
-#welcome-guides .listen-panel:not(.listen-docked) {
-    position: fixed;
-    left: 10px;
-    top: 60px;
-    max-width: calc(100vw - 20px);
-    max-height: calc(100dvh - 85px);
-    z-index: 120000;
-    box-shadow: 0 12px 42px #03080d96;
-}
-#welcome-guides .listen-panel.listen-docked { flex: none; }
-.invitation { border-left: 3px solid var(--mint); padding-left: 12px; color: var(--ink,#edf6ff); }
-#narrate { margin-left: 4px; }
-
-@media(max-width:655px) {
-    #welcome-guides .listen-panel:not(.listen-docked) { top: 90px; max-height: calc(100dvh - 105px); }
-    nav { gap: 4px; flex-wrap: wrap; }
-    nav .listen-guide::before { margin-right: 3px; }
-}
