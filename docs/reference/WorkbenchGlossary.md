@@ -33,6 +33,7 @@ Use the questions below to browse by task. If you already have a word in mind, o
 | --- | --- |
 | [Graph schema](#graph-schema) or [Schema](#schema) | Am I checking the database or defining the model's answer? |
 | [Ontology](#ontology), [Taxonomy](#taxonomy) or [Semantics](#semantics) | Am I describing the world, the language used about it, or the intended meaning of a field? |
+| [Standards](#standards), [Policy](#policy) or [Guidance](#guidance) | Am I specifying a shared convention, a rule of behaviour or an approach to the task? |
 | [Examples](#examples) or [Texts](#text) | Am I showing the model how to interpret, or supplying input to investigate? |
 | [Active](#active-domain) or [sealed](#sealing) | Is this available to use, or is this particular edition fixed? |
 | [Corpus](#corpus) or [evidence population](#evidence-population) | Am I counting selected inputs or the records produced by exercising them? |
@@ -255,7 +256,7 @@ Removal of an inactive Domain after explicit confirmation. A3 currently supports
 
 *Available as navigation and editor previews*
 
-**[Ontology](#ontology) › [Semantics](#semantics) › [Schema](#schema) › [Standards](#standards) › [Taxonomy](#taxonomy) › [Guidance](#guidance) › [Examples](#examples)**
+**[Ontology](#ontology) › [Semantics](#semantics) › [Schema](#schema) › [Standards](#standards) › [Taxonomy](#taxonomy) › [Policy](#policy) › [Guidance](#guidance) › [Examples](#examples)**
 
 ### Asset
 
@@ -267,7 +268,7 @@ An identifiable piece of design material that helps determine how a model interp
 
 The kind of contribution an Asset makes. Its type tells you which questions to ask when designing it.
 
-**In practice** · Open the gem's picker. The seven entries below follow its order. The order is a browsing aid, with no requirement to use every type.
+**In practice** · Open the gem's picker. The entries below follow its order. The order is a browsing aid, with no requirement to use every type.
 
 ### Ontology
 
@@ -299,11 +300,17 @@ The Domain's recognised vocabulary, classifications and the significance of term
 
 **In practice** · When interpreting language. “By” can introduce a deadline in “by nine” or a mode of travel in “by train”. Recognising the word alone cannot settle its meaning.
 
+### Policy
+
+What a participant must, may or must not do under specified conditions.
+
+**In practice** · Suppose the model may report a place type only when the Text states it. “Get me to Coventry” gives a name. Even if the model knows Coventry is a city, the Policy forbids adding that classification here.
+
 ### Guidance
 
-Instructions for how the model should approach the task, handle uncertainty and respect the limits of its responsibility.
+Instructions for how the model can approach the task and check its interpretation.
 
-**In practice** · When deciding what to do with incomplete evidence. “Preserve the stated deadline and leave route calculation to the planner.”
+**In practice** · Look for words that classify the named place. In “Get me to the city of Coventry”, the word “city” supplies the evidence required by the [Policy](#policy).
 
 ### Examples
 
@@ -1105,7 +1112,7 @@ Each link opens the relevant entry. Related labels and abbreviations may share o
 
 ### Index P
 
-[Pass](#observation) · [Permanent deletion](#permanent-deletion) · [Physical identity](#identity) · [Picker](#chevron) · [Pinned revision](#pinning) · [Pinning](#pinning) · [Priority](#priority) · [Probabilistic](#deterministic) · [Prompt](#request) · [Property](#property) · [Property occurrence](#property-occurrence) · [Property path](#property-occurrence) · [Proposal](#proposal) · [Provenance](#provenance) · [Provider](#model-configuration) · [Publish–subscribe](#subscription) · [Purpose](#purpose)
+[Pass](#observation) · [Permanent deletion](#permanent-deletion) · [Physical identity](#identity) · [Picker](#chevron) · [Pinned revision](#pinning) · [Pinning](#pinning) · [Policy](#policy) · [Priority](#priority) · [Probabilistic](#deterministic) · [Prompt](#request) · [Property](#property) · [Property occurrence](#property-occurrence) · [Property path](#property-occurrence) · [Proposal](#proposal) · [Provenance](#provenance) · [Provider](#model-configuration) · [Publish–subscribe](#subscription) · [Purpose](#purpose)
 
 ### Index Q
 

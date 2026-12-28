@@ -46,7 +46,7 @@ test("copy captures the focused field address only, Escape restores it", async (
 test("registered fields, collection forms, cross-Domain and inactive targets", async () => {
     const { go, get, label, domain } = await workspace();
     for (const suffix of ["domainName","capability","purpose","scope","boundaries","context","asset",
-        "asset.standard.assetName","asset.example.description","text","experiment"]) {
+        "asset.standard.assetName","asset.policy.description","asset.example.description","text","experiment"]) {
         await go("domain.A." + suffix);
         assert.equal(label.textContent, "[{ domain.A." + suffix + " }]");
     }
@@ -132,7 +132,7 @@ test("continuations resolve at the current level, including escaped names and si
     assert.deepEqual(choices("domain.A%2EB.scope."), []);
     assert.deepEqual(choices("domain.unknown."), []);
     assert.deepEqual(choices("domain.A%2EB.asset.").map(o => o.name),
-        ["ontology", "semantics", "schema", "standard", "taxonomy", "guidance", "example"]);
+        ["ontology", "semantics", "schema", "standard", "taxonomy", "policy", "guidance", "example"]);
     for (const path of ["domain.", "domain.A%2EB.", "domain.A%2EB.asset.", "domain.A%2EB.asset.schema."]) {
         for (const item of choices(path)) {
             assert.ok(item.summary);

@@ -69,7 +69,8 @@ const summaries = {
     schema: "The structure and constraints of the expected JSON response.",
     standard: "Shared conventions for representing information.",
     taxonomy: "Domain vocabulary, classifications and alternative expressions.",
-    guidance: "Instructions for handling input, ambiguity and missing details.",
+    policy: "Which behaviours are required, permitted or forbidden.",
+    guidance: "How to approach interpretation and handle uncertainty.",
     example: "Illustrative inputs paired with intended responses."
 };
 

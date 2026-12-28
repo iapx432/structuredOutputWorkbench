@@ -44,12 +44,16 @@ test("Asset folder uses registry order, icons and singular paths without loading
     const calls = app.domain.calls.length;
     const rows = app.get("asset-rows").children;
     assert.equal(rows.length, assetTypes.length);
-    assert.equal(app.get("asset-count").textContent, "(7)");
+    assert.equal(app.get("asset-count").textContent, `(${assetTypes.length})`);
     rows.forEach((row, i) => {
         assert.equal(address(row).children[0].children[0].getAttribute("href"), assetTypes[i].icon);
         assert.ok(row.children[1].textContent);
     });
-    assert.equal(address(rows[6]).textContent, "[{ domain.A.asset.example }]");
+    assert.equal(address(rows.at(-1)).textContent, "[{ domain.A.asset.example }]");
+    const policy = rows.find(row => address(row).textContent === "[{ domain.A.asset.policy }]");
+    assert.equal(address(policy).children[0].children[0].getAttribute("href"),
+        "./assets/icons/icon-concept-policy.svg#glyph");
+    assert.match(policy.children[1].textContent, /required, permitted or forbidden/);
     address(rows[3]).dispatch("click");
     assert.equal(app.get("working-context-path").textContent, "[{ domain.A.asset.standard }]");
     assert.equal(app.get("asset-count").textContent, "(0)");

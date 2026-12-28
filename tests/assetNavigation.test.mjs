@@ -36,7 +36,7 @@ test("Domain > Assets > type: fixed icon contexts, no invented named instances a
         "./assets/icons/icon-concept-asset.svg#glyph");
     track(app).children[2].children[1].dispatch("click");
     assert.deepEqual(popup(app).children.map(label), [
-        "Ontology", "Semantics", "Schema", "Standards", "Taxonomy", "Guidance", "Examples"
+        "Ontology", "Semantics", "Schema", "Standards", "Taxonomy", "Policy", "Guidance", "Examples"
     ]);
     popup(app).children.find(row => label(row) === "Semantics").dispatch("click");
     assert.deepEqual(path(app), ["Domains", "journeyAssist", "Assets", "Semantics"]);
@@ -81,7 +81,8 @@ test("all collection and asset type explanations are shared by picker and path",
         schema: /does not, by itself/,
         standards: /authored once and adopted/,
         taxonomy: /language used to describe/,
-        guidance: /where its responsibilities end/,
+        policy: /must, may or must not do/,
+        guidance: /how the model can approach interpretation/,
         examples: /not observations/
     };
     for (const type of assetTypes) {
@@ -247,7 +248,7 @@ test("logical footer follows breadcrumb locality, including peer and ancestor na
     for (const [label, segment] of [
         ["Guidance", "guidance"], ["Semantics", "semantics"], ["Examples", "example"],
         ["Ontology", "ontology"], ["Schema", "schema"], ["Taxonomy", "taxonomy"],
-        ["Standards", "standard"]
+        ["Standards", "standard"], ["Policy", "policy"]
     ]) {
         await choose(app, 2, label);
         assert.equal(footer.textContent, `[{ ${root}.journeyAssist.asset.${segment} }]`);
