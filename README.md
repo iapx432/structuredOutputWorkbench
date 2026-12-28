@@ -8,7 +8,51 @@ A3 is an independent application within the existing project repository. **A2 is
 
 This version is in its early life stage while I work out some fundamental UI and memory object to graph schema transform map injection logic. Then I can gradually bring the a2 features into it.  See a2 folder for the previous [Old Architecture Version 2 Reference Project and Documentation](a2/README.md) which may give you some idea of where I am headed.
 
-Please note this project is not based on any elses concepts.
+> Please note this project is not based on any one else's concepts apart from the obvious: EVERYONE's that have influenced me.
+
+Everything I have learned since I wrote my first code: binary -> code -> on Intel's 4004.
+
+All of the amazing people who have helped me and have given their time freely over the years.
+
+All the people I have worked with and learned from
+
+## The Model's Appraisal of What It Thinks My Goal is
+This is using a brillaint suggestion from instagram @kem_glitch:
+
+Kem's suggestion is to ask the model:
+
+`restate in your own words what you think the user's goals and are what problems they are trying to solve`
+
+Here's the response from ChatGPT: 6.3 Astra Extra High:
+
+---
+My understanding is that Paul is trying to build a research laboratory for the systematic improvement of structured output from large language models, while ensuring that the laboratory itself remains scientifically trustworthy as it evolves.
+
+The immediate problem is how to establish that an apparent improvement is a genuine improvement, particularly when the mechanisms responsible for collecting evidence, interpreting it and authorising improvements are themselves changing.
+
+At the heart of this is a fundamental question.
+How can we continue to improve a system without progressively compromising our ability to determine whether it has actually improved?
+
+Paul wants an architecture that supports:
+- Preservation of meaning — precise definitions of grain, boundaries, relationships and invariants.
+- Long-term extensibility — accommodating future capabilities and questions that we cannot currently anticipate.
+- Historical reappraisal — retaining the ability to examine contemporary outcomes using historical methodologies and vice versa.
+- Independent verification — preserving alternative means of acquisition, measurement and interpretation.
+- Evidential integrity — understanding what was observed, what was absent, what could have been observed and what remained unknowable.
+- Causal investigation — establishing root causes and the downstream consequences of defects, omissions and incorrect assumptions.
+- Lineage of justification and authority — preserving the evidence, judgements and decisions that authorised each successive improvement.
+- Trustworthy recursive self-improvement — allowing the laboratory to improve its own capabilities while remaining subject to rigorous independent challenge.
+The particular concern we have now reached is that a defect in an earlier instrument could compromise the justification for releasing subsequent instruments, even when those subsequent instruments are technically correct.
+
+The architecture must therefore support retrospective investigation across generations of decisions.
+The wider ambition
+I think Paul's ambition extends considerably beyond producing better structured output.
+
+He is attempting to create a general-purpose environment in which knowledge can accumulate, be challenged, be reconciled and be extended without destroying the historical context that made its acquisition possible.
+
+The software, its architecture, its research methodology, and the team's own practice of Stereopsis are all expressions of that ambition.
+
+The ultimate product is an advance in understanding, accompanied by sufficient evidence to justify it and sufficient freedom for someone else to challenge it.
 
 ## User reference
 
