@@ -64,19 +64,24 @@ function validFocus(v) {
         && (v.signal === "" || currentSignal(v)?.slot === v.slot);
 }
 
+function validBounds(w) {
+    return w && [w.x, w.y, w.width, w.height].every(Number.isFinite)
+        && w.width > 0 && w.height > 0;
+}
+
 function validWindow(w) {
     return validFocus(w) && typeof w.type === "string" && Object.hasOwn(labels, w.type)
         && modes(w.type).includes(w.mode)
         && bounds(w.revision, 1, 5) && find(dimensions, w.dimension) && find(measures, w.attribute)
         && bounds(w.period, 1, 14) && ["slot", "case"].includes(w.by) && find(features, w.feature)
-        && [w.width, w.height, w.x, w.y, w.z].every(Number.isFinite)
-        && w.width > 0 && w.height > 0;
+        && validBounds(w) && Number.isFinite(w.z);
 }
 
 // Validate the whole file before disturbing the present arrangement.
 export function validate(snapshot) {
     const { windows, size, focus } = snapshot ?? {};
     if (snapshot?.version !== 1 || snapshot.fixture !== "synthetic-84-2026"
+        || (snapshot.narrator !== undefined && !validBounds(snapshot.narrator))
         || !validFocus(focus) || !Array.isArray(windows) || !windows.every(validWindow)
         || !Array.isArray(size) || size.length !== 2 || !size.every(n => Number.isFinite(n) && n > 0)) {
         throw new Error("Invalid laboratory table layout");

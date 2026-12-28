@@ -9,7 +9,17 @@ narrator: iris
 
 For experimenters, instrument designers and reviewers. When one instrument catches your attention, how does that same observation look from over there?
 
-Serve the project root with Live Server and open **Laboratory Table** in **Proofs of Concept**. The table uses [84 synthetic batches](acquisition.js). You can explore without a database or model. Choose **Listen** and **Run** to follow the tour. With **Play all** selected, it continues through the numbered passages. The player can shrink while you work. The narrative leaves you in control of the instruments.
+Serve the project root with Live Server and open **Laboratory Table** in **Proofs of Concept**. The table uses [84 synthetic batches](acquisition.js). You can explore without a database or model. Choose **Listen** and **Run** to follow the tour. With **Play all** selected, it continues through the numbered passages. The narrative leaves you in control of the instruments.
+
+## Give the narrator the table
+
+Pause at a sentence you want to stay with. Drag the title or resize from the bottom right corner. The keyboard controls for the other instruments work here too.
+
+Double-click the title or choose **Maximise narrator**. You can now choose passages by name. Clear **Play all** to hear one passage at a time. Try **How does this look from over there?** and **Let one instrument stand still**. Press **Escape** or choose **Restore narrator** to return to your arrangement. The batch, position and held readings stay where you left them.
+
+Use **−** to shrink the player in stages to a single button beside **Listen**. Choose **Listen** to bring the reading window back to the front. Moving, resizing, maximising and docking leave a paused voice paused.
+
+**Save layout** remembers the narrator’s reading size and position. Loading a layout leaves the choice of voice, passage and playback with the listener. Older layouts still work.
 
 ## Keep the arrival still
 
@@ -41,5 +51,7 @@ The rules were chosen with knowledge of this fixture. A higher bar counts more s
 ## Challenge the table
 
 Run `node --test poc/laboratory-table/tests.mjs` from the repository root. The tests include the detailed views. A link to the right batch and the wrong arrival invalidates the comparison. So does changing a held reading from another instrument. The opening-page and narration checks run with `npm test`.
+
+To check the narrator, hold the arrival inspector on B61 and move the other instruments to B50. Pause during a passage, move and resize the narrator, maximise it, restore and dock it. Reopen with **Listen**. Check that **Resume** continues the paused passage. Revisit another passage and verify that the inspector still shows B61 and the other instruments still show B50.
 
 An open question remains. Does this arrangement help someone discover a relationship they had no reason to look for?

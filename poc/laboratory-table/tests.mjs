@@ -90,3 +90,20 @@ test("the complete layout must identify valid instruments and arrivals before re
     assert.throws(() => validate({ ...saved, focus: { ...focus, signal: "unknown" } }));
     assert.throws(() => validate({ ...saved, fixture: "different-population" }));
 });
+
+test("a saved narrator rectangle is optional and independent of evidence windows", () => {
+    const saved = {
+        version: 1, fixture: "synthetic-84-2026", size: [1200, 800],
+        focus: { day: 60, slot: 8, signal: "identity-8" }, windows: []
+    };
+    const narrator = { x: 310, y: 40, width: 600, height: 420 };
+    assert.equal(validate(saved), saved);
+    const restored = validate({ ...saved, narrator });
+    assert.deepEqual(restored.narrator, narrator);
+    assert.equal(restored.windows.length, 0);
+    assert.deepEqual(restored.focus, saved.focus);
+    for (const invalid of [null, {}, { x: NaN }, { y: Infinity }, { width: 0 }, { height: -2 }]) {
+        const rect = invalid && Object.keys(invalid).length ? { ...narrator, ...invalid } : invalid;
+        assert.throws(() => validate({ ...saved, narrator: rect }));
+    }
+});
