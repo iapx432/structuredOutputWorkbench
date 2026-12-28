@@ -105,7 +105,8 @@ A new question about historical evidence can be recorded with the later analysis
 | Schema | Can an honest answer be expressed? | An unknown time with no permissible representation versus an explicit unknown |
 | Standards | Which convention must participants share? | A known coordinate pair whose reversal is also numerically valid |
 | Taxonomy | Which distinctions between defined Terms matter here? | Walking versus strolling where pace matters to the application |
-| Guidance | Which operation is the model authorised to perform? | Extract a supplied place type versus enrich a place name |
+| Policy | Which operation is the model authorised to perform? | Extract a supplied place type versus enrich a place name |
+| Guidance | Which approach helps the model respect that boundary? | With the same Policy, compare results with and without a prompt to look for words that explicitly classify a place |
 | Examples | What behaviour is demonstrated, perhaps accidentally? | Hold the rule fixed and remove a demonstration that contradicts it |
 | Runtime context | Which facts were available on this occasion? | The same *tomorrow* immediately before and after local midnight |
 | Model, provider and adapter | What constraints did this combination actually apply? | Compare the authored Schema with the representation submitted to the provider |

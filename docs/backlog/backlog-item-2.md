@@ -6,9 +6,9 @@
 
 ## Why this matters
 
-The current [Asset Type Registry](../../js/asset/assetTypeRegistry.js) describes Guidance as instructions for approaching interpretation, including how to handle ambiguity and missing information. A proposed Policy Asset would declare behavioural obligations, permissions and prohibitions independently of how a participant satisfies them. Removing this content from Guidance may make its remaining responsibilities easier to recognise, vary and evaluate.
+The [Asset Type Registry](../../js/asset/assetTypeRegistry.js) now shows [Policy](../reference/WorkbenchGlossary.md#policy) and Guidance separately in navigation and editor previews. Policy declares obligations, permissions and prohibitions. Guidance describes an approach to the task. Unit Tests can assess the resulting behaviour.
 
-Policy specifies required behaviour; Guidance concerns the approach to achieving it; Unit Tests assess compliance or correctness. This is a proposed boundary to challenge, not an implemented classification.
+The review remains open. Does separating Policy make the remaining roles of Guidance easier to recognise, vary and evaluate? The preview does not implement Policy content or enforcement.
 
 ## Candidate Guidance roles
 
