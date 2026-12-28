@@ -41,6 +41,11 @@ const stop = find(".listen-stop");
 const blocks = find(".listen-passages");
 let guide, index, voices = [], state = "Ready";
 
+// A start request is active (and cancellable) before a voice acknowledges it.
+const awaitingVoice = () => state === "Starting…" || state === "Resuming…";
+const canPause = () => state === "Playing" || awaitingVoice();
+const active = () => canPause() || state === "Paused";
+
 // Give unattributed reading its own preference. The legacy shared key
 // can contain a voice auditioned before the notebooks had narrators.
 const overrides = new Map();
@@ -64,7 +69,7 @@ const selectedVoice = () => voices.find(o => o.voice.voiceURI === choices.value)
 
 function refreshVoices() {
     // Never change the speaker partway through an utterance or Play all.
-    if (state === "Playing" || state === "Paused") return;
+    if (active()) return;
     voices = voiceOptions(speaker ? synth.getVoices() : []);
     selectVoice();
     update(state);
@@ -91,14 +96,13 @@ function onlineVoices() {
 
 function update(status) {
     state = status;
-    const active = state === "Playing" || state === "Paused";
-    run.disabled = active || !choices.value;
-    pause.disabled = stop.disabled = !active;
+    run.disabled = active() || !choices.value;
+    pause.disabled = stop.disabled = !active();
     pause.textContent = state === "Paused" ? "Resume" : "Pause";
-    choices.disabled = active || !voices.length;
+    choices.disabled = active() || !voices.length;
     if (!guide) return;
     const option = selectedVoice();
-    const action = state === "Playing" ? "Pause" : state === "Paused" ? "Resume"
+    const action = canPause() ? "Pause" : state === "Paused" ? "Resume"
         : !option || (option.online && !approved.has(choices.value)) ? "Expand player" : "Play";
     const label = action + " · " + guide.button.textContent + " · Passage " + (index + 1);
     toggle.title = label + " · Press + to expand";
@@ -127,7 +131,7 @@ function requestPlayback() {
 }
 playback?.addEventListener("message", ({ data }) => {
     if (!Number.isFinite(data) || data < lastRequest) return;
-    if (state === "Playing" || state === "Paused") {
+    if (active()) {
         speaker.stop();
         update("Stopped");
     }
@@ -157,11 +161,13 @@ function select(i, { explicitRun = false, automatic = false } = {}) {
     if (option.online && !approved.has(choices.value)) {
         return update("Press Run to use online speech.");
     }
-    update("Playing");
+    update("Starting…");
     speaker.play(part, option.voice, () => {
         if (find("input").checked && i + 1 < guide.parts.length) select(i + 1, { automatic: true });
         else update("Finished");
-    }, () => update("Speech interrupted. Try Run or choose another voice."));
+    }, () => update("Speech interrupted. Try Run or choose another voice."), () => {
+        if (awaitingVoice()) update("Playing");
+    });
 }
 
 export function close() {
@@ -208,7 +214,7 @@ panel.addEventListener("keydown", event => {
 });
 toggle.onclick = () => {
     if (toggle.dataset.action === "Expand player") resizeToStep(3);
-    else if (state === "Playing" || state === "Paused") pause.click();
+    else if (active()) pause.click();
     else select(index);
 };
 
@@ -250,8 +256,14 @@ export function open(next) {
 
 run.onclick = () => select(index, { explicitRun: true });
 pause.onclick = () => {
-    if (state === "Playing") { speaker.pause(); update("Paused"); }
-    else { requestPlayback(); speaker.resume(); update("Playing"); }
+    if (canPause()) {
+        speaker.pause();
+        update("Paused");
+    } else if (state === "Paused") {
+        requestPlayback();
+        update("Resuming…");
+        speaker.resume();
+    }
 };
 stop.onclick = () => { speaker.stop(); update("Stopped"); };
 find(".listen-close").onclick = () => { guide.button.focus(); close(); };
