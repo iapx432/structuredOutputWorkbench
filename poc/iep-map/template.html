@@ -90,7 +90,7 @@ select{background:#191c22;border-color:#505764}
 .listen-panel{width:100%;font-size:14px}
 .listen-title{font-size:14px}
 .listen-panel select{float:none}
-#filters{grid-column:1/-1;padding:6px 10px}
+#tourHost:has(.listen-panel:not([hidden])){margin-bottom:8px} #filters{grid-column:1/-1;padding:6px 10px}
 #filters summary,#matches{color:var(--accent);font-weight:600;font-size:13px}
 #clear{float:right;font-size:12px;padding:1px 6px;color:var(--accent)}
 #clear:disabled{color:var(--muted);cursor:default}
@@ -109,10 +109,10 @@ select{background:#191c22;border-color:#505764}
 .tags div+div{color:var(--success)}
 </style>
 <main><div id="welcome-guides"></div>
-<header><small>IEP · Local snapshot</small><h1>Information Exchange Protocol · Messages</h1><div class="grid" id="totals"></div></header>
-<section id="filters">
+<header><small>IEP · Local snapshot</small><h1>Information Exchange Protocol · Messages</h1><button class="button listen-guide" id="tour" aria-expanded="false">Listen to tour</button><div class="grid" id="totals"></div></header>
+<section id="filters"><div id="tourHost"></div>
 <button id="clear">Clear filters</button>
-<details><summary>Filters · <span id="matches" aria-live="polite"></span> <span id="selected"></span></summary>
+<details><summary>Semantic Filters · <span id="matches" aria-live="polite"></span> <span id="selected"></span></summary>
 <div class="muted">Choose any functional area and any activity type. Messages must match both groups when both are used.</div>
 <div id="facets"></div>
 </details>
@@ -134,7 +134,7 @@ select{background:#191c22;border-color:#505764}
 </main>
 <!--READER-->
 <script>
-const {members,items:sourceItems,warnings,date}=/*DATA*/;
+const {tour,members,items:sourceItems,warnings,date}=/*DATA*/;
 const el=id=>document.getElementById(id)
 function add(parent,tag,text,cls=''){
  const x=document.createElement(tag); x.textContent=text;x.className=cls;parent.append(x);return x
@@ -207,8 +207,13 @@ function describeAction(article,i){
  line('Never overwrite a file. Update '+name(actor)+'’s message register in the same commit.')
  path('Register',actor+'/information-exchange-protocol.messages.md')
 }
+el('tour').onclick=()=>{
+ const host=el('tourHost')
+ narration.open({button:el('tour'),host,parts:tour,author:'Iris',narrator:'iris',confirmOnline:true})
+ host.scrollIntoView({block:'nearest'})
+}
 function show(label,rows,b,scroll){
- narration.close()
+ if(narration.panel.parentElement!==el('tourHost'))narration.close()
  document.querySelectorAll('button[aria-pressed]').forEach(x=>x.removeAttribute('aria-pressed'))
  b.setAttribute('aria-pressed','true')
  el('label').textContent=label+' · '+rows.length

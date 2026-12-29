@@ -65,7 +65,9 @@ for(const item of items){
   item[key]=[...new Set(values.map(v=>v.trim()))]
  }
 }
-const data={members,items,warnings,date:new Date().toLocaleString('en-GB')}
+import {readGuide} from '../../js/ui/listening.js'
+const tour=readGuide(readFileSync(join(here,'tour.md'),'utf8'))
+const data={tour,members,items,warnings,date:new Date().toLocaleString('en-GB')}
 // Inline the existing reader so the snapshot works directly from disk.
 const source=file=>readFileSync(join(here,'../..',file),'utf8')
 const reader=['js/ui/guideVoices.js','js/ui/listening.js','js/welcomeGuides.js']
