@@ -81,6 +81,11 @@ select{background:#191c22;border-color:#505764}
 .button-primary:hover:not(:disabled),.play-message:hover{background:#405680}
 .play-message{float:right}
 .button:disabled{opacity:.55;cursor:default}
+.action{clear:both;margin-top:7px;padding:6px 9px;border-left:2px solid var(--accent);background:#191c22;color:var(--muted);font-size:12px}
+.action strong{color:var(--accent)}
+.action>div{margin-top:3px}
+.location{display:grid;grid-template-columns:5em minmax(0,1fr);color:#e8eaf0}
+.location code{margin:0;overflow-wrap:anywhere}
 /*LISTEN*/
 .listen-panel{width:100%;font-size:14px}
 .listen-title{font-size:14px}
@@ -121,13 +126,13 @@ function button(parent,label,rows,cls='',caption=''){
  b.onclick=()=>show(label,rows,b,true)
  return b
 }
-function attachReader(article,item){
+function attachReader(article,item,host){
  const button=add(article,'button','▶ Play','play-message')
  button.setAttribute('aria-label','Play '+item.id+' · '+item.title)
  button.setAttribute('aria-expanded','false')
  button.onclick=()=>{
   try{
-   narration.open({button,host:article,parts:item.parts,...item.credits,confirmOnline:true})
+   narration.open({button,host,parts:item.parts,...item.credits,confirmOnline:true})
    narration.panel.scrollIntoView({block:'nearest'})
   }catch(error){
    console.error(error)
@@ -138,6 +143,46 @@ function attachReader(article,item){
   }
  }
 }
+function describeAction(article,i){
+ const box=add(article,'div','','action')
+ const step={receive:'Acquire',verify:'Withdraw',promote:'Promote'}[i.state]
+ const actor=turn(i)
+ add(box,'strong',step?'Action · '+name(actor)+' · '+step:'Action')
+ const line=text=>add(box,'div',text)
+ if(!step){
+  if(i.state==='completed')return line('Closed. No further action required.')
+  if(i.state==='working')return line(name(i.from)+' has the working copy. Review the latest contribution before deciding how to respond.')
+  return line('Wait until both queues can be checked.')
+ }
+ const file=i.paths[0].split('/').pop()
+ const sent=i.from+'/to-'+i.to+'/'+file
+ const receipt=i.to+'/from-'+i.from+'/'+file
+ const work=i.to+'/working/'+file
+ function path(label,p){
+  const row=add(box,'div','','location')
+  add(row,'b',label)
+  add(row,'code','.\\docs\\development\\team\\'+p.replaceAll('/','\\'))
+ }
+ line('Check both queues against the latest shared revision first. If uncertain, wait.')
+ if(i.state==='receive'){
+  path('Copy',sent)
+  path('To',receipt)
+  line('Stage and verify the copy before making it visible. Keep the sender’s original intact.')
+ }else if(i.state==='verify'){
+  path('Compare',sent)
+  path('With',receipt)
+  line('Only if the handoff and contents match exactly, remove the publication under to-'+i.to+'. Leave the receipt intact.')
+ }else{
+  path('Check',sent)
+  line('Continue only after confirming the sender has withdrawn this publication.')
+  path('Copy',receipt)
+  path('To',work)
+  line('Verify the working copy before removing the receipt. Never process a handoff twice.')
+ }
+ if(i.payload)line('Include the entire sibling folder '+i.payload+' in verification and any copy. Copy the folder first and remove it last.')
+ line('Never overwrite a file. Update '+name(actor)+'’s message register in the same commit.')
+ path('Register',actor+'/information-exchange-protocol.messages.md')
+}
 function show(label,rows,b,scroll){
  narration.close()
  document.querySelectorAll('button[aria-pressed]').forEach(x=>x.removeAttribute('aria-pressed'))
@@ -147,7 +192,8 @@ function show(label,rows,b,scroll){
  if(!rows.length)add(list,'p','No messages here.')
  for(const i of [...rows].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))){
  const a=add(list,'article','')
- attachReader(a,i)
+ const player=document.createElement('div')
+ attachReader(a,i,player)
  add(a,'b',i.id+' · H'+i.h)
  add(a,'span',states[i.state],i.state)
  add(a,'p',i.title)
@@ -155,6 +201,8 @@ function show(label,rows,b,scroll){
  const d=add(a,'details','')
  add(d,'summary',route+' · '+i.paths.length+(i.paths.length===1?' file':' files'))
  i.paths.forEach(p=>add(d,'code',p))
+ a.append(player)
+ describeAction(a,i)
  }
  if(scroll)el('detail').scrollIntoView({block:'nearest'})
 }

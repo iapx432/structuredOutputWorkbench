@@ -19,7 +19,7 @@ for(const owner of members){
  const [from,to]=folder.startsWith('to-')?[owner,folder.slice(3)]:folder.startsWith('from-')?[folder.slice(5),owner]:[owner,owner]
  const key=JSON.stringify([id,h,from,to])
  let item=items.find(i=>i.key===key)
- if(!item){item={raw,key,id,h,from,to,title:raw.match(/^# (.+)$/m)?.[1]||id,paths:[]};items.push(item)}
+ if(!item){item={raw,payload:field('payloadFolder'),key,id,h,from,to,title:raw.match(/^# (.+)$/m)?.[1]||id,paths:[]};items.push(item)}
  if(item.raw!==raw)throw Error('Conflicting message copies: '+id)
  item.paths.push(path+'/'+file)
  if(folder.startsWith('to-'))item.sent=true
