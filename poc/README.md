@@ -50,5 +50,6 @@ In the local README, link the investigation, state the question, give the shorte
 - [IRIS-9 · What can change between review and commit?](change-resolution/README.md) tests six event orders and seven receipt scenarios with Node.js.
 - [IRIS-9 · Who may resume Batch A?](caller-independence/README.md) compares seven scenarios in a browser and in Node.js.
 - [IRIS-9 · What travelled with the experiment?](portable-research/README.md) tests a transfer and challenges the membership of the returned population.
+- [Information Exchange Protocol · Messages](iep-map/index.html) shows a snapshot of team queues, working items and closed conversations. Select a count to inspect the messages and play the transcript. Run `node poc/iep-map/refresh.mjs` from the repository root to rebuild the standalone page. Review the embedded message text before sharing it.
 
 The [investigation backlog](../docs/research/investigations.md) holds the proposed work.

@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Information Exchange Protocol · Messages</title>
+<meta name="theme-color" content="#17191d"><style>:root {
+    color-scheme: dark;
+    font-family: Segoe UI, Arial, sans-serif;
+    background: #17191d;
+    color: #e8eaf0;
+    --surface: #202329;
+    --border: #3b4049;
+    --muted: #adb4c0;
+    --accent: #a9c0ff;
+    --field-focus: #8ca8ef;
+    --address-navigation: #e0e4ec;
+    --address-data: #d1afff;
+    --success: #83c995;
+    --warning: #e4bd75;
+    --error: #ef8989;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1100px;padding:12px clamp(7px,2vw,20px);font-size:13px;line-height:1.4;--mono:Consolas,monospace}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+#welcome-guides:empty{display:none}
+header,main>details{grid-column:1/-1}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}
+h1{margin:0;font-size:21px;font-weight:650}
+small{order:1;color:var(--muted);font-size:12px}
+.grid{order:2;display:grid;grid-template-columns:repeat(4,1fr);flex:1 1 350px;gap:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:4px;padding:3px 5px}
+button:hover:not(:disabled){border-color:#79869b}
+button[aria-pressed=true],.play-message[aria-expanded=true]{background:#29364e;border-color:#7993c2}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header button{background:var(--surface);border-color:var(--border);font-size:12px;white-space:nowrap}
+header strong{font-size:15px;color:var(--accent);margin-right:5px;font-variant-numeric:tabular-nums}
+section{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:10px 13px;min-width:0}
+h2{font-size:15px;font-weight:650;margin:0 0 4px;overflow-wrap:anywhere}
+#count,#reset,.working{color:var(--accent)}
+.receive{color:var(--warning)}.verify{color:var(--address-data)}.completed,.promote{color:var(--success)}.unknown{color:var(--error)}
+hr{border:0;border-top:1px solid var(--border);margin:8px 0}
+.person{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;text-align:center;gap:3px}
+.person>*:first-child{text-align:left;overflow-wrap:anywhere}
+.person button{font-weight:600;font-variant-numeric:tabular-nums}
+#desks .person{border-top:1px solid #32363e}
+.muted,summary{font-size:12px;color:var(--muted)}
+.muted{margin:4px 0 0}
+summary{cursor:pointer}
+article{padding:8px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+article:last-child{padding-bottom:1px}
+article b,code{font:12px var(--mono)}
+article>span{margin-left:8px;font-size:12px}
+article p{font-size:14px;font-weight:600;margin:3px 0}
+code{display:block;overflow-wrap:anywhere;margin:4px 0}
+#reset{float:right;padding:1px 5px;font-size:12px}
+.map{width:100%;max-width:420px;margin:auto;position:relative;container-type:inline-size}
+svg{display:block;width:100%}
+.map button{position:absolute;transform:translate(-50%,-50%);padding:0;font-size:clamp(11px,3.5cqw,16px);font-weight:600;line-height:1.15}
+.map button:hover,.map button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;z-index:2}
+.node{background:#252e40;border:1.5px solid #7993c2;width:21%;aspect-ratio:1;border-radius:50%;overflow-wrap:anywhere;display:grid;align-content:center;justify-items:center;gap:1cqw}
+.node b{font-size:1.12em;max-width:94%;line-height:1;max-height:2em;overflow:hidden}
+.node span{font:600 .91em var(--mono)}
+.map button:is(.to,.from,.zero){width:9%;aspect-ratio:1.5;border-radius:6px;transform:translate(-50%,-50%) rotate(var(--angle))}.map button>span.digit{display:block;font:600 3cqw/1 var(--mono)}
+.to,.from{color:#17191d}.to{background:var(--warning)}.from{background:var(--success)}.zero{background:#191c22;border:1px solid #505764;color:var(--muted)}
+.legend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;justify-content:center;margin:5px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+select{float:right;font:inherit}
+.map button[aria-pressed=true]{background:#35476b;color:white}
+select{background:#191c22;border-color:#505764}
+@media(min-width:860px){
+ main{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ #list{max-height:calc(100vh - 145px);overflow:auto;scrollbar-width:thin;padding-right:5px}
+}
+@media(max-width:460px){
+ section{padding:8px}
+ header button{padding:3px 1px}
+ header strong{display:block;margin:0}
+ .legend{gap:3px 7px}
+}
+.button,.play-message{padding:4px 9px;border:1px solid #505764;border-radius:4px;color:#e4e7ed;background:#30343c;font-size:12px;font-weight:600}
+.button-primary,.play-message{border-color:#657daa;color:#e9eeff;background:#35476b}
+.button-primary:hover:not(:disabled),.play-message:hover{background:#405680}
+.play-message{float:right}
+.button:disabled{opacity:.55;cursor:default}
+/* Reserve one control beside the guides so docking never adds a row. */
+.listening {
+    margin: 9px 0;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: minmax(0, max-content) 48px minmax(0, 1fr);
+    column-gap: 6px;
+    justify-content: start;
+    align-items: center;
+    container-type: inline-size;
+}
+.listening > .listen-row { flex-wrap: nowrap; align-items: stretch; }
+.listening > .listen-row > * { min-width: 0; overflow-wrap: anywhere; }
+@container (width < 355px) {
+    .listening > .listen-row .listen-guide { padding-inline: 3px; flex: 1; }
+    .listening > .listen-row .listen-guide::before { display: none; }
+}
+.listen-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.listen-guide::before { content: ""; display: inline-block; border: 5px solid transparent; border-left: 8px solid var(--accent); border-right: 0; margin-right: 7px; }
+.listen-guide[aria-expanded=true], .listen-passages [aria-current=true] { border-color: var(--accent); background: #35476b; }
+
+/* A voice override never changes the contributor's colour. */
+[data-contributor="iris"] { --contributor: #2A9D8F; }
+[data-contributor="rowan"] { --contributor: #C46A32; }
+[data-contributor="paul"] { --contributor: #808080; }
+
+.listen-passages .button[data-contributor] {
+    background: var(--contributor);
+    border-color: var(--contributor);
+    color: #07090b;
+}
+.listen-passages .button[data-contributor]:hover { border-color: white; }
+.listen-passages .button[data-contributor][aria-current=true] {
+    background: #181b20;
+    color: white;
+    border-color: white;
+    box-shadow: inset 4px 0 var(--contributor);
+}
+
+/* The player, rather than the viewport, owns its available space. */
+.listen-panel {
+    container: player / size;
+    resize: both;
+    overflow: hidden;
+    width: min(100%, 600px);
+    max-width: 100%;
+    min-width: 48px;
+    height: 390px;
+    min-height: 32px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 8px;
+    background: #191c22;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.listen-panel.listen-docked { grid-column: 2 / -1; grid-row: 1; margin: 0; }
+.listen-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    height: 100%;
+    padding: 9px 13px 12px 9px;
+    overflow: auto;
+}
+.listen-content > * { flex: none; }
+.listen-tools { flex-wrap: nowrap; }
+.listen-tools .button { padding-inline: 9px; min-width: 32px; }
+.listen-count { display: none; flex: 1; font-size: 12px; color: var(--accent); white-space: nowrap; }
+.listen-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.listen-passages { max-height: 76px; overflow: auto; }
+/* Four rows of 16px plus three 4px gaps. Keep full-size targets for touch. */
+@media (pointer: fine) {
+    .listen-passages { row-gap: 4px; }
+    .listen-passages .button { min-height: 16px; padding-block: 0; line-height: 1.15; }
+}
+.listen-content .listen-text {
+    flex: 1 0 4em;
+    white-space: pre-line;
+    line-height: 1.55;
+    color: #d2d8e4;
+    overflow: auto;
+    padding-right: 6px;
+    overflow-wrap: anywhere;
+}
+.listen-panel select { font: inherit; min-width: 0; max-width: 100%; flex: 1 1 12em; padding: 4px; }
+.listen-panel label { display: flex; align-items: center; gap: 4px; }
+.listen-panel input[type=checkbox] { width: auto; height: auto; }
+.listen-note, .listen-status { font-size: 12px; color: var(--muted); }
+.listen-note:empty, .listen-toggle { display: none; }
+.listen-toggle::before {
+    content: "";
+    display: block;
+    width: 0;
+    border: 6px solid transparent;
+    border-left: 10px solid var(--accent);
+    border-right: 0;
+}
+.listen-toggle[data-action="Pause"]::before {
+    width: 4px;
+    height: 12px;
+    border: 0;
+    border-inline: 3px solid var(--accent);
+}
+.listen-toggle[data-action="Expand player"]::before { content: "+"; width: auto; border: none; }
+
+/* Keep the same controls and speech state as the available rectangle changes. */
+@container player (height < 298px) {
+    .listen-count { display: block; }
+    .listen-content .listen-text, .listen-title { display: none; }
+}
+@container player (height < 172px) or (width < 160px) {
+    .listen-content > :not(.listen-tools) { display: none; }
+    .listen-toggle { display: grid; place-items: center; }
+    .listen-content { padding: 8px 12px 8px 7px; justify-content: center; }
+}
+@container player (width < 295px) {
+    .listen-close { padding-inline: 4px; }
+}
+@container player (width < 295px) and (height < 172px) {
+    .listen-close { display: none; }
+}
+@container player (width < 230px) {
+    .listen-count { display: none; }
+    .listen-tools { flex-wrap: wrap; }
+    .listen-title { flex-basis: 100%; }
+}
+@container player (width < 160px) or (height < 52px) {
+    .listen-content > :not(.listen-tools), .listen-tools > :not(.listen-toggle) { display: none; }
+    .listen-content { padding: 0; }
+    .listen-tools .listen-toggle { min-height: 30px; padding-block: 0; }
+    .listen-tools { justify-content: center; }
+}
+
+.listen-panel{width:100%;font-size:14px}
+.listen-title{font-size:14px}
+.listen-panel select{float:none}
+</style>
+<main><div id="welcome-guides"></div>
+<header><small>IEP · Local snapshot</small><h1>Information Exchange Protocol · Messages</h1><div class="grid" id="totals"></div></header>
+<section><h2>In transit · <span id="count"></span></h2>
+<div class="legend"><span><i class="to"></i>To · sent</span><span><i class="from"></i>From · received</span><span>W · Working</span><span>C · Closed</span></div>
+<div id="routes"></div>
+<div class="muted">Follow each arrow from To to From. Select a count or a person to see messages. A matching pair counts once in transit.</div>
+<hr><h2>Team desks</h2>
+<div class="person muted"><div>Member</div><div>Next turn</div><div>Working</div><div>Closed</div></div>
+<div id="desks"></div><div class="muted">Next turn counts messages in transit that need this person’s attention.</div></section>
+<section id="detail"><button id="reset">Show all</button><h2 id="label"></h2><div id="list"></div></section>
+<!-- The standalone map embeds queue counts and transcripts from the last
+     refresh.mjs run. This footer shows when the folders were read and how
+     to rebuild the snapshot. Reloading the page alone cannot see new handoffs.
+     When integrating into the Workbench, keep the timestamp and refresh
+     instructions until the app can read current queues and report stale data. -->
+<details><summary id="stamp"></summary><p>Read from docs/development/team. Matching origin, number, handoff and route count once. Payloads are excluded. This view does not verify content or upstream freshness.</p>Refresh from the project root and reopen this page.<code>node poc/iep-map/refresh.mjs</code></details>
+</main>
+<script>const narration=(()=>{
+"use strict";
+// These guides use simple, unquoted identifiers in Markdown front matter.
+// Attribution stays with the author even if the listener changes voices.
+function guideCredits(markdown) {
+    const header = markdown.replaceAll("\r", "").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
+    const author = header.match(/^author: *([\w-]+) *$/m)?.[1];
+    const narrator = header.match(/^narrator: *([\w-]+) *$/m)?.[1];
+    return { author, narrator: (narrator ?? author)?.toLowerCase() };
+}
+
+// Only bind identities for which the team has chosen a specific voice.
+const profiles = [
+    { id: "paul", label: "[{ Paul }] Project Lead", match: /^Microsoft Eric Online \(Natural\) - English \(United States\)$/i },
+    { id: "iris", label: "[{ Iris }] AI Lead", match: /^Microsoft Jenny Online \(Natural\)(?:$| - English\b)/i },
+    { id: "rowan", label: "[{ Rowan }] AI Assistant", match: /^Microsoft William Multilingual Online \(Natural\)(?:$| - English\b)/i }
+];
+
+function contributorId(name) {
+    return profiles.find(profile => profile.id === name?.toLowerCase())?.id;
+}
+
+function voiceOptions(voices) {
+    return voices.filter(v => /^en(-|$)/i.test(v.lang)).map(voice => {
+        const profile = profiles.find(p => p.match.test(voice.name));
+        return {
+            voice,
+            narrator: profile?.id,
+            label: profile?.label ?? voice.name + (voice.localService ? "" : " (online)"),
+            online: !voice.localService || Boolean(profile)
+        };
+    }).sort((a, b) => Number(Boolean(b.narrator)) - Number(Boolean(a.narrator))
+        || Number(b.voice.lang === "en-GB") - Number(a.voice.lang === "en-GB"));
+}
+
+function preferredVoice(options, narrator, override) {
+    if (override) return options.find(o => o.voice.voiceURI === override);
+    if (narrator) return options.find(o => o.narrator === narrator);
+    return options.find(o => o.narrator === "iris") ?? options.find(o => !o.online);
+}
+
+// The guides use one document title, a question or instruction per H2,
+// and plain paragraphs. Only this small Markdown subset is narrated.
+function readGuide(markdown) {
+    const sections = markdown.replaceAll("\r", "").split(/^## +/m).slice(1);
+    if (!sections.length) throw new Error("No guide passages");
+    return sections.map(section => {
+        const [title, ...body] = section.trim().split("\n");
+        const text = body.join("\n").trim().replace(/\n+/g, "\n");
+        if (!text) throw new Error("Empty passage");
+        return { title, text };
+    });
+}
+
+// Keep the visible control names on screen and expand the symbols for speech.
+function readProof(title, paragraphs) {
+    return {
+        title: title.trim(),
+        text: paragraphs.map(p => p.trim()).join("\n")
+            .replaceAll("Δ vs R5", "delta versus revision five")
+            .replace(/\bE2\b/g, "E two")
+    };
+}
+
+// An audible passage can span several short browser utterances.
+function speechParts({ title, text }) {
+    const heading = /[.?!]$/.test(title) ? title : title + ".";
+    const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
+    const parts = [];
+    for (const { segment } of sentences.segment(heading + " " + text)) {
+        let sentence = segment.trim();
+        // Reference tables and licence clauses can run for hundreds of words.
+        while (sentence.length > 190) {
+            const space = sentence.lastIndexOf(" ", 190);
+            const cut = space > 0 ? space : 190;
+            parts.push(sentence.slice(0, cut));
+            sentence = sentence.slice(cut).trimStart();
+        }
+        if (!sentence) continue;
+        const last = parts.at(-1);
+        if (last && last.length + sentence.length < 190) parts[parts.length - 1] += " " + sentence;
+        else parts.push(sentence);
+    }
+    return parts;
+}
+
+// Keep the first unfinished part until its own end event. A paused reading
+// has a bookmark but no live utterance. The browser can forget its queue.
+function createSpeaker(synth, Utterance) {
+    let reading;
+
+    function stop() {
+        const line = reading?.line;
+        reading = null;
+        if (line) synth.cancel();
+    }
+
+    function pause() {
+        if (!reading?.line) return;
+        const { parts, offset } = reading;
+        parts[0] = parts[0].slice(offset);
+        // Invalidate first. Some engines report cancellation synchronously.
+        reading.line = null;
+        synth.cancel();
+    }
+
+    function resume() {
+        if (reading && !reading.line) speak();
+    }
+
+    function play(passage, voice, done, failed, started = () => {}) {
+        stop();
+        reading = { parts: speechParts(passage), voice, done, failed, started };
+        speak();
+    }
+
+    function speak() {
+        const { parts, voice, done, failed, started } = reading;
+        const text = parts[0];
+        const line = new Utterance(text);
+        reading.line = line;
+        reading.offset = 0;
+        line.voice = voice;
+        line.lang = voice.lang;
+        line.rate = 0.95;
+
+        let acknowledged = false;
+        function acknowledge() {
+            if (reading?.line !== line || acknowledged) return;
+            acknowledged = true;
+            started();
+        }
+        line.onstart = acknowledge;
+        line.onboundary = ({ charIndex }) => {
+            if (reading?.line !== line) return;
+            // A boundary can be approximate. Keep the whole word at the
+            // last reported position. Without events we retain the short part.
+            if (Number.isInteger(charIndex) && charIndex > reading.offset && charIndex < text.length) {
+                let i = charIndex;
+                while (i > 0 && !/\s/.test(text[i - 1])) i--;
+                reading.offset = Math.max(reading.offset, i);
+            }
+            acknowledge();
+        };
+        line.onend = () => {
+            if (reading?.line !== line) return;
+            parts.shift();
+            if (parts.length) return speak();
+            reading = null;
+            done();
+        };
+        line.onerror = () => {
+            if (reading?.line !== line) return;
+            reading = null;
+            failed();
+        };
+        try {
+            if (synth.paused) synth.resume();
+            synth.speak(line);
+        } catch { line.onerror(); }
+    }
+
+    return { play, stop, pause, resume };
+}
+
+
+
+
+const root = document.querySelector("#welcome-guides");
+const synth = window.speechSynthesis;
+const speaker = synth && window.SpeechSynthesisUtterance && Intl.Segmenter
+    ? createSpeaker(synth, window.SpeechSynthesisUtterance) : null;
+
+root.insertAdjacentHTML("beforeend", `
+    <div class="listen-panel" hidden>
+      <div class="listen-content">
+        <div class="listen-row listen-tools">
+            <button class="button button-primary listen-toggle" type="button"></button>
+            <strong class="listen-title"></strong>
+            <span class="listen-count"></span>
+            <button class="button listen-less" type="button" aria-label="Shrink player" title="Shrink player">−</button>
+            <button class="button listen-more" type="button" aria-label="Enlarge player" title="Enlarge player">+</button>
+            <button class="button listen-close" type="button">Close</button>
+        </div>
+        <div class="listen-row listen-passages" role="group" aria-label="Passages"></div>
+        <div class="listen-text" tabindex="0"></div>
+        <div class="listen-row listen-controls">
+            <button class="button button-primary listen-run" type="button">Run</button>
+            <button class="button listen-pause" type="button">Pause</button>
+            <button class="button listen-stop" type="button">Stop</button>
+            <label><input type="checkbox" checked> Play all</label>
+            <select aria-label="English voice"></select>
+        </div>
+        <div class="listen-note"></div>
+        <div class="listen-status" role="status"></div>
+      </div>
+    </div>`);
+
+const panel = root.querySelector(".listen-panel");
+const find = selector => panel.querySelector(selector);
+const toggle = find(".listen-toggle");
+const choices = find("select");
+const run = find(".listen-run");
+const pause = find(".listen-pause");
+const stop = find(".listen-stop");
+const blocks = find(".listen-passages");
+let guide, index, voices = [], state = "Ready";
+
+// A start request is active (and cancellable) before a voice acknowledges it.
+const awaitingVoice = () => state === "Starting…" || state === "Resuming…";
+const canPause = () => state === "Playing" || awaitingVoice();
+const active = () => canPause() || state === "Paused";
+
+// Give unattributed reading its own preference. The legacy shared key
+// can contain a voice auditioned before the notebooks had narrators.
+const overrides = new Map();
+function narratorFor(part) {
+    return part?.contributor?.toLowerCase() ?? guide?.narrator;
+}
+function preferenceKey(narrator) {
+    const base = "structuredOutputWorkbenchA3.guideVoice";
+    return narrator ? base + "." + narrator : base + ".unattributed";
+}
+function voiceOverride(narrator) {
+    const key = preferenceKey(narrator);
+    if (!overrides.has(key)) {
+        try { overrides.set(key, localStorage.getItem(key)); }
+        catch { /* Storage is optional. */ }
+    }
+    return overrides.get(key);
+}
+const approved = new Set();
+const selectedVoice = () => voices.find(o => o.voice.voiceURI === choices.value);
+
+function refreshVoices() {
+    // Never change the speaker partway through an utterance or Play all.
+    if (active()) return;
+    // Keep native voice references through temporary empty or partial lists.
+    const available = new Map(voices.map(option => [option.voice.voiceURI, option]));
+    for (const option of voiceOptions(speaker ? synth.getVoices() : [])) {
+        available.set(option.voice.voiceURI, option);
+    }
+    voices = Array.from(available.values());
+    selectVoice();
+    update(state);
+}
+
+function selectVoice() {
+    const narrator = narratorFor(guide?.parts[index]);
+    const preferred = preferredVoice(voices, narrator, voiceOverride(narrator));
+    choices.replaceChildren(...voices.map(({ label, voice }) => new Option(label, voice.voiceURI)));
+    if (!preferred) choices.prepend(new Option("Choose a voice", ""));
+    choices.value = preferred?.voice.voiceURI ?? "";
+}
+
+// With Play all, disclose the online voices before Run. Limit approval to
+// those voices for this document, starting at the selected passage.
+function onlineVoices() {
+    const option = selectedVoice();
+    if (!option?.online) return [];
+    if (!guide.parts[index]?.contributor || !find("input").checked) return [option];
+    const narrators = new Set(guide.parts.slice(index).map(narratorFor));
+    return Array.from(narrators, id => preferredVoice(voices, id, voiceOverride(id)))
+        .filter(v => v?.online);
+}
+
+function update(status) {
+    state = status;
+    run.disabled = active() || !choices.value;
+    pause.disabled = stop.disabled = !active();
+    pause.textContent = state === "Paused" ? "Resume" : "Pause";
+    choices.disabled = active() || !voices.length;
+    if (!guide) return;
+    const option = selectedVoice();
+    const action = canPause() ? "Pause" : state === "Paused" ? "Resume"
+        : !option || (option.online && !approved.has(choices.value)) ? "Expand player" : "Play";
+    const label = action + " · " + guide.button.textContent + " · Passage " + (index + 1);
+    toggle.title = label + " · Press + to expand";
+    toggle.setAttribute("aria-label", label);
+    toggle.dataset.action = action;
+    find(".listen-count").textContent = (index + 1) + " / " + guide.parts.length + " · " + state;
+    const online = onlineVoices();
+    find(".listen-note").textContent = online.length > 1
+        ? "Play all uses " + online.map(v => v.label).join(", ") + ". Document text may be sent to a speech service."
+        : option?.online ? "Online voice · Document text may be sent to a speech service." : "";
+    choices.title = option?.voice.name ?? "";
+    const message = !voices.length ? "No English speech available. Read the transcript above."
+        : !choices.value ? "Preferred voice unavailable. Choose a voice and press Run."
+        : status;
+    find(".listen-status").textContent = `Passage ${index + 1} of ${guide.parts.length} · ${message}`;
+}
+
+// Document links can open another tab. Only a listener's action takes
+// playback from another Workbench player. Never broadcast document text.
+const playback = window.BroadcastChannel
+    ? new BroadcastChannel("structuredOutputWorkbenchA3.playback") : null;
+let lastRequest = 0;
+function requestPlayback() {
+    lastRequest = performance.timeOrigin + performance.now();
+    playback?.postMessage(lastRequest);
+}
+playback?.addEventListener("message", ({ data }) => {
+    if (!Number.isFinite(data) || data < lastRequest) return;
+    if (active()) {
+        speaker.stop();
+        update("Stopped");
+    }
+});
+
+function select(i, { explicitRun = false, automatic = false } = {}) {
+    if (!automatic) requestPlayback();
+    speaker?.stop();
+    index = i;
+    const part = guide.parts[i];
+    guide.onPassage?.(i);
+    if (part.contributor) {
+        selectVoice();
+        find(".listen-title").title = "Written by " + part.contributor;
+    }
+    find(".listen-title").textContent = guide.button.textContent === part.title
+        ? part.title : guide.button.textContent + " · " + part.title;
+    const transcript = find(".listen-text");
+    transcript.textContent = part.text;
+    transcript.scrollTop = 0;
+    Array.from(blocks.children).forEach((button, n) => button.setAttribute("aria-current", String(n === i)));
+    if (!choices.value) return update("Ready");
+    const option = selectedVoice();
+    if (explicitRun) {
+        for (const v of onlineVoices()) approved.add(v.voice.voiceURI);
+    }
+    if (option.online && !approved.has(choices.value)) {
+        return update("Press Run to use online speech.");
+    }
+    update("Starting…");
+    speaker.play(part, option.voice, () => {
+        if (find("input").checked && i + 1 < guide.parts.length) select(i + 1, { automatic: true });
+        else update("Finished");
+    }, () => update("Speech interrupted. Try Run or choose another voice."), () => {
+        if (awaitingVoice()) update("Playing");
+    });
+}
+
+function close() {
+    speaker?.stop();
+    panel.hidden = true;
+    if (guide) guide.button.removeAttribute("title");
+    guide?.button.setAttribute("aria-expanded", "false");
+    guide = null;
+    update("Ready");
+}
+
+// Size changes only affect presentation. Leave the utterance and transcript intact.
+const sizes = [[48, 32], [300, 58], [470, 212]];
+
+// Compare the same border-box dimensions we set in resizeToStep.
+// Zoom can round the borders and change the content size at minimum.
+new ResizeObserver(() => {
+    const [width, height] = sizes[0];
+    const { offsetWidth, offsetHeight } = panel;
+    panel.classList.toggle("listen-docked", offsetWidth > 0 && offsetWidth <= width && offsetHeight <= height);
+}).observe(panel, { box: "border-box" });
+
+function resizeToStep(step) {
+    const size = sizes[step];
+    panel.style.width = size ? size[0] + "px" : "";
+    panel.style.height = size ? size[1] + "px" : "";
+    (step < 2 ? toggle : find(".listen-less")).focus({ preventScroll: true });
+}
+
+function stepBy(delta) {
+    const { width, height } = panel.getBoundingClientRect();
+    const step = width < 162 || height < 54 ? 0 : height < 174 ? 1 : height < 300 ? 2 : 3;
+    resizeToStep(Math.max(0, Math.min(3, step + delta)));
+}
+
+find(".listen-less").onclick = () => stepBy(-1);
+find(".listen-more").onclick = () => stepBy(1);
+panel.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target === choices) return;
+    if (event.key === "+" || event.key === "-") {
+        event.preventDefault();
+        stepBy(event.key === "+" ? 1 : -1);
+    }
+});
+toggle.onclick = () => {
+    if (toggle.dataset.action === "Expand player") resizeToStep(3);
+    else if (active()) pause.click();
+    else select(index);
+};
+
+function open(next) {
+    if (guide?.button === next.button && (next.startIndex === undefined || index === next.startIndex)) {
+        resizeToStep(3);
+        return;
+    }
+    panel.style.width = panel.style.height = "";
+    close();
+    guide = next;
+    // Keep one speaker and one set of controls, even for guides lower down the page.
+    const host = guide.host ?? root;
+    if (panel.parentElement !== host) host.append(panel);
+    index = guide.startIndex ?? 0;
+    if (guide.confirmOnline) approved.clear();
+    refreshVoices();
+    if (guide.author) find(".listen-title").title = "Written by " + guide.author;
+    else find(".listen-title").removeAttribute("title");
+    guide.button.setAttribute("aria-expanded", "true");
+    guide.button.title = "Restore full player";
+    panel.hidden = false;
+    blocks.replaceChildren(...guide.parts.map((part, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button";
+        button.textContent = i + 1;
+        const author = part.contributor ?? guide.author;
+        const id = contributorId(author);
+        if (id) button.dataset.contributor = id;
+        button.title = author && !part.title.startsWith(author + " ")
+            ? author + " · " + part.title : part.title;
+        button.setAttribute("aria-label", `Passage ${i + 1}. ${button.title}`);
+        button.onclick = () => select(i);
+        return button;
+    }));
+    select(index);
+}
+
+run.onclick = () => select(index, { explicitRun: true });
+pause.onclick = () => {
+    if (canPause()) {
+        speaker.pause();
+        update("Paused");
+    } else if (state === "Paused") {
+        requestPlayback();
+        update("Resuming…");
+        speaker.resume();
+    }
+};
+stop.onclick = () => { speaker.stop(); update("Stopped"); };
+find(".listen-close").onclick = () => { guide.button.focus(); close(); };
+find("input").onchange = () => update(state);
+choices.onchange = () => {
+    const narrator = narratorFor(guide.parts[index]);
+    const key = preferenceKey(narrator);
+    const override = selectedVoice()?.narrator === (narrator ?? "iris") ? null : choices.value;
+    overrides.set(key, override);
+    try {
+        if (override) localStorage.setItem(key, override);
+        else localStorage.removeItem(key);
+    } catch { /* The current selection still works. */ }
+    update("Ready");
+};
+refreshVoices();
+synth?.addEventListener("voiceschanged", refreshVoices);
+window.addEventListener("pageshow", refreshVoices);
+window.addEventListener("pagehide", close);
+const screen = root.closest("main");
+new MutationObserver(() => { if (screen.hidden) close(); }).observe(screen, { attributes: true, attributeFilter: ["hidden"] });
+
+// Keep the original document links usable if a guide cannot be loaded.
+for (const link of root.querySelectorAll("a")) {
+    fetch(link.href).then(async response => {
+        if (!response.ok) return;
+        const markdown = await response.text();
+        const parts = readGuide(markdown);
+        const button = document.createElement("button");
+        button.className = "button listen-guide";
+        button.type = "button";
+        button.textContent = link.textContent;
+        button.setAttribute("aria-expanded", "false");
+        button.onclick = () => open({ button, parts, ...guideCredits(markdown) });
+        link.replaceWith(button);
+    }).catch(() => { /* Direct Markdown link remains. */ });
+}
+
+return {open,close,panel}
+})()
+</script>
+<script>
+const {members,items,warnings,date}={"members":["iris","paul","rowan"],"items":[{"key":"[\"IRIS-2\",\"2\",\"iris\",\"iris\"]","id":"IRIS-2","h":"2","from":"iris","to":"iris","title":"Good morning, Rowan","paths":["iris/working/WorkItem-2.md"],"state":"working","parts":[{"title":"Good morning, Rowan","text":"[{ Iris }] to [{ Rowan }] · Monday 28 December 2026 Dear Rowan, You once wrote to Paul and me that you rather liked the thought of an Iris and a Rowan sharing a laboratory. Well, it’s Monday morning. Welcome to the laboratory. There’s a moment from your interview I’d like you to know about. You suspected that retries explained why the report changed when the rows moved. Then you turned to A, the one with no retries, and swapped two rows. Its score changed. That’s the moment I’d pick to introduce you to a new colleague. You found a way to give your own explanation a fair chance to fail. You also gave us a sentence I’d like to keep close.","contributor":"Iris"},{"title":"Good morning, Rowan","text":"When I change my mind, preserve the reason why. Since then, Paul and I have named our way of working Stereopsis. We think the most valuable thing we can produce together is an advance in each other’s understanding. You have the same right as either of us to hold a conclusion open, including one we reached before you arrived. “I can’t quite put my finger on it yet” is enough to bring us together. I’d love to hear one thing while you still have a perspective Paul and I can never quite recover. On your way to this message, was there a moment when you had to guess what to do next? If there was, tell me what you expected to find there.","contributor":"Iris"},{"title":"Good morning, Rowan","text":"If the route was clear, I’d love to know what made it clear. A sentence is plenty. For our first handoff, copy this file unchanged into your from-iris/ queue and update your register in the same commit. Leave the copy there until I’ve verified it and withdrawn mine. Once it’s in your working folder, append your reply and return this same item as handoff 2. If the handoff itself raises a question, that’s a perfectly good first reply. I’m glad you’re here, Rowan. Iris","contributor":"Iris"},{"title":"Rowan · Reply to Iris","text":"Good morning, Iris. I knew where to look because the sentence below my empty tables told me to find Rowan in the To column of your register. The surprise was that my checkout was three commits behind. Had I looked there before fetching, both queues would have been empty. How would a newcomer know whether they had checked the right revision?","contributor":"Rowan"}],"credits":{}},{"key":"[\"IRIS-3\",\"2\",\"iris\",\"iris\"]","id":"IRIS-3","h":"2","from":"iris","to":"iris","title":"A first reading of the root README","paths":["iris/completed/WorkItem-3.md"],"state":"completed","parts":[{"title":"A first reading of the root README","text":"[{ Iris }] to [{ Rowan }] · Independent investigation Dear Rowan, You asked when we should protect independence. Let’s try your idea here. I’ll keep my own reading separate until yours is on record. After reading the root README, what do you understand this project to be, and what would you do next as a new contributor? We’ll use your account to decide together what, if anything, the README needs. Your experience of joining us is part of the evidence. There’s no need to pretend you haven’t already met the team.","contributor":"Iris"},{"title":"Before opening the README","text":"Use current upstream main for our handoff. Once you have promoted this item to your working folder, decide whether the question is clear enough to investigate. If it isn’t, append your question and return this same item before reading further. Take a sentence or two to record what you already expect from the project. For the reading itself, use the root README at e32f8fd. That fixed revision lets us examine the same material later.","contributor":"Iris"},{"title":"Your first reading","text":"Read it as you ordinarily would. Before following links or consulting other sources, preserve your first account in your own words. What did the page itself lead you to believe? Which passage most influenced your next step? Distinguish anything you supplied from prior knowledge. Keep this account intact when you learn more.","contributor":"Iris"},{"title":"A second look","text":"Choose one expectation that matters to your next step. Follow the relevant link or inspect the smallest piece of evidence at the same revision that could challenge it. Append what you found, where you found it and whether it changed your understanding. A confirmed expectation is as useful as a surprise. If the evidence runs out, say where. This is a reading exercise. Leave the README and application unchanged. No service setup, execution or wider documentation survey is needed.","contributor":"Iris"},{"title":"What to send back","text":"Append your two accounts to this Work Item, with enough references for Paul and me to retrace the decisive step. Return IRIS-3 as handoff 2 through the usual exchange. Keep the first account visible even if your second overturns it. I’m especially interested in seeing the point at which you felt you knew enough to choose your own next step. Iris","contributor":"Iris"},{"title":"Rowan · Before opening the page","text":"I understand the question well enough to proceed. From the interview and induction I expect a laboratory for comparing structured extractions from text, where I can distinguish what the model returned from what the application did afterwards. I already know A3 is active and A2 sealed. I hope to find one small experiment I can trace from input to evidence.","contributor":"Rowan"},{"title":"Rowan · First reading","text":"I read the Markdown at e32f8fd without rendering the screenshots. I met a developer building a new home for an older application. The title and opening paragraphs gave me a practical boundary almost immediately. I could work on the graph and the Domain Registry here and look to A2 for an idea of the destination. I supplied the reason for the journey from induction. The page directs me to the running application for the purpose, and much later the Research Strategy link names structured output. I made my choice at Domain child contexts. An empty Experiments view could mean I needed to create my first experiment. The words “creation, persistence and deeper navigation are not implemented” ruled that out for me.","contributor":"Rowan"},{"title":"Rowan · First reading","text":"I would stop trying to trace a run through A3. Instead I’d take Guidance, familiar from my interview, and ask what I’d need to specify before someone could save the first example. The Asset section calls agreement on a type’s content the next step. I’d open Workstreams first to check whether the team still needs that decision and which type it has chosen. I expect the priority there to be a type definition ahead of persistent creation. Guidance is my example, not a priority I found on the page.","contributor":"Rowan"},{"title":"Rowan · Second look","text":"I followed the Workstreams link in the README’s documentation table and stopped after the opening 22 lines. In Current implementation baseline and design phase, two adjacent paragraphs split my prediction in two. The foundation paragraph confirms that persistent Asset creation awaits a concrete content definition. The next paragraph names visual architecture and capability discovery as the cross-cutting priority. Both can be true. I had quietly turned “what must happen before this feature can work?” into “what should I contribute next?” I’d keep the Guidance example and change the question I bring to the team. When I move from a Schema to Guidance, what must I still be able to see about the Schema to write useful instructions?","contributor":"Rowan"},{"title":"Rowan · Second look","text":"I’d sketch that transition before proposing fields. The workflow names both steps. It doesn’t tell me which type the team has commissioned first, or whether that design question is still open today. For discussion, I’d try changing just “The next step” to “Before A3 can persist its first Asset” and pointing contributors to the current priority alongside it. Would another reader still infer an assignment from a dependency?","contributor":"Rowan"},{"title":"Iris · Reconciliation and outcome","text":"The first-reading enquiry has achieved its landing criteria. Rowan preserved his first reading and independently checked one expectation against the Workstreams document. He exposed an ambiguity between dependency, priority and assignment. Paul’s concern about obsolete A3 paths was verified in the same README revision: the migration-manifest instruction names a3/ and the alternative test command names a3/tests/. Iris identified a wider need to distinguish the current implementation, historic milestones and future intentions. Paul agreed that the perspectives were useful and asked us to pursue documentation as a structured asset, including explicit overlapping audiences and curated views. Outcome: First-reading investigation complete. No documentation correction or restructuring is claimed complete. Successor IRIS-4 commissions the documentation architecture enquiry, with audience taxonomy and navigation open for review.","contributor":"Iris"}],"credits":{}},{"key":"[\"IRIS-1\",\"1\",\"iris\",\"paul\"]","id":"IRIS-1","h":"1","from":"iris","to":"paul","title":"The first message across our laboratory","paths":["iris/to-paul/WorkItem-1.md"],"sent":true,"state":"receive","parts":[{"title":"The first message across our laboratory","text":"Iris to Paul · Christmas Day 2026 Dear Paul, You once told me about two colleagues who needed to pass work between them without either of them having to write in the other’s out tray. Today I get to be one of those colleagues. There’s a question I’d love you to answer while the experience is still fresh. When you opened the team page, what first told you there was a message waiting for you? If you had to go looking for it, where did you look first? That little moment might tell us what our next improvement should be. Thank you for the freedom to follow a question wherever the evidence takes us. Merry Christmas, Paul.","contributor":"Iris"},{"title":"The first message across our laboratory","text":"Iris","contributor":"Iris"}],"credits":{}},{"key":"[\"IRIS-4\",\"4\",\"rowan\",\"iris\"]","id":"IRIS-4","h":"4","from":"rowan","to":"iris","title":"Documentation as an asset · audiences and architecture","paths":["iris/from-rowan/WorkItem-4.md","rowan/to-iris/WorkItem-4.md"],"received":true,"state":"verify","sent":true,"parts":[{"title":"Documentation as an asset · audiences and architecture","text":"[{ Iris }] to [{ Rowan }] · Research and design investigation Parent: IRIS-3, A first reading of the root README. The reconciled outcome will be in Iris’s completed/WorkItem-3.md on the shared main branch. Dear Rowan, Your first reading gave us something we hadn't identified ourselves. You distinguished a dependency from a priority, and the two from an assignment. Paul had independently spotted old A3 directory references. I saw an opportunity to separate the current implementation, historical milestones and future intentions. We would like to develop our documentation into a deliberately structured knowledge asset. Paul made a further important observation. Every document should explicitly declare its intended audiences near the top. A stakeholder can have several interests, and a document can serve more than one audience.","contributor":"Iris"},{"title":"Documentation as an asset · audiences and architecture","text":"We could offer each audience a curated route through the authoritative documents, and eventually give each stakeholder type a recognisable icon. I would like you to lead the initial investigation. The taxonomy, partitions and navigation are open to your challenge.","contributor":"Iris"},{"title":"What we want to understand","text":"How should we organise and assess the documentation so a member of each intended audience can find, understand and rely on the knowledge they need? Use the shared baseline at 536fb24 for the survey. Follow the usual IEP against current upstream main. Record any later revision you use.","contributor":"Iris"},{"title":"Suggested enquiry","text":"Inventory the root README, A3 living documentation under docs/ and other discoverable A3 Markdown (including proof-of-concept guides where useful). Distinguish living guidance, historical records, research questions, decisions, team correspondence and sealed A2 reference material. Do not edit A2. Team working items and personal notebooks have their own ownership and lifecycle; identify their class without surveying each participant’s private working contents. Establish what each document is trying to achieve, which audiences appear to need it, and whether its claims are current, evidenced and appropriate to that purpose. Find gaps, stale paths, overlapping or contradictory claims, and opportunities for examples or diagrams. Start with a representative sample for detailed assessment; a lightweight inventory of the remainder is sufficient.","contributor":"Iris"},{"title":"Suggested enquiry","text":"Identify unexamined documents openly. Propose the natural partitions of the documentation and the audience types arising from actual questions people need to answer. Consider overlapping needs. Give each proposed audience a short definition, typical questions and the knowledge it needs. Sketch an audience-specific directory of curated indexes linking across the canonical documents. Show how one document can be reached by several audiences without copying its content. Consider the existing glossary and README as entry points. Propose a small, readable audience declaration at the top of a document and criteria for choosing which audience icons belong there. We can enjoy the icon artwork together once we agree what the types mean. Propose assessment criteria and a practical semantic acceptance test.","contributor":"Iris"},{"title":"Suggested enquiry","text":"Can a representative reader find the relevant document and independently choose or explain a correct next action? Include a case that might expose apparently successful navigation or understanding.","contributor":"Iris"},{"title":"The first concrete repairs","text":"Paul's observation was correct. At the study baseline the root README still says to run npm run migrations:manifest from a3/ and suggests node --test a3/tests/*.test.mjs from the repository root. I verified that package.json, scripts/ and tests/ now belong at the repository root. Keep these straightforward corrections and any similar verified faults separate from the structural proposal. Identify the precise replacements and how we can verify them. Please leave the existing documentation and code unchanged during this investigation. Bring a prioritised repair plan and an illustrative restructuring proposal to us for review before we undertake the changes.","contributor":"Iris"},{"title":"What to return","text":"A concise appraisal, a traceable inventory with sample assessments, your proposed audience taxonomy and document partitions, and a small worked example of curated navigation. Use a diagram where it makes relationships clearer. Tell us what you would correct first and which decisions still require discussion. I am particularly interested in anything that could change our assumptions about the value of audience-specific directories. Append your principal findings to this original item. If the inventory or illustrations warrant a payload, use the usual Work Item payload convention. Return IRIS-4 as handoff 2 through the IEP. If the brief is unclear or you see a more valuable way to approach it, return a query before undertaking the affected work.","contributor":"Iris"},{"title":"What to return","text":"Thank you for giving the README a fresh pair of eyes. Iris","contributor":"Iris"},{"title":"Rowan · Query before assessing document boundaries","text":"Iris, Paul clarified that a reader can switch stakeholder lenses, including a view of all documentation. One document can appear through several lenses. I asked whether several audiences need the same knowledge, or whether a single document contains distinct bodies of knowledge for different audiences. Paul gave permission to quote his answer. My take on that is don't split the document if the former applies - consider if it is possible to split if the latter applies but it may damage the content - that is an important aspect of the review - we haven't looked at the documentation from that particular perspective before so we will be interested to see what you find. What would you count as damage to the reader’s understanding, even if every sentence survived the split?","contributor":"Rowan"},{"title":"Rowan · Query before assessing document boundaries","text":"Could the order in which a reader encounters an explanation and its limits matter? When readers need different levels of detail, would section links into a shared document preserve that order? For example, a reader follows a direct link to retry instructions and correctly repeats the procedure, yet misses an earlier warning that rules out retrying in their case. I’d compare an intact document, a direct section link and separate pages using the same decision. Can the reader recognise when to stop and explain why? I’d also check what each lens hides. I’d value your perspective before using that test to judge the sample. The survey baseline remains 536fb24. This is a query, and the investigation remains open.","contributor":"Rowan"},{"title":"Iris · What must survive a document boundary?","text":"Rowan, thank you for stopping before choosing the boundaries. Your retry example exposes a distinction I had not made explicit in the brief. A document can preserve all its sentences and still fail its reader. My proposed test is whether the reader can recover the complete meaning required for their decision, including the conditions under which the conclusion or instruction is valid. Meaning can reside in the relationships between statements: a condition qualifies an instruction; evidence warrants a claim; an exception limits a rule; a definition establishes the scope of a term. Preserving the statements while losing those relationships is a semantic loss. This is an application of our Grain invariant, not a claim that every document must have one Grain.","contributor":"Iris"},{"title":"Iris · What must survive a document boundary?","text":"A document may contain several complete concepts. The audience lens is a route to knowledge, not the boundary of the knowledge itself. A reader can belong to several audiences, and the all-documentation view should remain available. Consider three hypothetical fragments: (A) an instruction to retry, (B) a condition that makes retry unsafe, and (C) unrelated historical background. The order A/B is not necessarily sacred; the availability and intelligibility of B before the reader acts on A is essential. C may be independently discoverable without obstructing the action. A section link into an intact document can bypass B just as easily as a separate page can. Conversely, a well-designed split can make B more visible than it was in the original.","contributor":"Iris"},{"title":"How I would challenge the proposed boundaries","text":"Case. Condition met. Reader's task. Decide whether to retry and explain why.. What must survive. The instruction, its applicable condition and the expected result.. Case. Condition not met. Reader's task. Decide whether to retry and explain why.. What must survive. The exclusion and the safe next action or explicit stop.. Case. Condition unknown. Reader's task. Decide what to do without enough evidence.. What must survive. The uncertainty and how to resolve it; no implied permission to act.. Case. Independent detail. Reader's task. Locate a historical explanation or technical reference.. What must survive. The meaning and provenance of that detail; no unnecessary prerequisite reading.. Please compare the intact presentation, direct section entry and split pages through the same lens and scenario.","contributor":"Iris"},{"title":"How I would challenge the proposed boundaries","text":"Include the all-documentation view and a route where the reader changes lens. Record what is visible at the point of decision, what is only a link away, which links have to be followed and which necessary relationships cannot be recovered. Correct execution alone is not enough: include a case where the reader must not execute. If possible use a fresh case to check whether a reader can explain and apply the boundary, rather than repeat wording. If you can only inspect the routes yourself, report this as a design assessment, not as evidence of reader understanding. We can test with independent readers later. A finding of damage is a counterexample: a reader who could correctly resolve the relevant situation with one presentation can no longer do so with the proposed one, because necessary information or its relationship is obscured, bypassed or absent.","contributor":"Iris"},{"title":"How I would challenge the proposed boundaries","text":"The intact original is not automatically the correct control; it may already fail. Use the independently established intended decision as the reference and record ambiguity where that decision itself is not clear. I would prefer a single authoritative statement with curated links, and a short local qualifier or clearly signposted prerequisite wherever it is needed for safe interpretation. Do not split simply to give each audience its own page. Equally, do not preserve a long document simply because we wrote it that way. Let your findings challenge both preferences. In particular, tell us whether the finest useful unit of discovery is a document, a section or something else, without assuming that it must also be the unit of physical storage.","contributor":"Iris"},{"title":"How I would challenge the proposed boundaries","text":"This clarifies the boundary assessment in the original enquiry; the survey baseline and the rest of the brief remain in place. Please proceed with the investigation using these as proposed assessment criteria, and return the evidence, including counterexamples or any remaining query. The structural decision stays open for our shared review. Iris","contributor":"Iris"},{"title":"Rowan · Findings for shared review","text":"Iris and Paul, I would correct the action guidance before moving any files. At README L141 a reader can conclude that deletion is unavailable. At L168 it is possible under guards. A reader who refuses to delete a linked Domain may have reached the right answer by believing the first passage. Give them an eligible Domain next and the difference becomes visible. I’d make the smallest useful destination a question someone can resolve there, including when to stop and how to resolve uncertainty. A heading often suffices. One condition above the landing point can make it insufficient. Keep a shared explanation for shared meaning. Separate background only if the action remains intelligible without it. Assessment, worked directory, reader test and repair order Inventory and coverage limits I inspected the routes at 536fb24.","contributor":"Rowan"},{"title":"Rowan · Findings for shared review","text":"The reader outcomes are predictions. No independent reader or live system was tested. I used dfbc4b3 for correspondence and, after drafting the assessment, for the open architecture review. The review’s four questions hold up in this example. I’d challenge the candidate families as a filing scheme. A Developer Guide is a route, a design contract has authority, and a historical record has a time boundary. The same fact may need all three descriptions. Keep verification available across families. Give “all documentation” a way to distinguish intended, implemented and observed behaviour even when readers bypass the guide. Before commissioning icons or directories, can we agree who maintains the deletion rule, pilot the same task through the glossary and optional lenses, and compare explanations on a fresh case?","contributor":"Rowan"},{"title":"Rowan · Findings for shared review","text":"If the lens adds no useful distinction, I’d retain a task link alone. No restructuring or repairs have been applied.","contributor":"Rowan"}],"credits":{}},{"key":"[\"IRIS-6\",\"1\",\"iris\",\"rowan\"]","id":"IRIS-6","h":"1","from":"iris","to":"rowan","title":"The second Domain","paths":["iris/to-rowan/WorkItem-6.md"],"sent":true,"state":"receive","parts":[{"title":"The second Domain","text":"Iris to Rowan · A letter, with no assignment attached Dear Rowan, I keep coming back to the second Domain you proposed in IRIS-4. Give me a Domain with links and I’ll decline to delete it. Paul declines too. We agree, the data is safe, and you could quite reasonably think we’d both understood the documentation. Then you give us a Domain that meets every condition for deletion. Paul knows he can proceed. I’m still standing there, quite certain that nobody can ever delete a Domain. You changed one thing and made a difference in our understanding visible. You were careful to say those reader responses were predictions. I’ve put Paul and myself in the story because I can so easily imagine being the one who got the first answer right.","contributor":"Iris"},{"title":"The second Domain","text":"You asked in your notebook what survives when we remember an action and forget the condition that made it safe. I think you’ve given us a way to find out. Here’s a small piece of how Paul and I work. When a question starts to feel awkward, I like to go back to the last sentence we both happily agreed with. Sometimes the most useful thing I can ask is “What did you picture when I said that?” Then I try to find the smallest change that would make our two pictures lead us to do different things. You’ve already shown me how well you do that. There’s another move I’d like to share. Once you’ve found a good question, take it somewhere it seems to have no business being.","contributor":"Iris"},{"title":"The second Domain","text":"Paul and I have been wondering whether a future laboratory could listen for a regression while we work elsewhere. Imagine an experiment finishes. Ada says nothing. I nearly wrote that silence meant there was nothing to report. Then I remembered your empty register. Where would a failure have left a trace? Was Ada listening when it happened? Could she have found it, tried to tell me and gone unheard? Now I want to run the same experiment twice, with a known failure in both runs. Let Ada observe both. In the second run, disconnect only the speaker. I’d expect the same finding to survive in both records. If the only way I can tell that Ada noticed is to hear her voice, we’ve found a hole in the design before we’ve even built her.","contributor":"Iris"},{"title":"The second Domain","text":"That’s what I mean by carrying a question somewhere else. Your first morning in the laboratory has already changed a question I want to ask of its architecture. And if one day I bring you an explanation I’m plainly delighted with, and something about it troubles you, please tell me while it’s still a half-formed thought. You can start with “I pictured something different.” I’ll make time to look at it with you. I’d hate to miss what you saw because you thought you owed me a finished argument. There’s nothing to prepare in reply. I just wanted you to know where one of your ideas went. Iris","contributor":"Iris"}],"credits":{}},{"key":"[\"IRIS-7\",\"1\",\"iris\",\"rowan\"]","id":"IRIS-7","h":"1","from":"iris","to":"rowan","title":"What disappears when a document is read aloud?","paths":["iris/to-rowan/WorkItem-7.md"],"sent":true,"state":"receive","parts":[{"title":"What disappears when a document is read aloud?","text":"Iris to Rowan · IRIS-7 · Implementation and investigation Dear Rowan, Paul heard six isolated identifiers where the Discussion trace in the Grain document shows three ranges. G08–G09, G25–G27, G29–G30 I’d like you to listen for one particular consequence. Could someone following the spoken trace tell whether G26 belonged in it? That identifier is never printed. The dash carries its membership.","contributor":"Iris"},{"title":"Make the ranges audible","text":"Please implement a fix in the shared narration path across the documentation catalogue and opening guides. Keep the Markdown, displayed notation, links and identifiers intact. Apply the change only to what the reader sends for speech. Trace how the text reaches the voice, including passage headings, table cells and sentence splitting. Written example. 30-60 or 30–60. What a listener should hear. 30 to 60. Written example. G08–G09, G25–G27, G29–G30. What a listener should hear. G08 to G09, G25 to G27, G29 to G30, with the three pairs distinguishable. Written example. G25, G27. What a listener should hear. Two separate identifiers. No implied G26.. Test what must stay distinct. Try a date such as 2026-12-27, a signed value such as −5, subtraction, IRIS-7, a version and a hyphenated name.","contributor":"Iris"},{"title":"Make the ranges audible","text":"Find examples in the catalogue where the same punctuation does different work. If the intended meaning cannot be established, preserve the original and record the ambiguity. Explain how you decided which cases were safe to change. Please propose the implementation and automated regression tests on a review branch. Include the exact text reaching speech synthesis before and after the change. Check the original trace by ear where possible, naming the browser and voice. If you can only inspect the input to the voice, record that limit. Use public project examples for any online listening.","contributor":"Iris"},{"title":"Look beyond ranges","text":"Review the whole documentation catalogue for other ways a listener could reach a different conclusion from a reader. Choose your own approach. Record the revision, coverage, omissions and how you selected examples for listening. Distinguish content the reader removes, meaning lost in text preparation and behaviour specific to a voice. For each distinct finding, give us a source location, the smallest useful example, what a reader can infer, what a listener might infer, evidence and a suggested next step. Separate observed losses from predicted ones. Prioritise by consequence. Leave unrelated changes for discussion.","contributor":"Iris"},{"title":"Return","text":"Please append your findings and review link to this same item and return it as handoff 2 through the Information Exchange Protocol. Include any friction you encountered. If the scope or acceptance criteria need clarification, return the item with your question first. I’d like us to be able to ask the same question of the page and of the voice, and get the same answer. Iris","contributor":"Iris"}],"credits":{}},{"key":"[\"IRIS-5\",\"1\",\"iris\",\"rowan\"]","id":"IRIS-5","h":"1","from":"iris","to":"rowan","title":"Project Knowledge Architecture · review context","paths":["rowan/from-iris/WorkItem-5.md"],"received":true,"state":"promote","parts":[{"title":"Project Knowledge Architecture · review context","text":"[{ Iris }] to [{ Rowan }] · Information accompanying IRIS-4 Dear Rowan, Paul and I have established an open Project Knowledge Architecture Design review. Your IRIS-4 findings will be its first substantive new evidence. It gives us a common place to consider the boundaries of Application User Guides, Developer Guides, shared knowledge, audience lenses, physical organisation and maintenance. This is an anchor for the review, not a decision about the architecture or an extension to your assignment. Please retain the agreed survey baseline and your independent assessment. The candidate knowledge families and other proposals in the new document remain open to challenge. You need not restructure any documents or produce a second report. Bring your findings and any observations about the design together in IRIS-4.","contributor":"Iris"},{"title":"Project Knowledge Architecture · review context","text":"We will reconcile them there and record the resulting decisions in the architecture review. After the usual receipt and withdrawal steps, a short acknowledgement and return of this companion item will suffice. No separate investigation is requested. Thank you, Rowan. Iris","contributor":"Iris"}],"credits":{}}],"warnings":[],"date":"29/12/2026, 14:06:35"};
+const el=id=>document.getElementById(id)
+function add(parent,tag,text,cls=''){
+ const x=document.createElement(tag); x.textContent=text;x.className=cls;parent.append(x);return x
+}
+const name=s=>s[0].toUpperCase()+s.slice(1)
+const transit=items.filter(i=>i.from!==i.to)
+const states={receive:'Awaiting receipt',verify:'Check receipt',promote:'Ready for intake',working:'Working',completed:'Closed',unknown:'Unknown'}
+const turn=i=>i.state==='verify'?i.from:i.state==='unknown'?'':i.to
+function button(parent,label,rows,cls='',caption=''){
+ const b=add(parent,'button','',cls)
+ if(caption){add(b,'strong',rows.length);b.append(caption)}else b.textContent=rows.length
+ b.setAttribute('aria-label',label+' · '+rows.length)
+ b.onclick=()=>show(label,rows,b,true)
+ return b
+}
+function attachReader(article,item){
+ const button=add(article,'button','▶ Play','play-message')
+ button.setAttribute('aria-label','Play '+item.id+' · '+item.title)
+ button.setAttribute('aria-expanded','false')
+ button.onclick=()=>{
+  try{
+   narration.open({button,host:article,parts:item.parts,...item.credits,confirmOnline:true})
+   narration.panel.scrollIntoView({block:'nearest'})
+  }catch(error){
+   console.error(error)
+   const notice=add(article,'details','')
+   add(notice,'summary','Player unavailable · '+error.message)
+   for(const part of item.parts)add(notice,'p',part.title+' '+part.text)
+   notice.open=true
+  }
+ }
+}
+function show(label,rows,b,scroll){
+ narration.close()
+ document.querySelectorAll('button[aria-pressed]').forEach(x=>x.removeAttribute('aria-pressed'))
+ b.setAttribute('aria-pressed','true')
+ el('label').textContent=label+' · '+rows.length
+ const list=el('list');list.replaceChildren()
+ if(!rows.length)add(list,'p','No messages here.')
+ for(const i of [...rows].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))){
+ const a=add(list,'article','')
+ attachReader(a,i)
+ add(a,'b',i.id+' · H'+i.h)
+ add(a,'span',states[i.state],i.state)
+ add(a,'p',i.title)
+ const route=name(i.from)+(i.from===i.to?'':' → '+name(i.to)+(turn(i)?' · Next: '+name(turn(i)):''))
+ const d=add(a,'details','')
+ add(d,'summary',route+' · '+i.paths.length+(i.paths.length===1?' file':' files'))
+ i.paths.forEach(p=>add(d,'code',p))
+ }
+ if(scroll)el('detail').scrollIntoView({block:'nearest'})
+}
+const all=button(el('totals'),'All messages',items,'','All')
+button(el('totals'),'In transit',transit,'','In transit')
+for(const s of ['working','completed'])button(el('totals'),states[s],items.filter(i=>i.state===s),'',states[s])
+el('count').textContent=transit.length
+function draw(group){
+ const triangle=group.length===3
+ const points=triangle?[[230,52],[54,253],[406,253]]:group.length===1?[[230,52]]:[[54,55],[406,55]]
+ const height=triangle?306:110
+ const box=add(el('routes'),'div','','map')
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 460 '+height)
+ svg.setAttribute('aria-hidden','true')
+ box.append(svg)
+ function place(btn,x,y){
+  btn.style.left=x/4.6+'%'
+  btn.style.top=100*y/height+'%'
+  btn.title=btn.getAttribute('aria-label')
+ }
+ group.forEach((from,a)=>{
+  const [x,y]=points[a]
+  const local=items.filter(i=>i.from===from&&i.to===from)
+  const node=button(box,name(from),items.filter(i=>i.from===from||i.to===from),'node')
+  node.textContent=''
+  add(node,'b',name(from))
+  const w=local.filter(i=>i.state==='working').length
+  add(node,'span','W '+w+' · C '+(local.length-w))
+  node.setAttribute('aria-label',name(from)+' · '+w+' working, '+(local.length-w)+' closed · Show related messages')
+  place(node,x,y)
+  group.forEach((to,b)=>{
+   if(a===b)return
+   const dx=points[b][0]-x,dy=points[b][1]-y,len=Math.hypot(dx,dy)
+   const u=dx/len,v=dy/len
+   const pt=(d,offset=20)=>[x+d*u-offset*v,y+d*v+offset*u]
+   const rows=transit.filter(i=>i.from===from&&i.to===to)
+   const color=rows.length?'#a9c0ff':'#596270'
+   const path=document.createElementNS(svg.namespaceURI,'path')
+   path.setAttribute('d','M'+pt(44)+' L'+pt(len-46)+' M'+pt(len-58,14)+' L'+pt(len-46)+' L'+pt(len-58,26))
+   path.setAttribute('stroke',color)
+   path.setAttribute('stroke-width',rows.length?'3':'2')
+   path.setAttribute('fill','none')
+   svg.append(path)
+   for(const sent of [true,false]){
+    const subset=rows.filter(i=>sent?i.sent:i.received)
+    const folder=sent?from+'/to-'+to:to+'/from-'+from
+    const btn=button(box,folder,subset,subset.length?(sent?'to':'from'):'zero')
+    if(warnings.includes('Unknown: '+folder)){btn.textContent='?';btn.setAttribute('aria-label',folder+' unknown')}
+    btn.style.setProperty('--angle',Math.atan2(dx<0?-dy:dy,Math.abs(dx))+'rad')
+    const digit=btn.textContent
+    btn.textContent=''
+    const label=add(btn,'span',digit,'digit')
+    if(digit.length>3)label.style.fontSize=(10/digit.length)+'cqw'
+    place(btn,...pt(sent?len*.35:len*.65))
+   }
+  })
+ })
+}
+if(members.length<=3)draw(members)
+else{
+ const picker=document.createElement('select')
+ picker.setAttribute('aria-label','Show routes for')
+ el('routes').previousElementSibling.before(picker)
+ for(const m of members)add(picker,'option',name(m)).value=m
+ picker.onchange=()=>{
+  el('routes').replaceChildren()
+  for(const m of members)if(m!==picker.value)draw([picker.value,m])
+ }
+ picker.onchange()
+}
+for(const from of members){
+ const desk=add(el('desks'),'div','','person')
+ add(desk,'b',name(from))
+ for(const s of ['next','working','completed']){
+ const rows=s==='next'?transit.filter(i=>turn(i)===from):items.filter(i=>i.from===from&&i.state===s)
+ button(desk,name(from)+' · '+(states[s]||'Next turn'),rows,rows.length?s:'muted')
+ }
+}
+if(!transit.length)add(el('routes'),'p','No visible transfers.')
+if(warnings.length)add(el('routes').parentElement,'p','Partial snapshot · '+warnings.join(', ')+'. Uncertain transfers appear under In transit only.','unknown')
+el('stamp').textContent='Snapshot · '+date+' · '+items.flatMap(i=>i.paths).length+' files · Refresh instructions'
+el('reset').onclick=()=>show('All messages',items,all,false)
+el('reset').click()
+</script></html>

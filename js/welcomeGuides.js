@@ -70,7 +70,12 @@ const selectedVoice = () => voices.find(o => o.voice.voiceURI === choices.value)
 function refreshVoices() {
     // Never change the speaker partway through an utterance or Play all.
     if (active()) return;
-    voices = voiceOptions(speaker ? synth.getVoices() : []);
+    // Keep native voice references through temporary empty or partial lists.
+    const available = new Map(voices.map(option => [option.voice.voiceURI, option]));
+    for (const option of voiceOptions(speaker ? synth.getVoices() : [])) {
+        available.set(option.voice.voiceURI, option);
+    }
+    voices = Array.from(available.values());
     selectVoice();
     update(state);
 }
@@ -281,6 +286,7 @@ choices.onchange = () => {
 };
 refreshVoices();
 synth?.addEventListener("voiceschanged", refreshVoices);
+window.addEventListener("pageshow", refreshVoices);
 window.addEventListener("pagehide", close);
 const screen = root.closest("main");
 new MutationObserver(() => { if (screen.hidden) close(); }).observe(screen, { attributes: true, attributeFilter: ["hidden"] });

@@ -172,7 +172,7 @@ test("the opening screen links to independent browser demos after the activity l
     const gallery = opening.slice(opening.indexOf('id="proofs-of-concept"'));
     const demos = [...gallery.matchAll(/<a\b[^>]*href="\.\/poc\/([\w-]+)\/index\.html"[^>]*>[\s\S]*?<\/a>/g)];
     assert.deepEqual(demos.map(([, name]) => name).sort(),
-        ["caller-independence", "instrument-detail", "instrument-reach", "laboratory-table", "portable-research"]);
+        ["caller-independence", "iep-map", "instrument-detail", "instrument-reach", "laboratory-table", "portable-research"]);
     for (const [link, name] of demos) {
         if (name === "instrument-reach") assert.match(link, /recursive self-improvement \(RSI\)/i);
         assert.match(link, /target="_blank"/);

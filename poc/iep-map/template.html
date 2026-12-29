@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Information Exchange Protocol · Messages</title>
+<meta name="theme-color" content="#17191d"><style>:root {
+    color-scheme: dark;
+    font-family: Segoe UI, Arial, sans-serif;
+    background: #17191d;
+    color: #e8eaf0;
+    --surface: #202329;
+    --border: #3b4049;
+    --muted: #adb4c0;
+    --accent: #a9c0ff;
+    --field-focus: #8ca8ef;
+    --address-navigation: #e0e4ec;
+    --address-data: #d1afff;
+    --success: #83c995;
+    --warning: #e4bd75;
+    --error: #ef8989;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1100px;padding:12px clamp(7px,2vw,20px);font-size:13px;line-height:1.4;--mono:Consolas,monospace}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+#welcome-guides:empty{display:none}
+header,main>details{grid-column:1/-1}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}
+h1{margin:0;font-size:21px;font-weight:650}
+small{order:1;color:var(--muted);font-size:12px}
+.grid{order:2;display:grid;grid-template-columns:repeat(4,1fr);flex:1 1 350px;gap:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:4px;padding:3px 5px}
+button:hover:not(:disabled){border-color:#79869b}
+button[aria-pressed=true],.play-message[aria-expanded=true]{background:#29364e;border-color:#7993c2}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header button{background:var(--surface);border-color:var(--border);font-size:12px;white-space:nowrap}
+header strong{font-size:15px;color:var(--accent);margin-right:5px;font-variant-numeric:tabular-nums}
+section{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:10px 13px;min-width:0}
+h2{font-size:15px;font-weight:650;margin:0 0 4px;overflow-wrap:anywhere}
+#count,#reset,.working{color:var(--accent)}
+.receive{color:var(--warning)}.verify{color:var(--address-data)}.completed,.promote{color:var(--success)}.unknown{color:var(--error)}
+hr{border:0;border-top:1px solid var(--border);margin:8px 0}
+.person{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;text-align:center;gap:3px}
+.person>*:first-child{text-align:left;overflow-wrap:anywhere}
+.person button{font-weight:600;font-variant-numeric:tabular-nums}
+#desks .person{border-top:1px solid #32363e}
+.muted,summary{font-size:12px;color:var(--muted)}
+.muted{margin:4px 0 0}
+summary{cursor:pointer}
+article{padding:8px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+article:last-child{padding-bottom:1px}
+article b,code{font:12px var(--mono)}
+article>span{margin-left:8px;font-size:12px}
+article p{font-size:14px;font-weight:600;margin:3px 0}
+code{display:block;overflow-wrap:anywhere;margin:4px 0}
+#reset{float:right;padding:1px 5px;font-size:12px}
+.map{width:100%;max-width:420px;margin:auto;position:relative;container-type:inline-size}
+svg{display:block;width:100%}
+.map button{position:absolute;transform:translate(-50%,-50%);padding:0;font-size:clamp(11px,3.5cqw,16px);font-weight:600;line-height:1.15}
+.map button:hover,.map button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;z-index:2}
+.node{background:#252e40;border:1.5px solid #7993c2;width:21%;aspect-ratio:1;border-radius:50%;overflow-wrap:anywhere;display:grid;align-content:center;justify-items:center;gap:1cqw}
+.node b{font-size:1.12em;max-width:94%;line-height:1;max-height:2em;overflow:hidden}
+.node span{font:600 .91em var(--mono)}
+.map button:is(.to,.from,.zero){width:9%;aspect-ratio:1.5;border-radius:6px;transform:translate(-50%,-50%) rotate(var(--angle))}.map button>span.digit{display:block;font:600 3cqw/1 var(--mono)}
+.to,.from{color:#17191d}.to{background:var(--warning)}.from{background:var(--success)}.zero{background:#191c22;border:1px solid #505764;color:var(--muted)}
+.legend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;justify-content:center;margin:5px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+select{float:right;font:inherit}
+.map button[aria-pressed=true]{background:#35476b;color:white}
+select{background:#191c22;border-color:#505764}
+@media(min-width:860px){
+ main{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ #list{max-height:calc(100vh - 145px);overflow:auto;scrollbar-width:thin;padding-right:5px}
+}
+@media(max-width:460px){
+ section{padding:8px}
+ header button{padding:3px 1px}
+ header strong{display:block;margin:0}
+ .legend{gap:3px 7px}
+}
+.button,.play-message{padding:4px 9px;border:1px solid #505764;border-radius:4px;color:#e4e7ed;background:#30343c;font-size:12px;font-weight:600}
+.button-primary,.play-message{border-color:#657daa;color:#e9eeff;background:#35476b}
+.button-primary:hover:not(:disabled),.play-message:hover{background:#405680}
+.play-message{float:right}
+.button:disabled{opacity:.55;cursor:default}
+/*LISTEN*/
+.listen-panel{width:100%;font-size:14px}
+.listen-title{font-size:14px}
+.listen-panel select{float:none}
+</style>
+<main><div id="welcome-guides"></div>
+<header><small>IEP · Local snapshot</small><h1>Information Exchange Protocol · Messages</h1><div class="grid" id="totals"></div></header>
+<section><h2>In transit · <span id="count"></span></h2>
+<div class="legend"><span><i class="to"></i>To · sent</span><span><i class="from"></i>From · received</span><span>W · Working</span><span>C · Closed</span></div>
+<div id="routes"></div>
+<div class="muted">Follow each arrow from To to From. Select a count or a person to see messages. A matching pair counts once in transit.</div>
+<hr><h2>Team desks</h2>
+<div class="person muted"><div>Member</div><div>Next turn</div><div>Working</div><div>Closed</div></div>
+<div id="desks"></div><div class="muted">Next turn counts messages in transit that need this person’s attention.</div></section>
+<section id="detail"><button id="reset">Show all</button><h2 id="label"></h2><div id="list"></div></section>
+<!-- The standalone map embeds queue counts and transcripts from the last
+     refresh.mjs run. This footer shows when the folders were read and how
+     to rebuild the snapshot. Reloading the page alone cannot see new handoffs.
+     When integrating into the Workbench, keep the timestamp and refresh
+     instructions until the app can read current queues and report stale data. -->
+<details><summary id="stamp"></summary><p>Read from docs/development/team. Matching origin, number, handoff and route count once. Payloads are excluded. This view does not verify content or upstream freshness.</p>Refresh from the project root and reopen this page.<code>node poc/iep-map/refresh.mjs</code></details>
+</main>
+<!--READER-->
+<script>
+const {members,items,warnings,date}=/*DATA*/;
+const el=id=>document.getElementById(id)
+function add(parent,tag,text,cls=''){
+ const x=document.createElement(tag); x.textContent=text;x.className=cls;parent.append(x);return x
+}
+const name=s=>s[0].toUpperCase()+s.slice(1)
+const transit=items.filter(i=>i.from!==i.to)
+const states={receive:'Awaiting receipt',verify:'Check receipt',promote:'Ready for intake',working:'Working',completed:'Closed',unknown:'Unknown'}
+const turn=i=>i.state==='verify'?i.from:i.state==='unknown'?'':i.to
+function button(parent,label,rows,cls='',caption=''){
+ const b=add(parent,'button','',cls)
+ if(caption){add(b,'strong',rows.length);b.append(caption)}else b.textContent=rows.length
+ b.setAttribute('aria-label',label+' · '+rows.length)
+ b.onclick=()=>show(label,rows,b,true)
+ return b
+}
+function attachReader(article,item){
+ const button=add(article,'button','▶ Play','play-message')
+ button.setAttribute('aria-label','Play '+item.id+' · '+item.title)
+ button.setAttribute('aria-expanded','false')
+ button.onclick=()=>{
+  try{
+   narration.open({button,host:article,parts:item.parts,...item.credits,confirmOnline:true})
+   narration.panel.scrollIntoView({block:'nearest'})
+  }catch(error){
+   console.error(error)
+   const notice=add(article,'details','')
+   add(notice,'summary','Player unavailable · '+error.message)
+   for(const part of item.parts)add(notice,'p',part.title+' '+part.text)
+   notice.open=true
+  }
+ }
+}
+function show(label,rows,b,scroll){
+ narration.close()
+ document.querySelectorAll('button[aria-pressed]').forEach(x=>x.removeAttribute('aria-pressed'))
+ b.setAttribute('aria-pressed','true')
+ el('label').textContent=label+' · '+rows.length
+ const list=el('list');list.replaceChildren()
+ if(!rows.length)add(list,'p','No messages here.')
+ for(const i of [...rows].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))){
+ const a=add(list,'article','')
+ attachReader(a,i)
+ add(a,'b',i.id+' · H'+i.h)
+ add(a,'span',states[i.state],i.state)
+ add(a,'p',i.title)
+ const route=name(i.from)+(i.from===i.to?'':' → '+name(i.to)+(turn(i)?' · Next: '+name(turn(i)):''))
+ const d=add(a,'details','')
+ add(d,'summary',route+' · '+i.paths.length+(i.paths.length===1?' file':' files'))
+ i.paths.forEach(p=>add(d,'code',p))
+ }
+ if(scroll)el('detail').scrollIntoView({block:'nearest'})
+}
+const all=button(el('totals'),'All messages',items,'','All')
+button(el('totals'),'In transit',transit,'','In transit')
+for(const s of ['working','completed'])button(el('totals'),states[s],items.filter(i=>i.state===s),'',states[s])
+el('count').textContent=transit.length
+function draw(group){
+ const triangle=group.length===3
+ const points=triangle?[[230,52],[54,253],[406,253]]:group.length===1?[[230,52]]:[[54,55],[406,55]]
+ const height=triangle?306:110
+ const box=add(el('routes'),'div','','map')
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 460 '+height)
+ svg.setAttribute('aria-hidden','true')
+ box.append(svg)
+ function place(btn,x,y){
+  btn.style.left=x/4.6+'%'
+  btn.style.top=100*y/height+'%'
+  btn.title=btn.getAttribute('aria-label')
+ }
+ group.forEach((from,a)=>{
+  const [x,y]=points[a]
+  const local=items.filter(i=>i.from===from&&i.to===from)
+  const node=button(box,name(from),items.filter(i=>i.from===from||i.to===from),'node')
+  node.textContent=''
+  add(node,'b',name(from))
+  const w=local.filter(i=>i.state==='working').length
+  add(node,'span','W '+w+' · C '+(local.length-w))
+  node.setAttribute('aria-label',name(from)+' · '+w+' working, '+(local.length-w)+' closed · Show related messages')
+  place(node,x,y)
+  group.forEach((to,b)=>{
+   if(a===b)return
+   const dx=points[b][0]-x,dy=points[b][1]-y,len=Math.hypot(dx,dy)
+   const u=dx/len,v=dy/len
+   const pt=(d,offset=20)=>[x+d*u-offset*v,y+d*v+offset*u]
+   const rows=transit.filter(i=>i.from===from&&i.to===to)
+   const color=rows.length?'#a9c0ff':'#596270'
+   const path=document.createElementNS(svg.namespaceURI,'path')
+   path.setAttribute('d','M'+pt(44)+' L'+pt(len-46)+' M'+pt(len-58,14)+' L'+pt(len-46)+' L'+pt(len-58,26))
+   path.setAttribute('stroke',color)
+   path.setAttribute('stroke-width',rows.length?'3':'2')
+   path.setAttribute('fill','none')
+   svg.append(path)
+   for(const sent of [true,false]){
+    const subset=rows.filter(i=>sent?i.sent:i.received)
+    const folder=sent?from+'/to-'+to:to+'/from-'+from
+    const btn=button(box,folder,subset,subset.length?(sent?'to':'from'):'zero')
+    if(warnings.includes('Unknown: '+folder)){btn.textContent='?';btn.setAttribute('aria-label',folder+' unknown')}
+    btn.style.setProperty('--angle',Math.atan2(dx<0?-dy:dy,Math.abs(dx))+'rad')
+    const digit=btn.textContent
+    btn.textContent=''
+    const label=add(btn,'span',digit,'digit')
+    if(digit.length>3)label.style.fontSize=(10/digit.length)+'cqw'
+    place(btn,...pt(sent?len*.35:len*.65))
+   }
+  })
+ })
+}
+if(members.length<=3)draw(members)
+else{
+ const picker=document.createElement('select')
+ picker.setAttribute('aria-label','Show routes for')
+ el('routes').previousElementSibling.before(picker)
+ for(const m of members)add(picker,'option',name(m)).value=m
+ picker.onchange=()=>{
+  el('routes').replaceChildren()
+  for(const m of members)if(m!==picker.value)draw([picker.value,m])
+ }
+ picker.onchange()
+}
+for(const from of members){
+ const desk=add(el('desks'),'div','','person')
+ add(desk,'b',name(from))
+ for(const s of ['next','working','completed']){
+ const rows=s==='next'?transit.filter(i=>turn(i)===from):items.filter(i=>i.from===from&&i.state===s)
+ button(desk,name(from)+' · '+(states[s]||'Next turn'),rows,rows.length?s:'muted')
+ }
+}
+if(!transit.length)add(el('routes'),'p','No visible transfers.')
+if(warnings.length)add(el('routes').parentElement,'p','Partial snapshot · '+warnings.join(', ')+'. Uncertain transfers appear under In transit only.','unknown')
+el('stamp').textContent='Snapshot · '+date+' · '+items.flatMap(i=>i.paths).length+' files · Refresh instructions'
+el('reset').onclick=()=>show('All messages',items,all,false)
+el('reset').click()
+</script></html>
