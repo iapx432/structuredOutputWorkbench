@@ -476,6 +476,10 @@
     "title": "What can change between review and commit?"
   },
   {
+    "path": "poc/iep-map/tour.md",
+    "title": "Information Exchange Protocol · Messages"
+  },
+  {
     "path": "poc/instrument-detail/README.md",
     "title": "IRIS-5 · What survives a smaller view?"
   },

@@ -67,7 +67,16 @@ for(const item of items){
 }
 import {readGuide} from '../../js/ui/listening.js'
 const tour=readGuide(readFileSync(join(here,'tour.md'),'utf8'))
-const data={tour,members,items,warnings,date:new Date().toLocaleString('en-GB')}
+// Embed local portraits so the map can still travel as a single file.
+const portraits=Object.create(null)
+for(const member of members){
+ const folder=join(root,member)
+ const file=member+'.png'
+ if(readdirSync(folder,{withFileTypes:true}).some(d=>d.isFile()&&d.name===file)){
+  portraits[member]='data:image/png;base64,'+readFileSync(join(folder,file)).toString('base64')
+ }
+}
+const data={tour,members,portraits,items,warnings,date:new Date().toLocaleString('en-GB')}
 // Inline the existing reader so the snapshot works directly from disk.
 const source=file=>readFileSync(join(here,'../..',file),'utf8')
 const reader=['js/ui/guideVoices.js','js/ui/listening.js','js/welcomeGuides.js']

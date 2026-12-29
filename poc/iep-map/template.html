@@ -56,8 +56,10 @@ code{display:block;overflow-wrap:anywhere;margin:4px 0}
 svg{display:block;width:100%}
 .map button{position:absolute;transform:translate(-50%,-50%);padding:0;font-size:clamp(11px,3.5cqw,16px);font-weight:600;line-height:1.15}
 .map button:hover,.map button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;z-index:2}
-.node{background:#252e40;border:1.5px solid #7993c2;width:21%;aspect-ratio:1;border-radius:50%;overflow-wrap:anywhere;display:grid;align-content:center;justify-items:center;gap:1cqw}
-.node b{font-size:1.12em;max-width:94%;line-height:1;max-height:2em;overflow:hidden}
+.map .node{background:#252e40;border:1.5px solid #7993c2;border-radius:1.6cqw;display:grid;align-items:center;justify-items:center;grid-template-rows:repeat(3,1fr);grid-template-columns:minmax(0,1fr);padding:1cqw;line-height:1;overflow:hidden;font-size:3.5cqw}
+.map .node:has(img){grid-template-columns:15cqw minmax(0,1fr);column-gap:.7cqw}
+.node img{grid-row:1/4;width:100%;height:15cqw;object-fit:contain;border-radius:1cqw}
+.node b{font-size:1em;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .node span{font:600 .91em var(--mono)}
 .map button:is(.to,.from,.zero){width:9%;aspect-ratio:15/7;border-radius:4px;transform:translate(-50%,-50%) rotate(var(--angle))}.map button>span.digit{display:block;font:600 3cqw/1 var(--mono)}
 .to,.from{color:#17191d}.to{background:var(--warning)}.from{background:var(--success)}.zero{background:#191c22;border:1px solid #505764;color:var(--muted)}
@@ -134,7 +136,7 @@ select{background:#191c22;border-color:#505764}
 </main>
 <!--READER-->
 <script>
-const {tour,members,items:sourceItems,warnings,date}=/*DATA*/;
+const {tour,members,portraits,items:sourceItems,warnings,date}=/*DATA*/;
 const el=id=>document.getElementById(id)
 function add(parent,tag,text,cls=''){
  const x=document.createElement(tag); x.textContent=text;x.className=cls;parent.append(x);return x
@@ -278,8 +280,9 @@ for(const s of ['working','completed'])button(el('totals'),states[s],items.filte
 el('count').textContent=transit.length
 function draw(group){
  const triangle=group.length===3
- const points=triangle?[[230,52],[54,253],[406,253]]:group.length===1?[[230,52]]:[[54,55],[406,55]]
- const height=triangle?306:110
+ const halfWidth=77, halfHeight=40
+ const points=triangle?[[230,44],[81,248],[379,248]]:group.length===1?[[230,44]]:[[81,44],[379,44]]
+ const height=triangle?292:88
  const box=add(el('routes'),'div','','map')
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  svg.setAttribute('viewBox','0 0 460 '+height)
@@ -295,6 +298,14 @@ function draw(group){
   const local=items.filter(i=>i.from===from&&i.to===from)
   const node=button(box,name(from),items.filter(i=>i.from===from||i.to===from),'node')
   node.textContent=''
+  node.style.width=200*halfWidth/460+'%'
+  node.style.height=200*halfHeight/height+'%'
+  if(portraits[from]){
+   const photo=add(node,'img','')
+   photo.alt=''
+   photo.onerror=()=>photo.remove()
+   photo.src=portraits[from]
+  }
   const w=local.filter(i=>i.state==='working').length
   add(node,'span','W '+w)
   add(node,'b',name(from))
@@ -305,12 +316,20 @@ function draw(group){
    if(a===b)return
    const dx=points[b][0]-x,dy=points[b][1]-y,len=Math.hypot(dx,dy)
    const u=dx/len,v=dy/len
-   const lane=11.5, rim=Math.sqrt((460*.21/2)**2-lane**2)
+   const lane=11.5
+   // Intersect each parallel line with the near side of each rectangle.
+   const exit=(du,dv)=>Math.min(
+    du ? (halfWidth+Math.sign(du)*lane*v)/Math.abs(du) : Infinity,
+    dv ? (halfHeight-Math.sign(dv)*lane*u)/Math.abs(dv) : Infinity)
+   const start=exit(u,v), end=len-exit(-u,-v)
+   // Reserve equal clearance on both lanes so opposite counters stay aligned.
+   const inset=Math.max(start,len-end)
+   const separation=(len-2*inset)*.21
    const pt=(d,offset=lane)=>[x+d*u-offset*v,y+d*v+offset*u]
    const rows=transit.filter(i=>i.from===from&&i.to===to)
    const color=rows.length?'#a9c0ff':'#596270'
    const path=document.createElementNS(svg.namespaceURI,'path')
-   path.setAttribute('d','M'+pt(rim-1)+' L'+pt(len-rim-1)+' M'+pt(len-rim-13,lane-6)+' L'+pt(len-rim-1)+' L'+pt(len-rim-13,lane+6))
+   path.setAttribute('d','M'+pt(start-1)+' L'+pt(end-1)+' M'+pt(end-13,lane-6)+' L'+pt(end-1)+' L'+pt(end-13,lane+6))
    path.setAttribute('stroke',color)
    path.setAttribute('stroke-width',rows.length?'3':'2')
    path.setAttribute('fill','none')
@@ -325,7 +344,7 @@ function draw(group){
     btn.textContent=''
     const label=add(btn,'span',digit,'digit')
     if(digit.length>3)label.style.fontSize=(10/digit.length)+'cqw'
-    place(btn,...pt(sent?len*.35:len*.65))
+    place(btn,...pt(len/2+(sent?-separation:separation)))
    }
   })
  })
