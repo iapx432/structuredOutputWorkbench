@@ -1,0 +1,86 @@
+{
+  "IRIS-1": {
+    "areas": [
+      "IEP",
+      "Contributor onboarding",
+      "User experience"
+    ],
+    "activities": [
+      "Enquiry",
+      "Evaluation"
+    ]
+  },
+  "IRIS-2": {
+    "areas": [
+      "IEP",
+      "Contributor onboarding",
+      "Stereopsis",
+      "Source control"
+    ],
+    "activities": [
+      "Knowledge sharing",
+      "Enquiry",
+      "Clarification"
+    ]
+  },
+  "IRIS-3": {
+    "areas": [
+      "Documentation",
+      "Contributor onboarding",
+      "Stereopsis"
+    ],
+    "activities": [
+      "Investigation",
+      "Review",
+      "Evaluation"
+    ]
+  },
+  "IRIS-4": {
+    "areas": [
+      "Project knowledge architecture",
+      "Documentation",
+      "Audience and learning journeys"
+    ],
+    "activities": [
+      "Investigation",
+      "Architecture",
+      "Design",
+      "Review"
+    ]
+  },
+  "IRIS-5": {
+    "areas": [
+      "Project knowledge architecture",
+      "Documentation"
+    ],
+    "activities": [
+      "Knowledge sharing",
+      "Coordination"
+    ]
+  },
+  "IRIS-6": {
+    "areas": [
+      "Ada",
+      "Stereopsis",
+      "Observation and monitoring"
+    ],
+    "activities": [
+      "Reflection",
+      "Knowledge sharing",
+      "Experiment design"
+    ]
+  },
+  "IRIS-7": {
+    "areas": [
+      "Narration",
+      "Documentation",
+      "Accessibility"
+    ],
+    "activities": [
+      "Investigation",
+      "Implementation",
+      "Testing",
+      "Defect resolution"
+    ]
+  }
+}

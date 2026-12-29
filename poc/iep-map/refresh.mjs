@@ -55,6 +55,16 @@ for(const item of items){
  item.credits=guideCredits(item.raw)
  delete item.raw
 }
+// Classify the conversation once, independently of copies and handoffs.
+const classifications=JSON.parse(readFileSync(join(here,'classifications.json'),'utf8'))
+for(const item of items){
+ for(const key of ['areas','activities']){
+  const values=classifications[item.id]?.[key]??[]
+  if(!Array.isArray(values)||values.some(v=>typeof v!=='string'||!v.trim()))
+   throw Error('Invalid '+key+' for '+item.id)
+  item[key]=[...new Set(values.map(v=>v.trim()))]
+ }
+}
 const data={members,items,warnings,date:new Date().toLocaleString('en-GB')}
 // Inline the existing reader so the snapshot works directly from disk.
 const source=file=>readFileSync(join(here,'../..',file),'utf8')

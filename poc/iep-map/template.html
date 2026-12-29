@@ -82,7 +82,7 @@ select{background:#191c22;border-color:#505764}
 .play-message{float:right}
 .button:disabled{opacity:.55;cursor:default}
 .action{clear:both;margin-top:7px;padding:6px 9px;border-left:2px solid var(--accent);background:#191c22;color:var(--muted);font-size:12px}
-.action strong{color:var(--accent)}
+.action>summary{color:var(--accent);font-weight:700}
 .action>div{margin-top:3px}
 .location{display:grid;grid-template-columns:5em minmax(0,1fr);color:#e8eaf0}
 .location code{margin:0;overflow-wrap:anywhere}
@@ -90,9 +90,33 @@ select{background:#191c22;border-color:#505764}
 .listen-panel{width:100%;font-size:14px}
 .listen-title{font-size:14px}
 .listen-panel select{float:none}
+#filters{grid-column:1/-1;padding:6px 10px}
+#filters summary,#matches{color:var(--accent);font-weight:600;font-size:13px}
+#clear{float:right;font-size:12px;padding:1px 6px;color:var(--accent)}
+#clear:disabled{color:var(--muted);cursor:default}
+#selected{font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+#facets{display:grid;gap:10px;margin:7px 0 3px}
+@media(min-width:860px){#facets{grid-template-columns:1fr 1fr}}
+#facets fieldset{min-width:0;border:0;margin:0;padding:0}
+#facets legend{font-weight:600;padding:0;margin-bottom:4px}
+#facets label{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:3px 6px;font-size:12px;cursor:pointer;border:1px solid var(--border);border-radius:4px}
+#facets input{margin:0;accent-color:var(--accent)}
+#facets label[data-match="true"]{background:#a9c0ff19}
+#facets fieldset+fieldset label[data-match="true"]{background:#83c99520}
+#facets fieldset label:has(:checked){background:#35476b;border-color:#7993c2}
+#facets label:hover{border-color:var(--accent)}
+.tags{font-size:12px;margin:3px 0;overflow-wrap:anywhere;color:var(--accent)}
+.tags div+div{color:var(--success)}
 </style>
 <main><div id="welcome-guides"></div>
 <header><small>IEP · Local snapshot</small><h1>Information Exchange Protocol · Messages</h1><div class="grid" id="totals"></div></header>
+<section id="filters">
+<button id="clear">Clear filters</button>
+<details><summary>Filters · <span id="matches" aria-live="polite"></span> <span id="selected"></span></summary>
+<div class="muted">Choose any functional area and any activity type. Messages must match both groups when both are used.</div>
+<div id="facets"></div>
+</details>
+</section>
 <section><h2>In transit · <span id="count"></span></h2>
 <div class="legend"><span><i class="to"></i>To · sent</span><span><i class="from"></i>From · received</span><span>W · Working</span><span>C · Closed</span></div>
 <div id="routes"></div>
@@ -110,13 +134,13 @@ select{background:#191c22;border-color:#505764}
 </main>
 <!--READER-->
 <script>
-const {members,items,warnings,date}=/*DATA*/;
+const {members,items:sourceItems,warnings,date}=/*DATA*/;
 const el=id=>document.getElementById(id)
 function add(parent,tag,text,cls=''){
  const x=document.createElement(tag); x.textContent=text;x.className=cls;parent.append(x);return x
 }
 const name=s=>s[0].toUpperCase()+s.slice(1)
-const transit=items.filter(i=>i.from!==i.to)
+
 const states={receive:'Awaiting receipt',verify:'Check receipt',promote:'Ready for intake',working:'Working',completed:'Closed',unknown:'Unknown'}
 const turn=i=>i.state==='verify'?i.from:i.state==='unknown'?'':i.to
 function button(parent,label,rows,cls='',caption=''){
@@ -144,10 +168,10 @@ function attachReader(article,item,host){
  }
 }
 function describeAction(article,i){
- const box=add(article,'div','','action')
+ const box=add(article,'details','','action')
  const step={receive:'Acquire',verify:'Withdraw',promote:'Promote'}[i.state]
  const actor=turn(i)
- add(box,'strong',step?'Action · '+name(actor)+' · '+step:'Action')
+ add(box,'summary',step?'Action · '+name(actor)+' · '+step:'Action')
  const line=text=>add(box,'div',text)
  if(!step){
   if(i.state==='completed')return line('Closed. No further action required.')
@@ -197,6 +221,8 @@ function show(label,rows,b,scroll){
  add(a,'b',i.id+' · H'+i.h)
  add(a,'span',states[i.state],i.state)
  add(a,'p',i.title)
+ const tags=add(a,'div','','tags')
+ for(const [key,title] of dimensions)add(tags,'div',title+' · '+values(i,key).join(' · '))
  const route=name(i.from)+(i.from===i.to?'':' → '+name(i.to)+(turn(i)?' · Next: '+name(turn(i)):''))
  const d=add(a,'details','')
  add(d,'summary',route+' · '+i.paths.length+(i.paths.length===1?' file':' files'))
@@ -206,7 +232,42 @@ function show(label,rows,b,scroll){
  }
  if(scroll)el('detail').scrollIntoView({block:'nearest'})
 }
-const all=button(el('totals'),'All messages',items,'','All')
+const dimensions=[['areas','Functional areas'],['activities','Activity types']]
+const values=(item,key)=>item[key].length?item[key]:['Unclassified']
+const controls=[]
+for(const [key,title] of dimensions){
+ const group=add(el('facets'),'fieldset','')
+ add(group,'legend',title)
+ const names=new Set(sourceItems.flatMap(item=>values(item,key)))
+ for(const value of [...names].sort()){
+  const label=add(group,'label','')
+  const input=add(label,'input','')
+  input.type='checkbox'
+  input.onchange=render
+  label.append(value)
+  controls.push({key,value,input,label})
+ }
+}
+el('clear').onclick=()=>{
+ controls.forEach(c=>c.input.checked=false)
+ render()
+}
+function render(){
+ const active=controls.filter(c=>c.input.checked)
+ const items=sourceItems.filter(item=>dimensions.every(([key])=>{
+  const selected=active.filter(c=>c.key===key)
+  return !selected.length||selected.some(c=>values(item,key).includes(c.value))
+ }))
+ for(const {key,value,label} of controls){
+  label.dataset.match=String(items.some(item=>values(item,key).includes(value)))
+ }
+ const transit=items.filter(i=>i.from!==i.to)
+ el('matches').textContent=items.length+' of '+sourceItems.length+' messages'
+ el('selected').textContent=active.map(c=>c.value).join(' · ')
+ el('clear').disabled=!active.length
+ el('reset').textContent=active.length?'Show matches':'Show all'
+ for(const id of ['totals','routes','desks'])el(id).replaceChildren()
+ const all=button(el('totals'),'All messages',items,'',active.length?'Matches':'All')
 button(el('totals'),'In transit',transit,'','In transit')
 for(const s of ['working','completed'])button(el('totals'),states[s],items.filter(i=>i.state===s),'',states[s])
 el('count').textContent=transit.length
@@ -229,9 +290,10 @@ function draw(group){
   const local=items.filter(i=>i.from===from&&i.to===from)
   const node=button(box,name(from),items.filter(i=>i.from===from||i.to===from),'node')
   node.textContent=''
-  add(node,'b',name(from))
   const w=local.filter(i=>i.state==='working').length
-  add(node,'span','W '+w+' · C '+(local.length-w))
+  add(node,'span','W '+w)
+  add(node,'b',name(from))
+  add(node,'span','C '+(local.length-w))
   node.setAttribute('aria-label',name(from)+' · '+w+' working, '+(local.length-w)+' closed · Show related messages')
   place(node,x,y)
   group.forEach((to,b)=>{
@@ -267,10 +329,10 @@ if(members.length<=3)draw(members)
 else{
  const picker=document.createElement('select')
  picker.setAttribute('aria-label','Show routes for')
- el('routes').previousElementSibling.before(picker)
+ el('routes').append(picker)
  for(const m of members)add(picker,'option',name(m)).value=m
  picker.onchange=()=>{
-  el('routes').replaceChildren()
+  el('routes').replaceChildren(picker)
   for(const m of members)if(m!==picker.value)draw([picker.value,m])
  }
  picker.onchange()
@@ -284,8 +346,11 @@ for(const from of members){
  }
 }
 if(!transit.length)add(el('routes'),'p','No visible transfers.')
-if(warnings.length)add(el('routes').parentElement,'p','Partial snapshot · '+warnings.join(', ')+'. Uncertain transfers appear under In transit only.','unknown')
-el('stamp').textContent='Snapshot · '+date+' · '+items.flatMap(i=>i.paths).length+' files · Refresh instructions'
-el('reset').onclick=()=>show('All messages',items,all,false)
+el('reset').onclick=()=>show(active.length?'Matching messages':'All messages',items,all,false)
 el('reset').click()
+}
+render()
+if(warnings.length)add(el('routes').parentElement,'p','Partial snapshot · '+warnings.join(', ')+'. Uncertain transfers appear under In transit only.','unknown')
+el('stamp').textContent='Snapshot · '+date+' · '+sourceItems.flatMap(i=>i.paths).length+' files · Refresh instructions'
+
 </script></html>
