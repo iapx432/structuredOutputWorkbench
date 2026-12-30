@@ -8,9 +8,7 @@ A3 is an independent application within the existing project repository. **A2 is
 
 This version is in its early life stage while I work out some fundamental UI and memory object to graph schema transform map injection logic. Then I can gradually bring the a2 features into it.  See a2 folder for the previous [Old Architecture Version 2 Reference Project and Documentation](a2/README.md) which may give you some idea of where I am headed.
 
-> Please note this project is not based on any one else's concepts apart from the obvious: EVERYONE's that have influenced me.
-
-Everything I have learned since I wrote my first code: binary -> code -> on Intel's 4004.
+> Please note this project is not based on any one else's concepts apart from the obvious: EVERYONE's that have influenced me and everything I have learned since I wrote my first code on Intel's first microprocessor, the intel 4004.
 
 All of the amazing people who have helped me and have given their time freely over the years.
 
