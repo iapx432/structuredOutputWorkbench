@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IEP · Message classification</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="vocabulary.js"></script>
+    <script defer src="main.js"></script>
+</head>
+<body>
+    <header>
+        <small>INFORMATION EXCHANGE PROTOCOL　 /　 PROOF OF CONCEPT</small>
+        <h1>Message classification</h1>
+        <p>What would help someone find this conversation later? Try a message below or use your own draft.</p>
+    </header>
+    <section class="draft">
+        <label for="message">Message draft</label>
+        <select id="example" aria-label="Try a sample message">
+            <option value="">Your own message</option>
+            <option>Reschedule a review</option>
+            <option>Investigate a fault</option>
+            <option>Discuss the laboratory</option>
+        </select>
+        <textarea id="message" rows="2" placeholder="Type or paste a draft here. It stays in this tab."></textarea>
+    </section>
+    <main>
+        <section>
+            <div class="bar">
+                <button id="areas">Functional areas</button>
+                <button id="activities">Activity types</button>
+                <button id="expand">Expand all</button>
+            </div>
+            <input id="query" type="search" placeholder="Search both lists" aria-label="Search both lists">
+            <p id="hint">Tick a family, branch or term. Use the arrow to explore. Selecting a parent assigns that label alone.</p>
+            <div id="tree"></div>
+        </section>
+        <aside>
+            <section>
+                <div class="bar"><h2>Selected labels</h2><button id="clear">Clear labels</button></div>
+                <div id="selection"></div>
+                <p>Use Other for a known topic or activity that has no suitable label. An empty group is Unclassified.</p>
+            </section>
+            <section>
+                <div class="bar"><h2>Proposed message fields</h2><button id="copy">Copy fields</button></div>
+                <pre id="fields"></pre>
+                <div role="status" id="status"></div>
+                <p>For discussion only. Copies the two fields without the draft. Nothing is saved to the IEP.</p>
+            </section>
+            <details>
+                <summary>Try a broader classification</summary>
+                <p>Choose “Reschedule a review”. Search for Schema Editor and tick the branch. Then search for Reschedule. Is the message reviewing the design, or just changing the meeting time?</p>
+                <p>Try choosing the whole Interpretation family instead. Which distinction would a future reader lose?</p>
+            </details>
+        </aside>
+    </main>
+</body>
+</html>

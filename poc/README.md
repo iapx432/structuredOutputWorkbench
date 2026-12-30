@@ -52,4 +52,5 @@ In the local README, link the investigation, state the question, give the shorte
 - [IRIS-9 · What travelled with the experiment?](portable-research/README.md) tests a transfer and challenges the membership of the returned population.
 - [Information Exchange Protocol · Messages](iep-map/index.html) shows a snapshot of team queues, working items and closed conversations. Select a count to inspect the messages and play the transcript. Run `node poc/iep-map/refresh.mjs` from the repository root to rebuild the standalone page. Review the embedded message text before sharing it.
 
+- [IEP · Message classification](iep-classification/index.html) asks how much detail a message author needs to supply. Try rescheduling a review. Compare assigning the whole Interpretation family with selecting the Schema Editor branch. If readers cannot distinguish rescheduling from design feedback, revisit the labels. The proposed fields use full paths and remain experimental. Copying them does not update the protocol or the message map.
 The [investigation backlog](../docs/research/investigations.md) holds the proposed work.
